@@ -6,12 +6,12 @@ msgstr ""
 "Plural-Forms: nplurals=1; plural=0;\n"
 "X-Language: zh_Hant\n"
 "X-Qt-Contexts: true\n"
-"PO-Revision-Date: 2026-12-01 04:36+0000\n"
+"PO-Revision-Date: 2026-12-02 04:42+0000\n"
 "Last-Translator: 陳正昌 <chencc99@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Chinese (Traditional Han script) <https://hosted.weblate.org/"
 "projects/jasp/jaspfactor-qml/zh_Hant/>\n"
 "Language: zh_Hant\n"
-"X-Generator: Weblate 2026.12.dev0\n"
+"X-Generator: Weblate 2026.12.1.dev0\n"
 
 msgctxt "Description|"
 msgid "Factor"
@@ -1078,22 +1078,18 @@ msgctxt "Description|"
 msgid "Number of Factors/Components"
 msgstr "因素 / 主成分數量"
 
-#, fuzzy
 msgctxt "PcaEfaAnalysisOptions|"
 msgid "Missing Values"
 msgstr "遺漏值"
 
-#, fuzzy
 msgctxt "PcaEfaAnalysisOptions|"
 msgid "Select how to handle missing values."
 msgstr "選擇缺失值之處理方式。"
 
-#, fuzzy
 msgctxt "PcaEfaAnalysisOptions|"
 msgid "Exclude cases pairwise"
 msgstr "成對排除法"
 
-#, fuzzy
 msgctxt "PcaEfaAnalysisOptions|"
 msgid ""
 "If one observation from a variable is missing, all the other variable "
@@ -1104,12 +1100,10 @@ msgstr ""
 "若某個變項的觀測值遺失，該案例中其他變項的觀測值仍會被用於分析。在此情況下，"
 "不需要所有變項皆有觀測值即可將該案例納入分析。此選項為預設選取。"
 
-#, fuzzy
 msgctxt "PcaEfaAnalysisOptions|"
 msgid "Exclude cases listwise"
 msgstr "完全排除法"
 
-#, fuzzy
 msgctxt "PcaEfaAnalysisOptions|"
 msgid ""
 "If one observation from a variable is missing, the whole case, so all the "
@@ -1140,15 +1134,14 @@ msgstr ""
 "移 (平均數與變異數校正，請參閱 lavaan 說明文件)。其他可能的估計方法為 WLS 與 "
 "ULS。使用次序變數時，採用穩健標準誤可能較為合理。"
 
-#, fuzzy
 msgctxt "ConfirmatoryFactorAnalysis|"
 msgid ""
 "Specifies whether the data is raw, meaning observations in rows and "
 "variables in columns, or whether the data is a variance-covariance matrix. "
 "For the latter, the sample size is required."
 msgstr ""
-"指定資料為原始資料（即觀察值於列、變項於欄），或為變異數-共變數矩陣。若為後"
-"者，則需提供樣本數。"
+"指定資料為原始資料（即觀察值於列、變項於欄），或為變異數-共變數矩陣。若為後者"
+"，則需提供樣本數。"
 
 msgctxt "ConfirmatoryFactorAnalysis|"
 msgid "Use raw data with observations as rows and variables in columns."
@@ -1565,7 +1558,6 @@ msgid ""
 "excluding exogenous covariates."
 msgstr "依觀察變數與潛在變數的變異數進行標準化，但不含外生共變數。"
 
-#, fuzzy
 msgctxt "ExploratoryFactorAnalysis|"
 msgid "Number of factors"
 msgstr "因素的個數"
@@ -1576,52 +1568,43 @@ msgid ""
 "of Factors/Components analysis."
 msgstr "欲抽取的因素數量。欲決定此數量，請使用「因素 / 成分數」分析。"
 
-#, fuzzy
 msgctxt "NumberOfFactors|"
 msgid "Variables"
 msgstr "變項"
 
-#, fuzzy
 msgctxt "NumberOfFactors|"
 msgid "In this box, the variables to perform the analysis on are selected"
 msgstr "於此方框中選取欲進行分析之變項"
 
-#, fuzzy
 msgctxt "NumberOfFactors|"
 msgid "Data"
 msgstr "資料"
 
-#, fuzzy
 msgctxt "NumberOfFactors|"
 msgid ""
 "Specifies whether the data is raw, meaning observations in rows and "
 "variables in columns, or whether the data is a variance-covariance matrix. "
 "For the latter, the sample size is required."
 msgstr ""
-"指定資料為原始資料（即觀察值於列、變項於欄），或為變異數-共變數矩陣。若為後"
-"者，則需提供樣本數。"
+"指定資料為原始資料（即觀察值於列、變項於欄），或為變異數-共變數矩陣。若為後者"
+"，則需提供樣本數。"
 
-#, fuzzy
 msgctxt "NumberOfFactors|"
 msgid "Raw"
 msgstr "原始"
 
-#, fuzzy
 msgctxt "NumberOfFactors|"
 msgid "Variance-covariance matrix"
 msgstr "變異數-共變數矩陣"
 
-#, fuzzy
 msgctxt "NumberOfFactors|"
 msgid "Sample size"
 msgstr "樣本數"
 
-#, fuzzy
 msgctxt "NumberOfFactors|"
 msgid "Analysis Options"
 msgstr "分析選項"
 
-#, fuzzy
 msgctxt "NumberOfFactors|"
 msgid "Eigenvalues"
 msgstr "特徵值"
@@ -1705,22 +1688,18 @@ msgstr ""
 "使用多重序列 / 四分相關矩陣。當樣本數小且部分變數未包含所有反應類別時，此矩陣"
 "有時不穩定"
 
-#, fuzzy
 msgctxt "NumberOfFactors|"
 msgid "Missing Values"
 msgstr "遺漏值"
 
-#, fuzzy
 msgctxt "NumberOfFactors|"
 msgid "Select how to handle missing values."
 msgstr "選擇缺失值之處理方式。"
 
-#, fuzzy
 msgctxt "NumberOfFactors|"
 msgid "Exclude cases pairwise"
 msgstr "成對排除法"
 
-#, fuzzy
 msgctxt "NumberOfFactors|"
 msgid ""
 "If one observation from a variable is missing, all the other variable "
@@ -1731,12 +1710,10 @@ msgstr ""
 "若某個變項的觀測值遺失，該案例中其他變項的觀測值仍會被用於分析。在此情況下，"
 "不需要所有變項皆有觀測值即可將該案例納入分析。此選項為預設選取。"
 
-#, fuzzy
 msgctxt "NumberOfFactors|"
 msgid "Exclude cases listwise"
 msgstr "完全排除法"
 
-#, fuzzy
 msgctxt "NumberOfFactors|"
 msgid ""
 "If one observation from a variable is missing, the whole case, so all the "
@@ -1747,7 +1724,6 @@ msgstr ""
 "若某變項之任一觀察值缺失，則該案例（即該案例所有其他相關變項之觀察值）將自分"
 "析中排除。在此情況下，需所有變項均有觀察值，該案例方能納入分析。 "
 
-#, fuzzy
 msgctxt "NumberOfFactors|"
 msgid "Output Options"
 msgstr "輸出選項"
@@ -1773,7 +1749,6 @@ msgstr ""
 "檢定)。數值最低的成分數即建議保留，並以星號標記。此建議一律顯示於摘要表中。其"
 "依據為主成分，與「特徵值」下所選方法無關。"
 
-#, fuzzy
 msgctxt "NumberOfFactors|"
 msgid "Scree plot"
 msgstr "陡坡圖"
@@ -1787,12 +1762,10 @@ msgstr ""
 "顯示陡坡圖。陡坡圖提供各因素 / 成分所解釋之資料變異量的資訊 (以特徵值表示)。"
 "水平線標示特徵值閾值。"
 
-#, fuzzy
 msgctxt "NumberOfFactors|"
 msgid "Parallel analysis results"
 msgstr "平行分析結果"
 
-#, fuzzy
 msgctxt "PrincipalComponentAnalysis|"
 msgid "Number of components"
 msgstr "成分個數"

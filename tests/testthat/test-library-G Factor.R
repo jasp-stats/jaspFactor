@@ -1,12 +1,12 @@
 context("Library: G Factor")
 
 # This test file was auto-generated from a JASP example file.
-# The JASP file is stored in tests/testthat/jaspfiles/library/.
+# The JASP file is stored in inst/examples/.
 
 test_that("exploratoryFactorAnalysis (analysis 2) results match", {
 
   # Load from JASP example file
-  jaspFile <- testthat::test_path("jaspfiles", "library", "G Factor.jasp")
+  jaspFile <- testthat::test_path("..", "..", "inst", "examples", "G Factor.jasp")
   opts <- jaspTools::analysisOptions(jaspFile)[[2]]
   dataset <- jaspTools::extractDatasetFromJASPFile(jaspFile)
 
@@ -46,7 +46,7 @@ test_that("exploratoryFactorAnalysis (analysis 2) results match", {
 test_that("principalComponentAnalysis (analysis 3) results match", {
 
   # Load from JASP example file
-  jaspFile <- testthat::test_path("jaspfiles", "library", "G Factor.jasp")
+  jaspFile <- testthat::test_path("..", "..", "inst", "examples", "G Factor.jasp")
   opts <- jaspTools::analysisOptions(jaspFile)[[3]]
   dataset <- jaspTools::extractDatasetFromJASPFile(jaspFile)
 

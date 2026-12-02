@@ -220,8 +220,14 @@ exploratoryFactorAnalysisInternal <- function(jaspResults, dataset, options, ...
   } else {
     if (options[["dataType"]] == "raw")
       bar <- psych::cortest.bartlett(dataset)
-    else
-      bar <- psych::cortest.bartlett(cov2cor(as.matrix(dataset)))
+    else if (options[["sampleSize"]] < 3) {
+      bartlettTable$setError(gettextf("Not enough valid cases (%i) to run this analysis", options[["sampleSize"]]))
+      return()
+    } else if (ncol(dataset) > options[["sampleSize"]]) {
+      bartlettTable$setError(gettext("Data not valid: there are more variables than observations"))
+      return()
+    } else
+      bar <- psych::cortest.bartlett(cov2cor(as.matrix(dataset)), n = options[["sampleSize"]])
   }
 
   bartlettTable[["chisq"]] <- bar[["chisq"]]

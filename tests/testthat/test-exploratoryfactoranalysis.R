@@ -388,3 +388,91 @@ test_that("Factor Loadings table results match", {
                                       0.884983690482392, "x8", 0.467453266437421, 0.781487443696986,
                                       "x9"))
 })
+
+# Bartlett's test with variance-covariance matrix input
+# jaspBase:::columnIndexInData() needs the data set loaded in JASP; this stand-in returns the column's
+# position in the matrix given to runAnalysis(), which is what JASP returns for a matrix entered in that order
+runEfaOnMatrix <- function(covMatrix, options) {
+  testthat::with_mocked_bindings(
+    jaspTools::runAnalysis("exploratoryFactorAnalysis", covMatrix, options, makeTests = FALSE),
+    columnIndexInData = function(name) match(jaspBase::decodeColNames(name), colnames(covMatrix)) - 1L,
+    .package = "jaspBase"
+  )
+}
+
+test_that("Bartlett's test uses the entered sample size with variance-covariance matrix input", {
+  # every correlation is 0.5 (standard deviations 1 to 4), so det(R) = 0.5^3 * (1 + 3 * 0.5) = 0.3125;
+  # Bartlett (1951): chi2 = -(n - 1 - (2p + 5) / 6) * log(det(R)) with df = p(p - 1) / 2 = 6
+  sds <- 1:4
+  covMatrix <- as.data.frame(0.5 * outer(sds, sds) + diag(0.5 * sds^2))
+  colnames(covMatrix) <- c("x1", "x2", "x3", "x4")
+  options <- defaultOptions
+  options$variables <- colnames(covMatrix)
+  options$dataType <- "varianceCovariance"
+  options$bartlettTest <- TRUE
+  options$sampleSize <- 12
+  results <- runEfaOnMatrix(covMatrix, options)
+  table <- results[["results"]][["modelContainer"]][["collection"]][["modelContainer_bartlettTable"]][["data"]]
+  chisq <- -(12 - 1 - (2 * 4 + 5) / 6) * log(0.3125)
+  jaspTools::expect_equal_tables(table, list(chisq, 6, pchisq(chisq, 6, lower.tail = FALSE)))
+  # as JASP prints them (dp:3): 10.274 and .114; before this fix, which used n = 100 for every sample size, 112.632 and < .001
+  expect_identical(sprintf("%.3f", c(table[[1]][["chisq"]], table[[1]][["pval"]])), c("10.274", "0.114"))
+
+  options$sampleSize <- 300
+  results <- runEfaOnMatrix(covMatrix, options)
+  table <- results[["results"]][["modelContainer"]][["collection"]][["modelContainer_bartlettTable"]][["data"]]
+  chisq <- -(300 - 1 - (2 * 4 + 5) / 6) * log(0.3125)
+  jaspTools::expect_equal_tables(table, list(chisq, 6, pchisq(chisq, 6, lower.tail = FALSE)))
+})
+
+test_that("Bartlett's test on raw data equals the test on its covariance matrix with the same sample size", {
+  dataset <- data.frame(a = c(2, 4, 3, 7, 5, 6, 9, 8),
+                        b = c(1, 3, 2, 5, 6, 4, 8, 9),
+                        c = c(5, 3, 4, 2, 6, 1, 3, 2))
+  options <- defaultOptions
+  options$variables <- c("a", "b", "c")
+  options$bartlettTest <- TRUE
+  rawResults <- jaspTools::runAnalysis("exploratoryFactorAnalysis", dataset, options, makeTests = FALSE)
+  rawTable <- rawResults[["results"]][["modelContainer"]][["collection"]][["modelContainer_bartlettTable"]][["data"]]
+
+  options$dataType <- "varianceCovariance"
+  options$sampleSize <- nrow(dataset)
+  matrixResults <- runEfaOnMatrix(as.data.frame(cov(dataset)), options)
+  matrixTable <- matrixResults[["results"]][["modelContainer"]][["collection"]][["modelContainer_bartlettTable"]][["data"]]
+
+  # 8 complete rows, p = 3: chi2 = -(8 - 1 - 11 / 6) * log(det(cor(dataset))), df = 3
+  chisq <- -(8 - 1 - 11 / 6) * log(det(cor(dataset)))
+  jaspTools::expect_equal_tables(rawTable,    list(chisq, 3, pchisq(chisq, 3, lower.tail = FALSE)))
+  jaspTools::expect_equal_tables(matrixTable, list(chisq, 3, pchisq(chisq, 3, lower.tail = FALSE)))
+})
+
+test_that("Bartlett's test with variance-covariance matrix input gives an error when there are more variables than observations", {
+  # 4 variables and a sample size of 3: the same check and message as for raw data (.pcaCheckErrors)
+  sds <- 1:4
+  covMatrix <- as.data.frame(0.5 * outer(sds, sds) + diag(0.5 * sds^2))
+  colnames(covMatrix) <- c("x1", "x2", "x3", "x4")
+  options <- defaultOptions
+  options$variables <- colnames(covMatrix)
+  options$dataType <- "varianceCovariance"
+  options$bartlettTest <- TRUE
+  options$sampleSize <- 3
+  results <- runEfaOnMatrix(covMatrix, options)
+  bartlettTable <- results[["results"]][["modelContainer"]][["collection"]][["modelContainer_bartlettTable"]]
+  expect_identical(bartlettTable[["error"]][["errorMessage"]], "Data not valid: there are more variables than observations")
+  expect_length(bartlettTable[["data"]], 0L)
+})
+
+test_that("Bartlett's test with variance-covariance matrix input gives an error with fewer than 3 cases", {
+  # 2 variables and a sample size of 2: Bartlett's chi2 = -(2 - 1 - 9 / 6) * log(1 - 0.5^2) would be negative;
+  # the same minimum of 3 cases and message as for raw data (.pcaCheckErrors)
+  covMatrix <- data.frame(x1 = c(1, 1), x2 = c(1, 4))
+  options <- defaultOptions
+  options$variables <- colnames(covMatrix)
+  options$dataType <- "varianceCovariance"
+  options$bartlettTest <- TRUE
+  options$sampleSize <- 2
+  results <- runEfaOnMatrix(covMatrix, options)
+  bartlettTable <- results[["results"]][["modelContainer"]][["collection"]][["modelContainer_bartlettTable"]]
+  expect_identical(bartlettTable[["error"]][["errorMessage"]], "Not enough valid cases (2) to run this analysis")
+  expect_length(bartlettTable[["data"]], 0L)
+})

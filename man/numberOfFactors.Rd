@@ -13,7 +13,7 @@ numberOfFactors(
   eigenvalueThreshold = 1,
   mapTable = FALSE,
   naAction = "pairwise",
-  parallelAnalysisIterations = 20,
+  parallelAnalysisIterations = 100,
   parallelAnalysisTable = TRUE,
   parallelAnalysisThreshold = "percentile95",
   plotHeight = 320,

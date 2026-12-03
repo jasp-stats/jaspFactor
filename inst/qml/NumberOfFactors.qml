@@ -123,7 +123,7 @@ Form
 			{
 				name:			"parallelAnalysisIterations"
 				label:			qsTr("Number of iterations")
-				defaultValue:	20
+				defaultValue:	100
 				min:			2
 				info: qsTr("The number of random datasets generated for the parallel analysis. The threshold, particularly the 95th percentile, becomes more stable with more iterations.")
 			}

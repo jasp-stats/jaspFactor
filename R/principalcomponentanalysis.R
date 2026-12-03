@@ -297,6 +297,13 @@ principalComponentAnalysisInternal <- function(jaspResults, dataset, options, ..
   return(pcaResult)
 }
 
+# PC = principal (unrotated) component, RC = rotated component, for orthogonal and oblique rotations alike;
+# psych does not rotate a single component, so that stays PC. (psych itself names some oblique solutions TC, e.g. oblimin.)
+.pcaComponentPrefix <- function(options, nComponents) {
+  rotated <- nComponents > 1 && !(options[["rotationMethod"]] == "orthogonal" && options[["rotationMethodOrthogonal"]] == "none")
+  return(if (rotated) "RC" else "PC")
+}
+
 # Output functions ----
 .pcaGoodnessOfFitTable <- function(modelContainer, dataset, options, ready) {
   if (!is.null(modelContainer[["goodnessOfFitTable"]])) return()
@@ -343,7 +350,7 @@ principalComponentAnalysisInternal <- function(jaspResults, dataset, options, ..
   pcaResults <- modelContainer[["model"]][["object"]]
   loads <- loadings(pcaResults)
 
-  coltitle <- if (options[["rotationMethod"]] == "orthogonal") "PC" else "RC"
+  coltitle <- .pcaComponentPrefix(options, ncol(loads))
   for (i in seq_len(ncol(loads))) {
     loadingsTable$addColumnInfo(name = paste0("c", i), title = paste0(coltitle, i), type = "number", format = "dp:3")
   }
@@ -402,7 +409,7 @@ principalComponentAnalysisInternal <- function(jaspResults, dataset, options, ..
   structure  <- if (correlated) pattern %*% pcaResults[["Phi"]] else pattern
 
   for (i in seq_len(ncol(structure)))
-    structureTable$addColumnInfo(name = paste0("c", i), title = paste0("RC", i), type = "number", format = "dp:3")
+    structureTable$addColumnInfo(name = paste0("c", i), title = paste0(.pcaComponentPrefix(options, ncol(structure)), i), type = "number", format = "dp:3")
 
   # psych does not rotate a single component
   if (correlated)
@@ -561,8 +568,7 @@ principalComponentAnalysisInternal <- function(jaspResults, dataset, options, ..
   PS <- pcaResult$r.scores
 
   # Variable names
-  xName   <- ifelse(options$rotationMethod == "orthogonal" && options$rotationMethodOrthogonal == "none", "PC", "RC")
-  factors <- paste0(xName, seq_len(ncol(LY)))
+  factors <- paste0(.pcaComponentPrefix(options, ncol(LY)), seq_len(ncol(LY)))
   labels  <- rownames(LY)
 
   # Number of variables:
@@ -592,17 +598,21 @@ principalComponentAnalysisInternal <- function(jaspResults, dataset, options, ..
   E_resid <- data.frame(
     from   = labels,
     to     = labels,
-    weight = diag(TE)
+    weight = diag(TE)[ord]
   )
 
-  # Factor correlations:
-  E_cor <- data.frame(
-    from   = c(factors[col(PS)]),
-    to     = c(factors[row(PS)]),
-    weight = c(PS),
-    stringsAsFactors = FALSE
-  )
-  E_cor <- E_cor[E_cor$from != E_cor$to, ]
+  # Component correlations (none for a single component):
+  if (nFactor == 1) {
+    E_cor <- data.frame(from = character(0), to = character(0), weight = numeric(0))
+  } else {
+    E_cor <- data.frame(
+      from   = c(factors[col(PS)]),
+      to     = c(factors[row(PS)]),
+      weight = c(PS),
+      stringsAsFactors = FALSE
+    )
+    E_cor <- E_cor[E_cor$from != E_cor$to, ]
+  }
 
   # Combine everything:
   edge_df <- rbind(E_loadings, E_resid, E_cor)
@@ -616,23 +626,26 @@ principalComponentAnalysisInternal <- function(jaspResults, dataset, options, ..
   )
 
   # Compute curvature of correlations:
-  # Numeric edgelist:
-  E_cor_numeric <- cbind(match(E_cor$from, factors), match(E_cor$to, factors))
+  dist <- numeric(0)
+  if (nrow(E_cor) > 0) {
+    # Numeric edgelist:
+    E_cor_numeric <- cbind(match(E_cor$from, factors), match(E_cor$to, factors))
 
-  # Compute distance:
-  dist <- abs(layout_mat[E_cor_numeric[,1], 2] - layout_mat[E_cor_numeric[,2], 2])
-  min <- 2
-  max <- 8
+    # Compute distance:
+    dist <- abs(layout_mat[E_cor_numeric[,1], 2] - layout_mat[E_cor_numeric[,2], 2])
+    min <- 2
+    max <- 8
 
-  # Scale to max:
-  dist <- min + dist / (max(dist)) * (max - min)
-  if (length(unique(dist)) == 1) {
-    dist[] <- mean(c(max, min))
+    # Scale to max:
+    dist <- min + dist / (max(dist)) * (max - min)
+    if (length(unique(dist)) == 1) {
+      dist[] <- mean(c(max, min))
+    }
+
+    # Scale to plot width:
+    Scale <- sqrt(path$width^2 + path$height^2) / sqrt(480^2 + 300^2)
+    dist <- 1 / Scale * dist
   }
-
-  # Scale to plot width:
-  Scale <- sqrt(path$width^2 + path$height^2) / sqrt(480^2 + 300^2)
-  dist <- 1 / Scale * dist
 
   # Curvature:
   curve <- c(rep(0, nrow(E_loadings)), rep(0, nrow(E_resid)), dist)

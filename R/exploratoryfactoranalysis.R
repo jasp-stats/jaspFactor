@@ -614,12 +614,13 @@ exploratoryFactorAnalysisInternal <- function(jaspResults, dataset, options, ...
   efaResult <- modelContainer[["model"]][["object"]]
   LY <- as.matrix(loadings(efaResult))
   TE <- diag(efaResult$uniqueness)
-  PS <- efaResult$r.scores
-
+  # factor correlations as in the Factor Correlations table: Phi, not r.scores (correlations of the estimated
+  # factor scores, which differ from Phi and are nonzero even for orthogonal rotations)
+  PS <- if (efaResult$factors > 1 && options[["rotationMethod"]] == "oblique") efaResult$Phi
 
   # Variable names
-  xName   <- ifelse(options$rotationMethod == "orthogonal" && options$rotationMethodOrthogonal == "none", "PC", "RC")
-  factors <- paste0(xName, seq_len(ncol(LY)))
+  # factors, not components: F1, F2, ... (the tables say "Factor 1", ...)
+  factors <- paste0("F", seq_len(ncol(LY)))
   labels  <- rownames(LY)
 
   # Number of variables:
@@ -649,12 +650,12 @@ exploratoryFactorAnalysisInternal <- function(jaspResults, dataset, options, ...
   E_resid <- data.frame(
     from   = labels,
     to     = labels,
-    weight = diag(TE)
+    weight = diag(TE)[ord]
   )
 
-  # Factor correlations:
-  if (efaResult$factors == 1) {
-    E_cor <- data.frame(from = NULL, to = NULL, weight = NULL)
+  # Factor correlations (none for one factor or an orthogonal rotation):
+  if (is.null(PS)) {
+    E_cor <- data.frame(from = character(0), to = character(0), weight = numeric(0))
   } else {
     E_cor <- data.frame(
       from   = c(factors[col(PS)]),
@@ -677,23 +678,26 @@ exploratoryFactorAnalysisInternal <- function(jaspResults, dataset, options, ...
   )
 
   # Compute curvature of correlations:
-  # Numeric edgelist:
-  E_cor_numeric <- cbind(match(E_cor$from, factors), match(E_cor$to, factors))
+  dist <- numeric(0)
+  if (nrow(E_cor) > 0) {
+    # Numeric edgelist:
+    E_cor_numeric <- cbind(match(E_cor$from, factors), match(E_cor$to, factors))
 
-  # Compute distance:
-  dist <- abs(layout_mat[E_cor_numeric[,1], 2] - layout_mat[E_cor_numeric[,2], 2])
-  min <- 2
-  max <- 8
+    # Compute distance:
+    dist <- abs(layout_mat[E_cor_numeric[,1], 2] - layout_mat[E_cor_numeric[,2], 2])
+    min <- 2
+    max <- 8
 
-  # Scale to max:
-  dist <- min + dist / (max(dist)) * (max - min)
-  if (length(unique(dist)) == 1) {
-    dist[] <- mean(c(max, min))
+    # Scale to max:
+    dist <- min + dist / (max(dist)) * (max - min)
+    if (length(unique(dist)) == 1) {
+      dist[] <- mean(c(max, min))
+    }
+
+    # Scale to plot width:
+    Scale <- sqrt(path$width^2 + path$height^2) / sqrt(480^2 + 300^2)
+    dist <- 1 / Scale * dist
   }
-
-  # Scale to plot width:
-  Scale <- sqrt(path$width^2 + path$height^2) / sqrt(480^2 + 300^2)
-  dist <- 1 / Scale * dist
 
   # Curvature:
   curve <- c(rep(0, nrow(E_loadings)), rep(0, nrow(E_resid)), dist)

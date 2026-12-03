@@ -337,7 +337,6 @@ test_that("Component Loadings table results match for mixed based", {
 
 
 # variance covariance matrix input
-# this test fails because columnIndexInData does not play nice with jaspTools
 dt <- read.csv(testthat::test_path("holzingerswineford.csv"))
 cdt <- as.data.frame(cov(dt[, 7:15]))
 options <- list(
@@ -367,10 +366,9 @@ options <- list(
 )
 
 set.seed(1)
-results <- runAnalysis("principalComponentAnalysis", cdt, options, makeTests = F)
+results <- runAnalysisOnMatrix("principalComponentAnalysis", cdt, options)
 
 test_that("Component Characteristics table results match", {
-  skip("Skip test because columnIndexInData does not play nice with jaspTools yet")
   table <- results[["results"]][["modelContainer"]][["collection"]][["modelContainer_eigenTable"]][["data"]]
   jaspTools::expect_equal_tables(table,
                                  list("Component 1", 0.357371575715301, 3.2163441814377, 0.357371575715301
@@ -378,14 +376,12 @@ test_that("Component Characteristics table results match", {
 })
 
 test_that("Chi-squared Test table results match", {
-  skip("Skip test because columnIndexInData does not play nice with jaspTools yet")
   table <- results[["results"]][["modelContainer"]][["collection"]][["modelContainer_goodnessOfFitTable"]][["data"]]
   jaspTools::expect_equal_tables(table,
                                  list(268.944880177337, 27, "Model", 1.0379031932901e-41))
 })
 
 test_that("Component Loadings table results match", {
-  skip("Skip test because columnIndexInData does not play nice with jaspTools yet")
   table <- results[["results"]][["modelContainer"]][["collection"]][["modelContainer_loadingsTable"]][["data"]]
   jaspTools::expect_equal_tables(table,
                                  list(0.658301970425138, 0.566638515734381, "x1", 0.389685299082607,
@@ -492,4 +488,56 @@ test_that("One component with an oblique selection reports no rotation", {
   }
   eigenFootnotes <- unlist(lapply(collection[["modelContainer_eigenTable"]][["footnotes"]], `[[`, "text"))
   testthat::expect_false(any(grepl("take the component correlations into account", eigenFootnotes, fixed = TRUE)))
+})
+
+# Bartlett's test with variance-covariance matrix input
+
+test_that("Bartlett's test uses the entered sample size with variance-covariance matrix input", {
+  # every correlation is 0.5 (standard deviations 1 to 4), so det(R) = 0.5^3 * (1 + 3 * 0.5) = 0.3125;
+  # Bartlett (1951): chi2 = -(n - 1 - (2p + 5) / 6) * log(det(R)) with df = p(p - 1) / 2 = 6
+  sds <- 1:4
+  covMatrix <- as.data.frame(0.5 * outer(sds, sds) + diag(0.5 * sds^2))
+  colnames(covMatrix) <- c("x1", "x2", "x3", "x4")
+  options <- defaultOptions
+  options$variables <- colnames(covMatrix)
+  options$dataType <- "varianceCovariance"
+  options$bartlettTest <- TRUE
+  options$sampleSize <- 12
+  results <- runAnalysisOnMatrix("principalComponentAnalysis", covMatrix, options)
+  table <- results[["results"]][["modelContainer"]][["collection"]][["modelContainer_bartlettTable"]][["data"]]
+  chisq <- -(12 - 1 - (2 * 4 + 5) / 6) * log(0.3125)
+  jaspTools::expect_equal_tables(table, list(chisq, 6, pchisq(chisq, 6, lower.tail = FALSE)))
+  # as JASP prints them (dp:3): 10.274 and .114; before this fix, which used n = 100 for every sample size, 112.632 and < .001
+  expect_identical(sprintf("%.3f", c(table[[1]][["chisq"]], table[[1]][["pval"]])), c("10.274", "0.114"))
+})
+
+test_that("Bartlett's test with variance-covariance matrix input gives an error when there are more variables than observations", {
+  # 4 variables and a sample size of 3: the same check and message as for raw data (.pcaCheckErrors)
+  sds <- 1:4
+  covMatrix <- as.data.frame(0.5 * outer(sds, sds) + diag(0.5 * sds^2))
+  colnames(covMatrix) <- c("x1", "x2", "x3", "x4")
+  options <- defaultOptions
+  options$variables <- colnames(covMatrix)
+  options$dataType <- "varianceCovariance"
+  options$bartlettTest <- TRUE
+  options$sampleSize <- 3
+  results <- runAnalysisOnMatrix("principalComponentAnalysis", covMatrix, options)
+  bartlettTable <- results[["results"]][["modelContainer"]][["collection"]][["modelContainer_bartlettTable"]]
+  expect_identical(bartlettTable[["error"]][["errorMessage"]], "Data not valid: there are more variables than observations")
+  expect_length(bartlettTable[["data"]], 0L)
+})
+
+test_that("Bartlett's test with variance-covariance matrix input gives an error with fewer than 3 cases", {
+  # 2 variables and a sample size of 2: Bartlett's chi2 = -(2 - 1 - 9 / 6) * log(1 - 0.5^2) would be negative;
+  # the same minimum of 3 cases and message as for raw data (.pcaCheckErrors)
+  covMatrix <- data.frame(x1 = c(1, 1), x2 = c(1, 4))
+  options <- defaultOptions
+  options$variables <- colnames(covMatrix)
+  options$dataType <- "varianceCovariance"
+  options$bartlettTest <- TRUE
+  options$sampleSize <- 2
+  results <- runAnalysisOnMatrix("principalComponentAnalysis", covMatrix, options)
+  bartlettTable <- results[["results"]][["modelContainer"]][["collection"]][["modelContainer_bartlettTable"]]
+  expect_identical(bartlettTable[["error"]][["errorMessage"]], "Not enough valid cases (2) to run this analysis")
+  expect_length(bartlettTable[["data"]], 0L)
 })

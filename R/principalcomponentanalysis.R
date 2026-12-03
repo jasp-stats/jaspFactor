@@ -598,17 +598,21 @@ principalComponentAnalysisInternal <- function(jaspResults, dataset, options, ..
   E_resid <- data.frame(
     from   = labels,
     to     = labels,
-    weight = diag(TE)
+    weight = diag(TE)[ord]
   )
 
-  # Factor correlations:
-  E_cor <- data.frame(
-    from   = c(factors[col(PS)]),
-    to     = c(factors[row(PS)]),
-    weight = c(PS),
-    stringsAsFactors = FALSE
-  )
-  E_cor <- E_cor[E_cor$from != E_cor$to, ]
+  # Component correlations (none for a single component):
+  if (nFactor == 1) {
+    E_cor <- data.frame(from = character(0), to = character(0), weight = numeric(0))
+  } else {
+    E_cor <- data.frame(
+      from   = c(factors[col(PS)]),
+      to     = c(factors[row(PS)]),
+      weight = c(PS),
+      stringsAsFactors = FALSE
+    )
+    E_cor <- E_cor[E_cor$from != E_cor$to, ]
+  }
 
   # Combine everything:
   edge_df <- rbind(E_loadings, E_resid, E_cor)
@@ -622,23 +626,26 @@ principalComponentAnalysisInternal <- function(jaspResults, dataset, options, ..
   )
 
   # Compute curvature of correlations:
-  # Numeric edgelist:
-  E_cor_numeric <- cbind(match(E_cor$from, factors), match(E_cor$to, factors))
+  dist <- numeric(0)
+  if (nrow(E_cor) > 0) {
+    # Numeric edgelist:
+    E_cor_numeric <- cbind(match(E_cor$from, factors), match(E_cor$to, factors))
 
-  # Compute distance:
-  dist <- abs(layout_mat[E_cor_numeric[,1], 2] - layout_mat[E_cor_numeric[,2], 2])
-  min <- 2
-  max <- 8
+    # Compute distance:
+    dist <- abs(layout_mat[E_cor_numeric[,1], 2] - layout_mat[E_cor_numeric[,2], 2])
+    min <- 2
+    max <- 8
 
-  # Scale to max:
-  dist <- min + dist / (max(dist)) * (max - min)
-  if (length(unique(dist)) == 1) {
-    dist[] <- mean(c(max, min))
+    # Scale to max:
+    dist <- min + dist / (max(dist)) * (max - min)
+    if (length(unique(dist)) == 1) {
+      dist[] <- mean(c(max, min))
+    }
+
+    # Scale to plot width:
+    Scale <- sqrt(path$width^2 + path$height^2) / sqrt(480^2 + 300^2)
+    dist <- 1 / Scale * dist
   }
-
-  # Scale to plot width:
-  Scale <- sqrt(path$width^2 + path$height^2) / sqrt(480^2 + 300^2)
-  dist <- 1 / Scale * dist
 
   # Curvature:
   curve <- c(rep(0, nrow(E_loadings)), rep(0, nrow(E_resid)), dist)

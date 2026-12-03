@@ -217,17 +217,19 @@ exploratoryFactorAnalysisInternal <- function(jaspResults, dataset, options, ...
     polyTetraCor <- .efaComputePolyCorMatrix(modelContainer, dataset, options)
     if (is.null(polyTetraCor)) return()
     bar <- psych::cortest.bartlett(polyTetraCor, n = nrow(dataset))
+  } else if (options[["dataType"]] == "raw") {
+    bar <- psych::cortest.bartlett(dataset)
   } else {
-    if (options[["dataType"]] == "raw")
-      bar <- psych::cortest.bartlett(dataset)
-    else if (options[["sampleSize"]] < 3) {
+    # matrix input: same minimum cases and variables-vs-observations checks as .pcaCheckErrors does for raw data
+    if (options[["sampleSize"]] < 3) {
       bartlettTable$setError(gettextf("Not enough valid cases (%i) to run this analysis", options[["sampleSize"]]))
       return()
-    } else if (ncol(dataset) > options[["sampleSize"]]) {
+    }
+    if (ncol(dataset) > options[["sampleSize"]]) {
       bartlettTable$setError(gettext("Data not valid: there are more variables than observations"))
       return()
-    } else
-      bar <- psych::cortest.bartlett(cov2cor(as.matrix(dataset)), n = options[["sampleSize"]])
+    }
+    bar <- psych::cortest.bartlett(cov2cor(as.matrix(dataset)), n = options[["sampleSize"]])
   }
 
   bartlettTable[["chisq"]] <- bar[["chisq"]]

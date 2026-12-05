@@ -1,7 +1,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: jaspFactor 0.95.5\n"
-"POT-Creation-Date: 2026-11-28 03:29\n"
+"POT-Creation-Date: 2026-12-05 03:32\n"
 "PO-Revision-Date: 2026-07-04 04:35+0000\n"
 "Last-Translator: Zahid Rizky Fakhri <zahidrizkyfakhri@gmail.com>\n"
 "Language-Team: Indonesian <https://hosted.weblate.org/projects/jasp/"
@@ -587,6 +587,12 @@ msgstr "Keseluruhan MSA"
 msgid "Bartlett's Test"
 msgstr "Uji Bartlett"
 
+msgid "Not enough valid cases (%i) to run this analysis"
+msgstr "Tidak cukup kasus valid (%i) untuk menjalankan analisis ini"
+
+msgid "Data not valid: there are more variables than observations"
+msgstr "Data tidak valid: ada lebih banyak variabel dari observasi"
+
 msgid "Mardia's Test of Multivariate Normality"
 msgstr "Uji Normalitas Multivariat Mardia"
 
@@ -925,14 +931,8 @@ msgstr "Semua sel harus numerik."
 msgid "Too many %1$s requested (%2$i) for the amount of included variables"
 msgstr "Terlalu banyak %1$s diminta (%2$i) untuk jumlah variabel disertakan"
 
-msgid "Not enough valid cases (%i) to run this analysis"
-msgstr "Tidak cukup kasus valid (%i) untuk menjalankan analisis ini"
-
 msgid "Data not valid: variance is zero in each row"
 msgstr "Data tidak valid: varians adalah nol di setiap baris"
-
-msgid "Data not valid: there are more variables than observations"
-msgstr "Data tidak valid: ada lebih banyak variabel dari observasi"
 
 msgid "Data not valid: too many missing values in variable(s) %s."
 msgstr "Data tidak valid: terlalu banyak nilai hilang di variabel %s."

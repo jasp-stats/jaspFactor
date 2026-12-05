@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: R 3.6.1\n"
 "Report-Msgid-Bugs-To: github.com/jasp-stats/jasp-issues/issues\n"
-"POT-Creation-Date: 2026-11-28 03:29\n"
+"POT-Creation-Date: 2026-12-05 03:32\n"
 "PO-Revision-Date: 2026-11-28 18:16+0000\n"
 "Last-Translator: Koji Kosugi <kosugitti@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Japanese <https://hosted.weblate.org/projects/jasp/jaspfactor-"
@@ -645,6 +645,12 @@ msgstr "全体的な MSA"
 msgid "Bartlett's Test"
 msgstr "Bartlettの検定"
 
+msgid "Not enough valid cases (%i) to run this analysis"
+msgstr "この分析を実行するには、有効なケース数 (%i) が十分ではありません。"
+
+msgid "Data not valid: there are more variables than observations"
+msgstr "データが無効: 観測値より多くの変数があります"
+
 msgid "Mardia's Test of Multivariate Normality"
 msgstr "Mardiaの多変量正規性検定"
 
@@ -979,14 +985,8 @@ msgstr "すべてのセルは数値でなければなりません。"
 msgid "Too many %1$s requested (%2$i) for the amount of included variables"
 msgstr "含まれる変数の数に対して、要求された %1$s (%2$i) が多すぎます"
 
-msgid "Not enough valid cases (%i) to run this analysis"
-msgstr "この分析を実行するには、有効なケース数 (%i) が十分ではありません。"
-
 msgid "Data not valid: variance is zero in each row"
 msgstr "データが無効です: 各行の分散が 0 です"
-
-msgid "Data not valid: there are more variables than observations"
-msgstr "データが無効: 観測値より多くの変数があります"
 
 msgid "Data not valid: too many missing values in variable(s) %s."
 msgstr "データが無効です: 変数 %s の欠損値が多すぎます。"

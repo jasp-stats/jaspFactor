@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: R 3.6.1\n"
 "Report-Msgid-Bugs-To: github.com/jasp-stats/jasp-issues/issues\n"
-"POT-Creation-Date: 2026-11-28 03:29\n"
+"POT-Creation-Date: 2026-12-05 03:32\n"
 "PO-Revision-Date: 2026-01-28 10:47+0000\n"
 "Last-Translator: Wendel Paulo Silvestre <wpsilvestre@ucs.br>\n"
 "Language-Team: Portuguese <https://hosted.weblate.org/projects/jasp/"
@@ -602,6 +602,12 @@ msgstr "MSA geral"
 msgid "Bartlett's Test"
 msgstr "Teste de Bartlett"
 
+msgid "Not enough valid cases (%i) to run this analysis"
+msgstr "Não há casos válidos suficientes (%i) para executar esta análise"
+
+msgid "Data not valid: there are more variables than observations"
+msgstr "Os dados não são válidos: há mais variáveis do que observações"
+
 msgid "Mardia's Test of Multivariate Normality"
 msgstr "Teste de Mardia de Normalidade Multivariada"
 
@@ -926,14 +932,8 @@ msgstr ""
 "Muitos fatores %1$s solicitados (%2$i) para a quantidade de variáveis "
 "incluídas"
 
-msgid "Not enough valid cases (%i) to run this analysis"
-msgstr "Não há casos válidos suficientes (%i) para executar esta análise"
-
 msgid "Data not valid: variance is zero in each row"
 msgstr "Dados inválidos: a variância é zero em cada linha"
-
-msgid "Data not valid: there are more variables than observations"
-msgstr "Os dados não são válidos: há mais variáveis do que observações"
 
 msgid "Data not valid: too many missing values in variable(s) %s."
 msgstr "Dados inválidos: muitos valores ausentes em variável(is) %s."

@@ -1,7 +1,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: jaspFactor 0.15.0\n"
-"POT-Creation-Date: 2026-11-28 03:29\n"
+"POT-Creation-Date: 2026-12-05 03:32\n"
 "PO-Revision-Date: 2026-12-03 04:51+0000\n"
 "Last-Translator: 陳正昌 <chencc99@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Chinese (Traditional Han script) <https://hosted.weblate.org/"
@@ -615,6 +615,12 @@ msgstr "整體MSA"
 msgid "Bartlett's Test"
 msgstr "Bartlett's 球形檢定"
 
+msgid "Not enough valid cases (%i) to run this analysis"
+msgstr "因樣本數不足 (%i) 而無法執行此分析"
+
+msgid "Data not valid: there are more variables than observations"
+msgstr "無效資料: 變項數多於樣本數"
+
 msgid "Mardia's Test of Multivariate Normality"
 msgstr "Mardia 多元常態性檢定"
 
@@ -940,14 +946,8 @@ msgstr "所有細格內容皆須為數字。"
 msgid "Too many %1$s requested (%2$i) for the amount of included variables"
 msgstr "請求的 %1$s 數量過多（%2$i），相對於已納入的變數數量不足"
 
-msgid "Not enough valid cases (%i) to run this analysis"
-msgstr "因樣本數不足 (%i) 而無法執行此分析"
-
 msgid "Data not valid: variance is zero in each row"
 msgstr "無效資料: 每列的變異數皆為零"
-
-msgid "Data not valid: there are more variables than observations"
-msgstr "無效資料: 變項數多於樣本數"
 
 msgid "Data not valid: too many missing values in variable(s) %s."
 msgstr "資料無效: %s 變數的遺漏值過多。"

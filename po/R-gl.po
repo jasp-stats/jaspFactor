@@ -6,7 +6,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: \n"
-"POT-Creation-Date: 2026-11-28 03:29\n"
+"POT-Creation-Date: 2026-12-05 03:32\n"
 "PO-Revision-Date: 2026-08-10 14:03+0000\n"
 "Last-Translator: ecadrian <ecadrian@hotmail.com>\n"
 "Language-Team: Galician <https://hosted.weblate.org/projects/jasp/jaspfactor-"
@@ -605,6 +605,12 @@ msgstr "MIM (MSA) xeral"
 msgid "Bartlett's Test"
 msgstr "Proba de Bartlett"
 
+msgid "Not enough valid cases (%i) to run this analysis"
+msgstr "Non hai casos válidos (%i) abondo para executar esta análise"
+
+msgid "Data not valid: there are more variables than observations"
+msgstr "Datos incorrectos: hai máis variables que observacións"
+
 msgid "Mardia's Test of Multivariate Normality"
 msgstr "Proba de Mardia de Normalidade Multivariante"
 
@@ -944,14 +950,8 @@ msgstr "Tódalas celas deben ser numéricas."
 msgid "Too many %1$s requested (%2$i) for the amount of included variables"
 msgstr "Requírense %1$s de máis (%2$i) para a cantidade de variables incluídas"
 
-msgid "Not enough valid cases (%i) to run this analysis"
-msgstr "Non hai casos válidos (%i) abondo para executar esta análise"
-
 msgid "Data not valid: variance is zero in each row"
 msgstr "Datos incorrectos: varianza nula en cada fila"
-
-msgid "Data not valid: there are more variables than observations"
-msgstr "Datos incorrectos: hai máis variables que observacións"
 
 msgid "Data not valid: too many missing values in variable(s) %s."
 msgstr "Datos incorrectos: demasiados valores ausentes na(s) variable(s) %s."

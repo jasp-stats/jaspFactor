@@ -1,7 +1,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: jaspFactor 0.95.5\n"
-"POT-Creation-Date: 2026-11-28 03:29\n"
+"POT-Creation-Date: 2026-12-05 03:32\n"
 "PO-Revision-Date: 2025-12-08 20:00+0000\n"
 "Last-Translator: Marko Bojović <bojovicmarko@outlook.com>\n"
 "Language-Team: Serbian <https://hosted.weblate.org/projects/jasp/jaspfactor-"
@@ -580,6 +580,12 @@ msgstr ""
 msgid "Bartlett's Test"
 msgstr ""
 
+msgid "Not enough valid cases (%i) to run this analysis"
+msgstr ""
+
+msgid "Data not valid: there are more variables than observations"
+msgstr ""
+
 msgid "Mardia's Test of Multivariate Normality"
 msgstr ""
 
@@ -886,13 +892,7 @@ msgstr ""
 msgid "Too many %1$s requested (%2$i) for the amount of included variables"
 msgstr ""
 
-msgid "Not enough valid cases (%i) to run this analysis"
-msgstr ""
-
 msgid "Data not valid: variance is zero in each row"
-msgstr ""
-
-msgid "Data not valid: there are more variables than observations"
 msgstr ""
 
 msgid "Data not valid: too many missing values in variable(s) %s."

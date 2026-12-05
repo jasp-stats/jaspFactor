@@ -1,7 +1,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: jaspFactor 0.97.1\n"
-"POT-Creation-Date: 2026-11-28 03:29\n"
+"POT-Creation-Date: 2026-12-05 03:32\n"
 "PO-Revision-Date: 2026-11-12 10:20+0000\n"
 "Last-Translator: Fahad Mahfouz Al-Subhi "
 "<fahadalsubhi@users.noreply.hosted.weblate.org>\n"
@@ -576,6 +576,12 @@ msgstr "مقياس كفاية المعاينة الإجمالي (MSA)"
 msgid "Bartlett's Test"
 msgstr "اختبار بارتليت"
 
+msgid "Not enough valid cases (%i) to run this analysis"
+msgstr "عدد الحالات الصالحة (%i) غير كافٍ لإجراء هذا التحليل"
+
+msgid "Data not valid: there are more variables than observations"
+msgstr "البيانات غير صحيحة: هناك متغيرات أكثر من المشاهدات"
+
 msgid "Mardia's Test of Multivariate Normality"
 msgstr "اختبار مارديا للاعتدالية متعددة المتغيرات"
 
@@ -907,14 +913,8 @@ msgstr "جميع الخلايا يجب أن تكون رقمية."
 msgid "Too many %1$s requested (%2$i) for the amount of included variables"
 msgstr "عدد %1$s المطلوب (%2$i) كبير جدًا بالنسبة إلى عدد المتغيرات المدرجة"
 
-msgid "Not enough valid cases (%i) to run this analysis"
-msgstr "عدد الحالات الصالحة (%i) غير كافٍ لإجراء هذا التحليل"
-
 msgid "Data not valid: variance is zero in each row"
 msgstr "البيانات غير صالحة: التباين يساوي صفرًا في كل صف"
-
-msgid "Data not valid: there are more variables than observations"
-msgstr "البيانات غير صحيحة: هناك متغيرات أكثر من المشاهدات"
 
 msgid "Data not valid: too many missing values in variable(s) %s."
 msgstr "البيانات غير صالحة: قيم مفقودة كثيرة جدًا في المتغيرات %s."

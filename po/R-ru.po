@@ -1,7 +1,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: jaspFactor 0.15.0\n"
-"POT-Creation-Date: 2026-11-28 03:29\n"
+"POT-Creation-Date: 2026-12-05 03:32\n"
 "PO-Revision-Date: 2025-04-14 14:03+0000\n"
 "Last-Translator: MikeWinny <winny63@gmail.com>\n"
 "Language-Team: Russian <https://hosted.weblate.org/projects/jasp/jaspfactor-"
@@ -605,6 +605,12 @@ msgstr "Общий MSA"
 msgid "Bartlett's Test"
 msgstr "Критерий сферичности Бартлетта"
 
+msgid "Not enough valid cases (%i) to run this analysis"
+msgstr "Недостаточно существующих случаев (%i) для выполнения этого анализа"
+
+msgid "Data not valid: there are more variables than observations"
+msgstr "Недопустимые данные: переменных больше, чем наблюдений"
+
 msgid "Mardia's Test of Multivariate Normality"
 msgstr "Критерий Мардиа"
 
@@ -929,14 +935,8 @@ msgstr ""
 msgid "Too many %1$s requested (%2$i) for the amount of included variables"
 msgstr "Указано слишком много факторов (%i) для переменных"
 
-msgid "Not enough valid cases (%i) to run this analysis"
-msgstr "Недостаточно существующих случаев (%i) для выполнения этого анализа"
-
 msgid "Data not valid: variance is zero in each row"
 msgstr "Недопустимые данные: дисперсия равна нулю в каждой строке"
-
-msgid "Data not valid: there are more variables than observations"
-msgstr "Недопустимые данные: переменных больше, чем наблюдений"
 
 msgid "Data not valid: too many missing values in variable(s) %s."
 msgstr ""

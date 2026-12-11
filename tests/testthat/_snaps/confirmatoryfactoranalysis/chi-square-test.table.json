@@ -1,0 +1,56 @@
+{
+  "casesAcrossColumns": false,
+  "data": [
+    {
+      "chisq": 1281.5366384354224,
+      "df": 56,
+      "mod": "Baseline model",
+      "pvalue": ""
+    },
+    {
+      "chisq": 237.43035609537333,
+      "df": 38,
+      "mod": "Factor model",
+      "pvalue": 0
+    }
+  ],
+  "footnotes": [
+    {
+      "cols": null,
+      "myOrder": 0,
+      "rows": null,
+      "symbol": "<em>Note.<\/em>",
+      "text": " The estimator is DWLS. The test statistic is scaled.shifted. The standard error method is robust.sem."
+    }
+  ],
+  "name": "maincontainer_cfatab",
+  "overTitle": false,
+  "schema": {
+    "fields": [
+      {
+        "name": "mod",
+        "title": "Model",
+        "type": "string"
+      },
+      {
+        "format": "dp:3",
+        "name": "chisq",
+        "title": "Χ²",
+        "type": "number"
+      },
+      {
+        "name": "df",
+        "title": "df",
+        "type": "integer"
+      },
+      {
+        "format": "dp:3;p:.001",
+        "name": "pvalue",
+        "title": "p",
+        "type": "number"
+      }
+    ]
+  },
+  "status": "complete",
+  "title": "Chi-square test"
+}

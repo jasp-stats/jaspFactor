@@ -1,0 +1,124 @@
+{
+  "casesAcrossColumns": false,
+  "data": [
+    {
+      "ci.lower": 0.5242131737973987,
+      "ci.upper": 1.0944149016812097,
+      "est": 0.8093140377393042,
+      "group": "1",
+      "lhs": "Factor 1",
+      "pvalue": 2.6405707398424738e-08,
+      "se": 0.1454622973640051,
+      "z": 5.563737493531231
+    },
+    {
+      "ci.lower": 0.7597675726106021,
+      "ci.upper": 1.1992142630245173,
+      "est": 0.9794909178175597,
+      "group": "1",
+      "lhs": "Factor 2",
+      "pvalue": 0,
+      "se": 0.11210580752509092,
+      "z": 8.737200502287406
+    },
+    {
+      "ci.lower": 0.2147811794706905,
+      "ci.upper": 0.5527155707976582,
+      "est": 0.38374837513417437,
+      "group": "1",
+      "lhs": "Factor 3",
+      "pvalue": 8.533008756916871e-06,
+      "se": 0.08620933700633052,
+      "z": 4.4513551369267
+    },
+    {
+      "ci.lower": 0.5242131737973986,
+      "ci.upper": 1.0944149016812101,
+      "est": 0.8093140377393043,
+      "group": "2",
+      "lhs": "Factor 1",
+      "pvalue": 2.6405707398424738e-08,
+      "se": 0.14546229736400518,
+      "z": 5.563737493531228
+    },
+    {
+      "ci.lower": 0.7597675726106021,
+      "ci.upper": 1.1992142630245175,
+      "est": 0.9794909178175598,
+      "group": "2",
+      "lhs": "Factor 2",
+      "pvalue": 0,
+      "se": 0.11210580752509099,
+      "z": 8.737200502287402
+    },
+    {
+      "ci.lower": 0.2147811794706907,
+      "ci.upper": 0.5527155707976581,
+      "est": 0.3837483751341744,
+      "group": "2",
+      "lhs": "Factor 3",
+      "pvalue": 8.533008756916871e-06,
+      "se": 0.08620933700633045,
+      "z": 4.451355136926704
+    }
+  ],
+  "footnotes": [],
+  "name": "estimates_fv",
+  "overTitle": false,
+  "schema": {
+    "fields": [
+      {
+        "combine": true,
+        "name": "group",
+        "title": "Group",
+        "type": "string"
+      },
+      {
+        "combine": true,
+        "name": "lhs",
+        "title": "Factor",
+        "type": "string"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "est",
+        "title": "Estimate",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "se",
+        "title": "Std. Error",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "z",
+        "title": "z-value",
+        "type": "number"
+      },
+      {
+        "format": "dp:3;p:.001",
+        "name": "pvalue",
+        "title": "p",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "ci.lower",
+        "overTitle": "95% Confidence Interval",
+        "title": "Lower",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "ci.upper",
+        "overTitle": "95% Confidence Interval",
+        "title": "Upper",
+        "type": "number"
+      }
+    ]
+  },
+  "status": "complete",
+  "title": "Factor variances"
+}

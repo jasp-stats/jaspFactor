@@ -1,0 +1,71 @@
+{
+  "casesAcrossColumns": false,
+  "data": [
+    {
+      "aic": 445.4961309919181,
+      "bic": 458.5219819218586,
+      "classes": 1,
+      "df": 10,
+      "gsq": 144.72699195704556,
+      "llik": -217.74806549595905,
+      "nobs": 100
+    },
+    {
+      "aic": 316.29565880636255,
+      "bic": 344.9525308522316,
+      "classes": 2,
+      "df": 4,
+      "gsq": 3.5265197714981755,
+      "llik": -147.14782940318128,
+      "nobs": 100
+    }
+  ],
+  "footnotes": [],
+  "name": "modelContainer_fitTable",
+  "overTitle": false,
+  "schema": {
+    "fields": [
+      {
+        "name": "classes",
+        "title": "Classes",
+        "type": "integer"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "aic",
+        "title": "AIC",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "bic",
+        "title": "BIC",
+        "type": "number"
+      },
+      {
+        "format": "dp:3",
+        "name": "llik",
+        "title": "Log-likelihood",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "gsq",
+        "title": "G²",
+        "type": "number"
+      },
+      {
+        "name": "df",
+        "title": "df",
+        "type": "integer"
+      },
+      {
+        "name": "nobs",
+        "title": "N",
+        "type": "integer"
+      }
+    ]
+  },
+  "status": "complete",
+  "title": "Model Fit"
+}

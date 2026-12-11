@@ -1,0 +1,100 @@
+{
+  "casesAcrossColumns": false,
+  "data": [
+    {
+      "ci.lower": 0.2759612519493054,
+      "ci.upper": 0.6025519671608378,
+      "est": 0.4585097994882896,
+      "lhs": "Factor 1",
+      "op": "↔",
+      "pvalue": 4.455293689531459e-08,
+      "rhs": "Factor 2",
+      "se": 0.08379531366378436,
+      "z": 5.471783318670884
+    },
+    {
+      "ci.lower": 0.23909787742856314,
+      "ci.upper": 0.6910047147969942,
+      "est": 0.47053468289696976,
+      "lhs": "Factor 1",
+      "op": "↔",
+      "pvalue": 2.386414563493311e-05,
+      "rhs": "Factor 3",
+      "se": 0.11136171559046938,
+      "z": 4.225282274092761
+    },
+    {
+      "ci.lower": 0.07151988690529346,
+      "ci.upper": 0.44748382015872423,
+      "est": 0.28298555734616787,
+      "lhs": "Factor 2",
+      "op": "↔",
+      "pvalue": 0.0007468491592921289,
+      "rhs": "Factor 3",
+      "se": 0.08392772247605541,
+      "z": 3.371776917059839
+    }
+  ],
+  "footnotes": [],
+  "name": "estimates_fc",
+  "overTitle": false,
+  "schema": {
+    "fields": [
+      {
+        "name": "lhs",
+        "title": "",
+        "type": "string"
+      },
+      {
+        "name": "op",
+        "title": "",
+        "type": "string"
+      },
+      {
+        "name": "rhs",
+        "title": "",
+        "type": "string"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "est",
+        "title": "Std. estimate",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "se",
+        "title": "Std. Error",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "z",
+        "title": "z-value",
+        "type": "number"
+      },
+      {
+        "format": "dp:3;p:.001",
+        "name": "pvalue",
+        "title": "p",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "ci.lower",
+        "overTitle": "95% Confidence Interval",
+        "title": "Lower",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "ci.upper",
+        "overTitle": "95% Confidence Interval",
+        "title": "Upper",
+        "type": "number"
+      }
+    ]
+  },
+  "status": "complete",
+  "title": "Factor Covariances"
+}

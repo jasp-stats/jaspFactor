@@ -1,0 +1,72 @@
+{
+  "casesAcrossColumns": false,
+  "data": [
+    {
+      "coefs": 3.0201435883819023,
+      "dfs": 56,
+      "pval": 0.7061001545065404,
+      "statistics": 49.832369208301394,
+      "tests": "Skewness"
+    },
+    {
+      "coefs": 3.0201435883819023,
+      "dfs": 56,
+      "pval": 0.6350105901367022,
+      "statistics": 51.786323777730026,
+      "tests": "Small Sample Skewness"
+    },
+    {
+      "coefs": 44.9365639232773,
+      "dfs": null,
+      "pval": 0.11983488299724887,
+      "statistics": -1.5554670210901593,
+      "tests": "Kurtosis"
+    }
+  ],
+  "footnotes": [
+    {
+      "cols": null,
+      "myOrder": 0,
+      "rows": null,
+      "symbol": "<em>Note.<\/em>",
+      "text": "The statistic for skewness is assumed to be Chi^2 distributed and the statistic for kurtosis standard normal."
+    }
+  ],
+  "name": "modelContainer_mardiaTable",
+  "overTitle": false,
+  "schema": {
+    "fields": [
+      {
+        "format": "dp:3",
+        "name": "tests",
+        "title": "",
+        "type": "number"
+      },
+      {
+        "format": "dp:3",
+        "name": "coefs",
+        "title": "Value",
+        "type": "number"
+      },
+      {
+        "format": "dp:3",
+        "name": "statistics",
+        "title": "Statistic",
+        "type": "number"
+      },
+      {
+        "name": "dfs",
+        "title": "df",
+        "type": "integer"
+      },
+      {
+        "format": "dp:3;p:.001",
+        "name": "pval",
+        "title": "p",
+        "type": "number"
+      }
+    ]
+  },
+  "status": "complete",
+  "title": "Mardia's Test of Multivariate Normality"
+}

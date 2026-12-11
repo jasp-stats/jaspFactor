@@ -1,0 +1,57 @@
+{
+  "casesAcrossColumns": false,
+  "data": [
+    {
+      "cat1": 0.98,
+      "cat2": 2.8022505792737663e-31,
+      "cat3": 0.02,
+      "cat4": 1.3192776187809736e-31,
+      "class": "Class 1"
+    },
+    {
+      "cat1": 2.863239762233471e-38,
+      "cat2": 0.98,
+      "cat3": 5.64991048325431e-38,
+      "cat4": 0.02,
+      "class": "Class 2"
+    }
+  ],
+  "footnotes": [],
+  "name": "modelContainer_model_2_probsContainer_facOutlier",
+  "overTitle": false,
+  "schema": {
+    "fields": [
+      {
+        "name": "class",
+        "title": "Class",
+        "type": "string"
+      },
+      {
+        "format": "dp:3",
+        "name": "cat1",
+        "title": "f1",
+        "type": "number"
+      },
+      {
+        "format": "dp:3",
+        "name": "cat2",
+        "title": "f2",
+        "type": "number"
+      },
+      {
+        "format": "dp:3",
+        "name": "cat3",
+        "title": "f3",
+        "type": "number"
+      },
+      {
+        "format": "dp:3",
+        "name": "cat4",
+        "title": "totallyridiculoussuperlongfactorme",
+        "type": "number"
+      }
+    ]
+  },
+  "status": "complete",
+  "title": "facOutlier"
+}

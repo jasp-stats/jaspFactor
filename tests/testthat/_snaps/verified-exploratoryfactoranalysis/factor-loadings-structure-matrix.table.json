@@ -1,0 +1,74 @@
+{
+  "casesAcrossColumns": false,
+  "data": [
+    {
+      "c1": "",
+      "c2": "",
+      "var": "contWide"
+    },
+    {
+      "c1": 0.6519143077277979,
+      "c2": "",
+      "var": "contcor1"
+    },
+    {
+      "c1": 1.0011891425594601,
+      "c2": "",
+      "var": "contcor2"
+    },
+    {
+      "c1": "",
+      "c2": "",
+      "var": "facFifty"
+    },
+    {
+      "c1": "",
+      "c2": 0.9978529818644478,
+      "var": "contExpon"
+    },
+    {
+      "c1": "",
+      "c2": "",
+      "var": "debCollin1"
+    },
+    {
+      "c1": "",
+      "c2": "",
+      "var": "debEqual1"
+    }
+  ],
+  "footnotes": [
+    {
+      "cols": null,
+      "myOrder": 0,
+      "rows": null,
+      "symbol": "<em>Note.<\/em>",
+      "text": "Applied rotation method is geominQ."
+    }
+  ],
+  "name": "modelContainer_structureTable",
+  "overTitle": false,
+  "schema": {
+    "fields": [
+      {
+        "name": "var",
+        "title": "",
+        "type": "string"
+      },
+      {
+        "format": "dp:3",
+        "name": "c1",
+        "title": "Factor 1",
+        "type": "number"
+      },
+      {
+        "format": "dp:3",
+        "name": "c2",
+        "title": "Factor 2",
+        "type": "number"
+      }
+    ]
+  },
+  "status": "complete",
+  "title": "Factor Loadings (Structure Matrix)"
+}

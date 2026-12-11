@@ -1,0 +1,85 @@
+{
+  "casesAcrossColumns": false,
+  "data": [
+    {
+      "ci.lower": 0.5242149014543249,
+      "ci.upper": 1.0944170607273198,
+      "est": 0.8093159810908224,
+      "lhs": "Visual",
+      "pvalue": 2.640432206213461e-08,
+      "se": 0.14546240741428848,
+      "z": 5.563746644078468
+    },
+    {
+      "ci.lower": 0.7597679457727509,
+      "ci.upper": 1.1992147999466285,
+      "est": 0.9794913728596897,
+      "lhs": "Textual",
+      "pvalue": 0,
+      "se": 0.11210584930135925,
+      "z": 8.737201305407831
+    },
+    {
+      "ci.lower": 0.21478073304729883,
+      "ci.upper": 0.5527145654809135,
+      "est": 0.38374764926410615,
+      "lhs": "Speed",
+      "pvalue": 8.533050804171438e-06,
+      "se": 0.08620919442887566,
+      "z": 4.451354078951588
+    }
+  ],
+  "footnotes": [],
+  "name": "estimates_fv",
+  "overTitle": false,
+  "schema": {
+    "fields": [
+      {
+        "combine": true,
+        "name": "lhs",
+        "title": "Factor",
+        "type": "string"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "est",
+        "title": "Estimate",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "se",
+        "title": "Std. Error",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "z",
+        "title": "z-value",
+        "type": "number"
+      },
+      {
+        "format": "dp:3;p:.001",
+        "name": "pvalue",
+        "title": "p",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "ci.lower",
+        "overTitle": "95% Confidence Interval",
+        "title": "Lower",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "ci.upper",
+        "overTitle": "95% Confidence Interval",
+        "title": "Upper",
+        "type": "number"
+      }
+    ]
+  },
+  "status": "complete",
+  "title": "Factor variances"
+}

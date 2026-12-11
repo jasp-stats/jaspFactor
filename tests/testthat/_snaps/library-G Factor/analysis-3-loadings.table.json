@@ -1,0 +1,74 @@
+{
+  "casesAcrossColumns": false,
+  "data": [
+    {
+      "c1": 0.9403674602927092,
+      "uni": 0.1157090396226399,
+      "var": "Residuals Classics"
+    },
+    {
+      "c1": 0.9072977559686565,
+      "uni": 0.17681078201424028,
+      "var": "Residuals French"
+    },
+    {
+      "c1": 0.8818546668503959,
+      "uni": 0.22233234655417722,
+      "var": "Residuals Mathematics"
+    },
+    {
+      "c1": 0.8052595911390027,
+      "uni": 0.3515569908786462,
+      "var": "Residuals English"
+    },
+    {
+      "c1": 0.5312210725608408,
+      "uni": 0.7178041720673098,
+      "var": "Residuals Pitch"
+    },
+    {
+      "c1": 0.29200352890184633,
+      "uni": 0.9147339391088686,
+      "var": "Residuals Light"
+    },
+    {
+      "c1": 0.2238657108865388,
+      "uni": 0.9498841434892646,
+      "var": "Residuals Weight"
+    }
+  ],
+  "footnotes": [
+    {
+      "cols": null,
+      "myOrder": 0,
+      "rows": null,
+      "symbol": "<em>Note.<\/em>",
+      "text": "No rotation applied, because there is only one component."
+    }
+  ],
+  "name": "modelContainer_loadingsTable",
+  "overTitle": false,
+  "schema": {
+    "fields": [
+      {
+        "name": "var",
+        "title": "",
+        "type": "string"
+      },
+      {
+        "format": "dp:3",
+        "name": "c1",
+        "title": "RC1",
+        "type": "number"
+      },
+      {
+        "format": "dp:3",
+        "name": "uni",
+        "title": "Uniqueness",
+        "type": "number"
+      }
+    ]
+  },
+  "status": "complete",
+  "title": "Component Loadings (Pattern Matrix)"
+}

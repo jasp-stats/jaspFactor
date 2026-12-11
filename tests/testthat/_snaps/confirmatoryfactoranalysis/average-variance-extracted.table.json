@@ -1,0 +1,61 @@
+{
+  "casesAcrossColumns": false,
+  "data": [
+    {
+      "ave": 0.30505183448730894,
+      "factor": "Factor 1",
+      "group": "1"
+    },
+    {
+      "ave": 0.7006203925888672,
+      "factor": "Factor 2",
+      "group": "1"
+    },
+    {
+      "ave": 0.44021286785213837,
+      "factor": "Factor 3",
+      "group": "1"
+    },
+    {
+      "ave": 0.429925397038028,
+      "factor": "Factor 1",
+      "group": "2"
+    },
+    {
+      "ave": 0.7405486561027681,
+      "factor": "Factor 2",
+      "group": "2"
+    },
+    {
+      "ave": 0.40067669276061346,
+      "factor": "Factor 3",
+      "group": "2"
+    }
+  ],
+  "footnotes": [],
+  "name": "resAveTable",
+  "overTitle": false,
+  "schema": {
+    "fields": [
+      {
+        "combine": true,
+        "name": "group",
+        "title": "Group",
+        "type": "string"
+      },
+      {
+        "name": "factor",
+        "title": "Factor",
+        "type": "string"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "ave",
+        "title": "AVE",
+        "type": "number"
+      }
+    ]
+  },
+  "status": "complete",
+  "title": "Average variance extracted"
+}

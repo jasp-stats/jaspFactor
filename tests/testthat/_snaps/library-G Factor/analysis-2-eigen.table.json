@@ -1,0 +1,70 @@
+{
+  "casesAcrossColumns": false,
+  "data": [
+    {
+      "comp": "Factor 1",
+      "cumpR": 0.46628398715336633,
+      "cumpU": 0.4662840321661645,
+      "propR": 0.46628398715336633,
+      "propU": 0.4662840321661645,
+      "sslR": 3.2639879100735643,
+      "sslU": 3.2639882251631485
+    }
+  ],
+  "footnotes": [],
+  "name": "modelContainer_eigenTable",
+  "overTitle": false,
+  "schema": {
+    "fields": [
+      {
+        "name": "comp",
+        "title": "",
+        "type": "string"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "sslU",
+        "overTitle": "Unrotated solution",
+        "title": "Eigenvalue",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "propU",
+        "overTitle": "Unrotated solution",
+        "title": "Proportion var.",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "cumpU",
+        "overTitle": "Unrotated solution",
+        "title": "Cumulative",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "sslR",
+        "overTitle": "Rotated solution",
+        "title": "SumSq. Loadings",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "propR",
+        "overTitle": "Rotated solution",
+        "title": "Proportion var.",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "cumpR",
+        "overTitle": "Rotated solution",
+        "title": "Cumulative",
+        "type": "number"
+      }
+    ]
+  },
+  "status": "complete",
+  "title": "Factor Characteristics"
+}

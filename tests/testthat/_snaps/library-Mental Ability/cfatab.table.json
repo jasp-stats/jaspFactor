@@ -1,0 +1,56 @@
+{
+  "casesAcrossColumns": false,
+  "data": [
+    {
+      "chisq": 918.8515892923842,
+      "df": 36,
+      "mod": "Baseline model",
+      "pvalue": ""
+    },
+    {
+      "chisq": 85.3055217699727,
+      "df": 24,
+      "mod": "Factor model",
+      "pvalue": 8.50255321704907e-09
+    }
+  ],
+  "footnotes": [
+    {
+      "cols": null,
+      "myOrder": 0,
+      "rows": null,
+      "symbol": "<em>Note.<\/em>",
+      "text": " The estimator is ML. The test statistic is standard. The standard error method is standard."
+    }
+  ],
+  "name": "maincontainer_cfatab",
+  "overTitle": false,
+  "schema": {
+    "fields": [
+      {
+        "name": "mod",
+        "title": "Model",
+        "type": "string"
+      },
+      {
+        "format": "dp:3",
+        "name": "chisq",
+        "title": "Χ²",
+        "type": "number"
+      },
+      {
+        "name": "df",
+        "title": "df",
+        "type": "integer"
+      },
+      {
+        "format": "dp:3;p:.001",
+        "name": "pvalue",
+        "title": "p",
+        "type": "number"
+      }
+    ]
+  },
+  "status": "complete",
+  "title": "Chi-square test"
+}

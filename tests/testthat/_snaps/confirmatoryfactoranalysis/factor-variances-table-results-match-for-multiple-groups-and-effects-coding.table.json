@@ -1,0 +1,144 @@
+{
+  "casesAcrossColumns": false,
+  "data": [
+    {
+      "ci.lower": -0.322593861704548,
+      "ci.upper": 0.37461123577292393,
+      "est": 0.026008687034187964,
+      "group": "Pasteur",
+      "lhs": "visual",
+      "pvalue": 0.8837399612760122,
+      "se": 0.1778617114847357,
+      "z": 0.1462298255036192
+    },
+    {
+      "ci.lower": 0.4533002323884636,
+      "ci.upper": 0.9523776942374558,
+      "est": 0.7028389633129597,
+      "group": "Pasteur",
+      "lhs": "textual",
+      "pvalue": 3.383411306678852e-08,
+      "se": 0.1273180185415782,
+      "z": 5.520341671696955
+    },
+    {
+      "ci.lower": 0.1018526953601204,
+      "ci.upper": 0.3633200037904625,
+      "est": 0.23258634957529145,
+      "group": "Pasteur",
+      "lhs": "speed",
+      "pvalue": 0.000488574525319363,
+      "se": 0.0667020696535148,
+      "z": 3.4869435203954806
+    },
+    {
+      "ci.lower": 0.12620105183092875,
+      "ci.upper": 0.3028787896717424,
+      "est": 0.21453992075133557,
+      "group": "Pasteur",
+      "lhs": "Second-Order",
+      "pvalue": 1.9362008605305903e-06,
+      "se": 0.04507167969269465,
+      "z": 4.759971720914338
+    },
+    {
+      "ci.lower": -0.12751401538148677,
+      "ci.upper": 0.23279749099831815,
+      "est": 0.0526417378084157,
+      "group": "Grant-White",
+      "lhs": "visual",
+      "pvalue": 0.5668451673227297,
+      "se": 0.09191788961988491,
+      "z": 0.5727039429006596
+    },
+    {
+      "ci.lower": 0.40254692341900444,
+      "ci.upper": 0.8184568958830896,
+      "est": 0.610501909651047,
+      "group": "Grant-White",
+      "lhs": "textual",
+      "pvalue": 8.7184031105636e-09,
+      "se": 0.10610143241016927,
+      "z": 5.7539459721048365
+    },
+    {
+      "ci.lower": 0.11213495378097238,
+      "ci.upper": 0.3906025523665614,
+      "est": 0.2513687530737669,
+      "group": "Grant-White",
+      "lhs": "speed",
+      "pvalue": 0.00040246307069602416,
+      "se": 0.07103895805793013,
+      "z": 3.5384634001639386
+    },
+    {
+      "ci.lower": 0.1887805086691393,
+      "ci.upper": 0.40735918871662513,
+      "est": 0.2980698486928822,
+      "group": "Grant-White",
+      "lhs": "Second-Order",
+      "pvalue": 9.016779256576513e-08,
+      "se": 0.055760891978527835,
+      "z": 5.345500011148704
+    }
+  ],
+  "footnotes": [],
+  "name": "estimates_fv",
+  "overTitle": false,
+  "schema": {
+    "fields": [
+      {
+        "combine": true,
+        "name": "group",
+        "title": "Group",
+        "type": "string"
+      },
+      {
+        "combine": true,
+        "name": "lhs",
+        "title": "Factor",
+        "type": "string"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "est",
+        "title": "Estimate",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "se",
+        "title": "Std. Error",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "z",
+        "title": "z-value",
+        "type": "number"
+      },
+      {
+        "format": "dp:3;p:.001",
+        "name": "pvalue",
+        "title": "p",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "ci.lower",
+        "overTitle": "95% Confidence Interval",
+        "title": "Lower",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "ci.upper",
+        "overTitle": "95% Confidence Interval",
+        "title": "Upper",
+        "type": "number"
+      }
+    ]
+  },
+  "status": "complete",
+  "title": "Factor variances"
+}

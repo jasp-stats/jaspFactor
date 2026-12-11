@@ -1,0 +1,75 @@
+{
+  "casesAcrossColumns": false,
+  "data": [
+    {
+      "c1": 0.7090689759444985,
+      "c2": -0.055882219913321506,
+      "uni": 0.49409836485057923,
+      "var": "contNormal"
+    },
+    {
+      "c1": -0.19841405630714676,
+      "c2": -0.7308071636225338,
+      "uni": 0.42655275185773134,
+      "var": "contGamma"
+    },
+    {
+      "c1": -0.15426764088890366,
+      "c2": 0.7669426362950327,
+      "uni": 0.38800048760739747,
+      "var": "debCollin1"
+    },
+    {
+      "c1": 0.6135194083183882,
+      "c2": 0.2586072714367461,
+      "uni": 0.5567162147766958,
+      "var": "contcor1"
+    },
+    {
+      "c1": -0.5601129338295584,
+      "c2": 0.05192079899389006,
+      "uni": 0.6835777319886809,
+      "var": "facFifty"
+    }
+  ],
+  "footnotes": [
+    {
+      "cols": null,
+      "myOrder": 0,
+      "rows": null,
+      "symbol": "<em>Note.<\/em>",
+      "text": "Applied rotation method is varimax."
+    }
+  ],
+  "name": "modelContainer_loadingsTable",
+  "overTitle": false,
+  "schema": {
+    "fields": [
+      {
+        "name": "var",
+        "title": "",
+        "type": "string"
+      },
+      {
+        "format": "dp:3",
+        "name": "c1",
+        "title": "PC1",
+        "type": "number"
+      },
+      {
+        "format": "dp:3",
+        "name": "c2",
+        "title": "PC2",
+        "type": "number"
+      },
+      {
+        "format": "dp:3",
+        "name": "uni",
+        "title": "Uniqueness",
+        "type": "number"
+      }
+    ]
+  },
+  "status": "complete",
+  "title": "Component Loadings"
+}

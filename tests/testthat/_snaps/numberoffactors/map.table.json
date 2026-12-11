@@ -1,0 +1,57 @@
+{
+  "casesAcrossColumns": false,
+  "data": [
+    {
+      "col": "0*",
+      "val": 0.0431404777895645
+    },
+    {
+      "col": "1",
+      "val": 0.05852907535673437
+    },
+    {
+      "col": "2",
+      "val": 0.11721132092755644
+    },
+    {
+      "col": "3",
+      "val": 0.22076635319894986
+    },
+    {
+      "col": "4",
+      "val": 0.46692540952611866
+    },
+    {
+      "col": "5",
+      "val": 1.0000000000007654
+    }
+  ],
+  "footnotes": [
+    {
+      "cols": null,
+      "myOrder": 0,
+      "rows": null,
+      "symbol": "<em>Note.<\/em>",
+      "text": "'*' = number of components suggested for retention, i.e., with the lowest average squared partial correlation. MAP is always based on principal components."
+    }
+  ],
+  "name": "nofContainer_mapTable",
+  "overTitle": false,
+  "schema": {
+    "fields": [
+      {
+        "name": "col",
+        "title": "Components partialled out",
+        "type": "string"
+      },
+      {
+        "format": "dp:4",
+        "name": "val",
+        "title": "Average squared partial correlation",
+        "type": "number"
+      }
+    ]
+  },
+  "status": "complete",
+  "title": "Velicer's Minimum Average Partial (MAP)"
+}

@@ -1,8 +1,8 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: jaspFactor 0.15.0\n"
-"POT-Creation-Date: 2026-11-14 03:29\n"
-"PO-Revision-Date: 2026-11-16 06:38+0000\n"
+"POT-Creation-Date: 2026-12-05 03:32\n"
+"PO-Revision-Date: 2026-12-03 04:51+0000\n"
 "Last-Translator: 陳正昌 <chencc99@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Chinese (Traditional Han script) <https://hosted.weblate.org/"
 "projects/jasp/jaspfactor-r/zh_Hant/>\n"
@@ -11,7 +11,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
-"X-Generator: Weblate 2026.12.dev0\n"
+"X-Generator: Weblate 2026.12.1.dev0\n"
 
 msgid "Second-Order"
 msgstr "二階"
@@ -264,7 +264,7 @@ msgid "RMSEA 90%% CI upper bound"
 msgstr "RMSEA 90%% 信賴區間上界"
 
 msgid "RMSEA p-value"
-msgstr "RMSEA p值"
+msgstr "RMSEA p 值"
 
 msgid "Standardized root mean square residual (SRMR)"
 msgstr "標準化殘差均方根 (SRMR)"
@@ -337,7 +337,7 @@ msgid "Group"
 msgstr "組別"
 
 msgid "Factor"
-msgstr "因子"
+msgstr "因素"
 
 msgid "Indicator"
 msgstr "指標"
@@ -394,7 +394,8 @@ msgstr "殘差共變數"
 msgid ""
 "Residual covariances between the pairs of indicators that were specified to "
 "covary, i.e., shared variance that is not accounted for by the factors."
-msgstr "被指定為具共變關係的指標配對間之殘差共變異數，即因子未能解釋的共同變異量。"
+msgstr ""
+"被指定為具共變關係的指標配對間之殘差共變異數，即因子未能解釋的共同變異量。"
 
 msgid "Factor Intercepts"
 msgstr "因素截距"
@@ -614,6 +615,12 @@ msgstr "整體MSA"
 msgid "Bartlett's Test"
 msgstr "Bartlett's 球形檢定"
 
+msgid "Not enough valid cases (%i) to run this analysis"
+msgstr "因樣本數不足 (%i) 而無法執行此分析"
+
+msgid "Data not valid: there are more variables than observations"
+msgstr "無效資料: 變項數多於樣本數"
+
 msgid "Mardia's Test of Multivariate Normality"
 msgstr "Mardia 多元常態性檢定"
 
@@ -640,6 +647,9 @@ msgstr "自由度小於零，模型無法識別。"
 msgid "<em>Warning:</em>"
 msgstr "<em>警告:</em>"
 
+msgid "Factor Loadings (Pattern Matrix)"
+msgstr "因素負荷量 (樣式矩陣)"
+
 msgid "Factor Loadings"
 msgstr "因素負荷量"
 
@@ -651,6 +661,9 @@ msgstr "獨特性"
 
 msgid "No rotation method applied."
 msgstr "不進行轉軸。"
+
+msgid "No rotation applied, because there is only one factor."
+msgstr "未套用旋轉，因為只有一個因素。"
 
 msgid "Applied rotation method is %1$s."
 msgstr "轉軸法為 %1$s。"
@@ -678,6 +691,16 @@ msgstr "累積"
 
 msgid "SumSq. Loadings"
 msgstr "負荷量平方和(特徵值)"
+
+msgid ""
+"With an oblique rotation, the sums of squared loadings take the factor "
+"correlations into account (sum of pattern × structure loadings), so they add "
+"up to the total explained variance. Proportion var. is this sum divided by "
+"the total variance (the number of variables for a correlation matrix)."
+msgstr ""
+"使用斜交旋轉時，負荷量平方和會納入因素相關 (樣式負荷量 × 結構負荷量的和)，因"
+"此可加總為總解釋變異量。變異量比例即為此和除以總變異量 (若為相關矩陣，則為變"
+"數個數)。"
 
 msgid "Factor Correlations"
 msgstr "因素相關"
@@ -736,7 +759,6 @@ msgstr "N"
 msgid "%d Classes"
 msgstr "%d 個類別"
 
-#, fuzzy
 msgid "Class Prevalences"
 msgstr "類別盛行率"
 
@@ -801,6 +823,17 @@ msgstr "資料集中已存在欄位名稱 %s。"
 msgid "Parallel analysis failed. Internal error message: %s"
 msgstr "無法進行平行分析。內部錯誤訊息: %s"
 
+msgid ""
+"Unexpected layout of the simulated eigenvalues returned by "
+"psych::fa.parallel."
+msgstr "psych::fa.parallel 傳回的模擬特徵值版面配置非預期。"
+
+msgid "mean"
+msgstr "平均數"
+
+msgid "95th percentile"
+msgstr "第 95 百分位數"
+
 msgid "Suggested Number of Factors/Components"
 msgstr "建議的因子 / 成分數"
 
@@ -813,9 +846,8 @@ msgstr "建議數量"
 msgid "principal component"
 msgstr "主成分"
 
-#, fuzzy
 msgid "factor"
-msgstr "因子"
+msgstr "因素"
 
 msgid "Parallel analysis (PC-based)"
 msgstr "平行分析（以主成分為基礎）"
@@ -829,6 +861,9 @@ msgstr "特徵值準則（高於 %s）"
 msgid "Velicer's MAP"
 msgstr "Velicer 最小平均偏相關 (MAP) 檢定"
 
+msgid "Parallel analysis compares against the %s of the simulated eigenvalues."
+msgstr "平行分析係以模擬特徵值的 %s 進行比較。"
+
 msgid "Eigenvalue criterion based on %s eigenvalues."
 msgstr "基於 %s 個特徵值的特徵值準則。"
 
@@ -838,30 +873,33 @@ msgstr "實際資料的成分特徵值"
 msgid "Real data factor eigenvalues"
 msgstr "實際資料的因素特徵值"
 
-msgid "Parallel Analysis"
-msgstr "平行分析"
-
 msgid "Simulated data mean eigenvalues"
 msgstr "模擬資料的平均特徵值"
+
+msgid "Simulated data 95th percentile eigenvalues"
+msgstr "模擬資料第 95 百分位數特徵值"
+
+msgid "Parallel Analysis"
+msgstr "平行分析"
 
 msgid "Component"
 msgstr "成分"
 
 msgid ""
-"'*' = %s should be retained, following the parallel analysis suggestion "
-"based on the 95th percentile of the simulated eigenvalues; the table "
-"displays mean simulated eigenvalues. Results from PC-based parallel analysis."
+"'*' = %1$s should be retained, as its eigenvalue exceeds the %2$s of the "
+"simulated eigenvalues; counting stops at the first eigenvalue that does not. "
+"Results from PC-based parallel analysis."
 msgstr ""
-"'*' = 依模擬特徵值第 95 百分位數的平行分析建議，應保留 %s 個成分；表中顯示的"
-"是模擬特徵值的平均數。此為以主成分為基礎的平行分析結果。"
+"「*」= 應保留 %1$s，因其特徵值超過模擬特徵值的 %2$s；計數會在遇到第一個未超過"
+"的特徵值時停止。此為以主成分為基礎的平行分析結果。"
 
 msgid ""
-"'*' = %s should be retained, following the parallel analysis suggestion "
-"based on the 95th percentile of the simulated eigenvalues; the table "
-"displays mean simulated eigenvalues. Results from FA-based parallel analysis."
+"'*' = %1$s should be retained, as its eigenvalue exceeds the %2$s of the "
+"simulated eigenvalues; counting stops at the first eigenvalue that does not. "
+"Results from FA-based parallel analysis."
 msgstr ""
-"'*' = 依模擬特徵值第 95 百分位數的平行分析建議，應保留 %s 個因子；表中顯示的"
-"是模擬特徵值的平均數。此為以因子分析為基礎的平行分析結果。"
+"「*」= 應保留 %1$s，因其特徵值超過模擬特徵值的 %2$s；計數會在遇到第一個未超過"
+"的特徵值時停止。此為以因素分析為基礎的平行分析結果。"
 
 msgid "Velicer's Minimum Average Partial (MAP)"
 msgstr "Velicer 最小平均偏相關 (MAP) 檢定"
@@ -876,16 +914,20 @@ msgid ""
 "'*' = number of components suggested for retention, i.e., with the lowest "
 "average squared partial correlation. MAP is always based on principal "
 "components."
-msgstr "'*' = 建議保留的成分數，即平均平方偏相關最低者。MAP 一律以主成分為基礎。"
+msgstr ""
+"'*' = 建議保留的成分數，即平均平方偏相關最低者。MAP 一律以主成分為基礎。"
 
 msgid "Scree plot"
 msgstr "陡坡圖"
 
+msgid "Simulated data (mean)"
+msgstr "模擬資料 (平均數)"
+
+msgid "Simulated data (95th percentile)"
+msgstr "模擬資料 (第 95 百分位數)"
+
 msgid "Data"
 msgstr "資料集"
-
-msgid "Simulated data from parallel analysis"
-msgstr "平行分析的模擬資料"
 
 msgid ""
 "Input data does not seem to be a square matrix! Please check the format of "
@@ -904,14 +946,8 @@ msgstr "所有細格內容皆須為數字。"
 msgid "Too many %1$s requested (%2$i) for the amount of included variables"
 msgstr "請求的 %1$s 數量過多（%2$i），相對於已納入的變數數量不足"
 
-msgid "Not enough valid cases (%i) to run this analysis"
-msgstr "因樣本數不足 (%i) 而無法執行此分析"
-
 msgid "Data not valid: variance is zero in each row"
 msgstr "無效資料: 每列的變異數皆為零"
-
-msgid "Data not valid: there are more variables than observations"
-msgstr "無效資料: 變項數多於樣本數"
 
 msgid "Data not valid: too many missing values in variable(s) %s."
 msgstr "資料無效: %s 變數的遺漏值過多。"
@@ -919,17 +955,49 @@ msgstr "資料無效: %s 變數的遺漏值過多。"
 msgid "Data not valid: all variables are collinear"
 msgstr "資料無效: 所有變數互為共線性"
 
+msgid "Component Loadings (Pattern Matrix)"
+msgstr "成分負荷量 (樣式矩陣)"
+
 msgid "Component Loadings"
 msgstr "成分負荷量"
+
+msgid "No rotation applied, because there is only one component."
+msgstr "未套用旋轉，因為只有一個成分。"
 
 msgid "Applied rotation method is %s."
 msgstr "轉軸法為%s。"
 
+msgid "Component Loadings (Structure Matrix)"
+msgstr "成分負荷量 (結構矩陣)"
+
+msgid ""
+"No rotation applied, because there is only one component; the structure "
+"matrix equals the component loadings."
+msgstr "未套用旋轉，因為只有一個成分；結構矩陣等同於成分負荷量。"
+
+msgid ""
+"Based on the covariance matrix: the values are covariances between the "
+"variables and the components, not correlations."
+msgstr "基於共變數矩陣：這些數值是變數與成分之間的共變數，而非相關係數。"
+
 msgid "Component Characteristics"
 msgstr "成分特徵"
 
+msgid ""
+"With an oblique rotation, the sums of squared loadings take the component "
+"correlations into account (sum of pattern × structure loadings), so they add "
+"up to the total explained variance. Proportion var. is this sum divided by "
+"the total variance (the number of variables for a correlation matrix)."
+msgstr ""
+"使用斜交旋轉時，負荷量平方和會納入成分相關 (樣式負荷量 × 結構負荷量的和)，因"
+"此可加總為總解釋變異量。變異量比例即為此和除以總變異量 (若為相關矩陣，則為變"
+"數個數)。"
+
 msgid "Component Correlations"
 msgstr "成分相關性"
+
+#~ msgid "Simulated data from parallel analysis"
+#~ msgstr "平行分析的模擬資料"
 
 #~ msgid ""
 #~ "No factors with an eigenvalue > %1$s. Maximum observed eigenvalue equals "

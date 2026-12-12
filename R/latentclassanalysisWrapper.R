@@ -45,6 +45,7 @@
 #' @param numberOfRandomStarts, Number of times the EM algorithm is run with different random starting values. The run with the highest log-likelihood is returned.
 #' @param ... options that are not an argument of this function: the options of an older version of the
 #'   analysis, to be used together with `version`. They are upgraded to the options of this version.
+#' @export
 latentClassAnalysis <- function(
           data = NULL,
           version = "1",

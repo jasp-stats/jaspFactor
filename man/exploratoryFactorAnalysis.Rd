@@ -18,6 +18,9 @@ exploratoryFactorAnalysis(
   kaiserMeyerOlkinTest = FALSE,
   loadingOrder = "size",
   loadingsDisplayLimit = 0.4,
+  mahalanobisOutlier = FALSE,
+  mahalanobisOutlierPValue = 0.001,
+  mahalanobisOutlierPlot = FALSE,
   manualNumberOfFactors = 1,
   mardiaTest = FALSE,
   naAction = "pairwise",
@@ -29,7 +32,9 @@ exploratoryFactorAnalysis(
   rotationMethodOblique = "promax",
   rotationMethodOrthogonal = "none",
   sampleSize = 200,
+  schmidLeimanTransformation = FALSE,
   scoreSavedToData = FALSE,
+  scoreSavedToDataImputation = "none",
   scoreSavedToDataPrefix = "FA",
   variables = list(types = list(), value = list()),
   ...
@@ -61,11 +66,11 @@ Defaults to \code{FALSE}.}
 \item{factorStructure, }{An item by factor structure matrix. This is just the loadings (pattern) matrix times the factor intercorrelation matrix. Only available with an oblique rotation, because otherwise it equals the loadings.
 Defaults to \code{FALSE}.}
 
-\item{factoringMethod, }{Which factoring method to use for the decomposition.
+\item{factoringMethod, }{Which factoring method to use for the decomposition. The initial communalities (or start values of the optimization) are the squared multiple correlations, except for minimum rank.
 \itemize{
   \item \code{"minimumResidual"} (default) : Perform a minimum residual factor analysis (minres) using the first derivative.
   \item \code{"maximumLikelihood"}: Perform a maximum likelihood factor analysis (ml).
-  \item \code{"principalAxis"}: Perform a principal factor solution (pa).
+  \item \code{"principalAxis"}: Perform a principal factor solution (pa). The solution is iterated until the change in communalities is below 0.001 or 50 iterations are reached.
   \item \code{"ordinaryLeastSquares"}: Minimize the residual matrix using an OLS procedure, slower but uses the empirical first derivative.
   \item \code{"weightedLeastSquares"}: Perform a weighted least squares (WLS) solution.
   \item \code{"generalizedLeastSquares"}: Perform a generalized least squares (GLS) solution.
@@ -87,6 +92,14 @@ Defaults to \code{FALSE}.}
 
 \item{loadingsDisplayLimit, }{Loadings below this value will not be displayed in the output table.}
 
+\item{mahalanobisOutlier, }{Displays the cases that are multivariate outliers, based on the Mahalanobis distance (D²) to the centre of the variables, as computed by the function outlier of the R package psych. Only the cases without missing values are used. The distances are compared to a chi-square distribution with as many degrees of freedom as there are variables, and cases with a p-value below the specified value are displayed.
+Defaults to \code{FALSE}.}
+
+\item{mahalanobisOutlierPValue, }{Cases with a p-value of the Mahalanobis distance below this value are displayed as outliers.}
+
+\item{mahalanobisOutlierPlot, }{Displays a Q-Q plot of the Mahalanobis distances (D²) against the quantiles of the chi-square distribution, as the function outlier of the R package psych does. Cases above the diagonal are further from the centre than expected; at most the five worst cases with a p-value below the value specified for the multivariate outliers (0.001 by default) are labelled with their case number.
+Defaults to \code{FALSE}.}
+
 \item{manualNumberOfFactors, }{The number of factors to extract. To determine this number, use the Number of Factors/Components analysis.}
 
 \item{mardiaTest, }{Assesses the degree of the departure from multivariate normality of the included variables in terms of multivariate skewness and kurtosis. The Mardia's test will always include the listwise complete cases.
@@ -94,7 +107,7 @@ Defaults to \code{FALSE}.}
 
 \item{naAction, }{Select how to handle missing values.
 \itemize{
-  \item \code{"pairwise"}: If one observation from a variable is missing, all the other variable observations from the same case will still be used for the analysis. In this scenario, it is not necessary to have an observation for all the variables to include the case in the analysis. This option is selected by default.
+  \item \code{"pairwise"}: If one observation from a variable is missing, all the other variable observations from the same case will still be used for the analysis. In this scenario, it is not necessary to have an observation for all the variables to include the case in the analysis. This option is selected by default. The sample size used for the fit statistics is the total number of cases, and component/factor scores are not available for cases with missing values, unless these are imputed for the scores (see the output options).
   \item \code{"listwise"}: If one observation from a variable is missing, the whole case, so all the other connected variable observations, will be dismissed from the analysis. In this scenario, observations for every variable are needed to include the case in the analysis. 
 }}
 
@@ -104,14 +117,24 @@ Defaults to \code{FALSE}.}
 \item{residualMatrix, }{Displays a table containing the residual variances and correlations.
 Defaults to \code{FALSE}.}
 
-\item{rotationMethod, }{Here, the rotation method to apply to the factors can be specified. Rotation ensures a simpler understanding of the data structure.
+\item{rotationMethod, }{Here, the rotation method to apply to the factors can be specified. Rotation ensures a simpler understanding of the data structure. Rotation parameters use the defaults from psych and GPArotation. Rotation is applied only when more than one dimension is extracted.
 \itemize{
   \item \code{"orthogonal"}: This method produces components that are uncorrelated. For this method, there are several possibilities that can be selected.
   \item \code{"oblique"}: This method produces components that allow for correlation between the components. This method is selected by default. Several possibilities are available. The default is promax.
 }}
 
+\item{schmidLeimanTransformation, }{Transforms the oblique factor solution into a hierarchical solution with a general factor (g), which all variables load on, and group factors that are orthogonal to the general factor. The loadings of the variables on the general factor and on the residualized group factors are displayed, together with the communalities (h²), the uniquenesses (u²), and the proportion of the common variance that is due to the general factor (p²). The general factor is the first factor of a factor analysis of the factor correlations of the oblique solution. This needs an oblique rotation and at least three factors (Schmid & Leiman, 1957).
+Defaults to \code{FALSE}.}
+
 \item{scoreSavedToData, }{Adds the estimated component/factor scores as new columns to the data set. The scores are regression scores.
 Defaults to \code{FALSE}.}
+
+\item{scoreSavedToDataImputation, }{Select whether missing values are replaced by the mean or the median of the variable when computing the saved scores, like the impute option of the R package psych, so that cases with missing values also get a score. This only affects the saved scores, not the analysis. In contrast to psych, the scores of the cases without missing values do not change. Cases without any observed value do not get a score. It is only used if missing values are excluded pairwise, because with listwise deletion the cases with missing values are not part of the analysis.
+\itemize{
+  \item \code{"none"} (default) : Cases with a missing value do not get a score.
+  \item \code{"mean"}: Missing values are replaced by the mean of the variable.
+  \item \code{"median"}: Missing values are replaced by the median of the variable.
+}}
 
 \item{variables, }{In this box, the variables to perform the analysis on are selected}
 

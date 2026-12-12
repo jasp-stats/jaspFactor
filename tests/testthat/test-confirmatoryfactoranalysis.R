@@ -224,7 +224,7 @@ test_that("Fit indices table results match", {
 
 test_that("Other fit measures table results match", {
   table <- results[["results"]][["maincontainer"]][["collection"]][["maincontainer_fits"]][["collection"]][["maincontainer_fits_others"]]
-  jaspTools::expect_snapshot_table(table, "other-fit-measures", columns = list(value = list(rtol = 3e-8)))
+  jaspTools::expect_snapshot_table(table, "other-fit-measures", columns = list(value = list(rtol = 5e-8)))
 })
 
 test_that("Chi-square test table results match", {

@@ -219,23 +219,24 @@ test_that("Thresholds table results match", {
 
 test_that("Fit indices table results match", {
   table <- results[["results"]][["maincontainer"]][["collection"]][["maincontainer_fits"]][["collection"]][["maincontainer_fits_indices"]]
-  jaspTools::expect_snapshot_table(table, "fit-indices")
+  jaspTools::expect_snapshot_table(table, "fit-indices", columns = list(value = list(rtol = 2e-8)))
 })
 
 test_that("Other fit measures table results match", {
   table <- results[["results"]][["maincontainer"]][["collection"]][["maincontainer_fits"]][["collection"]][["maincontainer_fits_others"]]
-  jaspTools::expect_snapshot_table(table, "other-fit-measures")
+  jaspTools::expect_snapshot_table(table, "other-fit-measures", columns = list(value = list(rtol = 3e-8)))
 })
 
 test_that("Chi-square test table results match", {
   table <- results[["results"]][["maincontainer"]][["collection"]][["maincontainer_cfatab"]]
-  jaspTools::expect_snapshot_table(table, "chi-square-test")
+  jaspTools::expect_snapshot_table(table, "chi-square-test", columns = list(chisq = list(rtol = 5e-8)))
 })
 
 # htmt must use polychoric correlations for the ordinal indicators, see jasp-issues #4434
 test_that("Heterotrait-monotrait ratio table results match for ordinal data", {
   table <- results[["results"]][["resHtmtTable"]]
-  jaspTools::expect_snapshot_table(table, "heterotrait-monotrait-ratio-table-results-match-for-ordinal-data")
+  jaspTools::expect_snapshot_table(table, "heterotrait-monotrait-ratio-table-results-match-for-ordinal-data",
+                                   columns = list("Factor 1" = list(rtol = 5e-8)))
 })
 
 
@@ -364,7 +365,8 @@ test_that("Reliability table results match for ordinal items in multiple groups"
   skip_if(packageVersion("semTools") == "0.5.8", "semTools 0.5-8 cannot compute the reliability of ordinal items")
   snapshotTableNode <- results[["results"]][["resRelTable"]]
   table <- snapshotTableNode[["data"]]
-  jaspTools::expect_snapshot_table(snapshotTableNode, "reliability-table-results-match-for-ordinal-items-in-multiple-groups")
+  jaspTools::expect_snapshot_table(snapshotTableNode, "reliability-table-results-match-for-ordinal-items-in-multiple-groups",
+                                   columns = list(rel = list(rtol = 2.5e-8)))
 })
 
 

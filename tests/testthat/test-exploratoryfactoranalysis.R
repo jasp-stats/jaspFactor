@@ -203,7 +203,7 @@ test_that("Estimation options do not crash", {
                            "minimumChiSquare",
                            "minimumRank")) {
     options$factoringMethod <- factoringMethod
-    results <- runAnalysis("exploratoryFactorAnalysis", "Fear of Statistics.csv", options)
+    results <- runAnalysis("exploratoryFactorAnalysis", testthat::test_path("Fear of Statistics.csv"), options)
     testthat::expect(is.null(results[["results"]][["error"]]),
                      sprintf("Estimation with method '%s' crashes", factoringMethod))
   }

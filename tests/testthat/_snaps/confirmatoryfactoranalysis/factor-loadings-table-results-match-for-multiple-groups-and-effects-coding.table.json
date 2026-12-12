@@ -1,0 +1,267 @@
+{
+  "casesAcrossColumns": false,
+  "data": [
+    {
+      "ci.lower": 1.1010526247058376,
+      "ci.upper": 1.6623952852913277,
+      "est": 1.3817239549985827,
+      "group": "Pasteur",
+      "lhs": "visual",
+      "pvalue": 0,
+      "rhs": "x1",
+      "se": 0.14320228968830281,
+      "z": 9.648756022030604
+    },
+    {
+      "ci.lower": 0.42160008018183376,
+      "ci.upper": 0.9288330585449893,
+      "est": 0.6752165693634116,
+      "group": "Pasteur",
+      "lhs": "visual",
+      "pvalue": 1.8075264818229186e-07,
+      "rhs": "x2",
+      "se": 0.12939854567842696,
+      "z": 5.218115596456678
+    },
+    {
+      "ci.lower": 0.7005426062626425,
+      "ci.upper": 1.1855763450133687,
+      "est": 0.9430594756380056,
+      "group": "Pasteur",
+      "lhs": "visual",
+      "pvalue": 2.5091040356528538e-14,
+      "rhs": "x3",
+      "se": 0.1237353702865488,
+      "z": 7.621583654326568
+    },
+    {
+      "ci.lower": 0.8790641383426269,
+      "ci.upper": 1.0762253321752593,
+      "est": 0.977644735258943,
+      "group": "Pasteur",
+      "lhs": "textual",
+      "pvalue": 0,
+      "rhs": "x4",
+      "se": 0.05029714713836957,
+      "z": 19.43737947143207
+    },
+    {
+      "ci.lower": 1.0651533306051955,
+      "ci.upper": 1.2703138855334999,
+      "est": 1.1677336080693477,
+      "group": "Pasteur",
+      "lhs": "textual",
+      "pvalue": 0,
+      "rhs": "x5",
+      "se": 0.05233783797727525,
+      "z": 22.3114605646563
+    },
+    {
+      "ci.lower": 0.7648268377198214,
+      "ci.upper": 0.9444164756235968,
+      "est": 0.8546216566717091,
+      "group": "Pasteur",
+      "lhs": "textual",
+      "pvalue": 0,
+      "rhs": "x6",
+      "se": 0.04581452499136604,
+      "z": 18.653945595480177
+    },
+    {
+      "ci.lower": 0.19545172383361703,
+      "ci.upper": 0.9475288255725485,
+      "est": 0.5714902747030828,
+      "group": "Pasteur",
+      "lhs": "speed",
+      "pvalue": 0.002894883024530559,
+      "rhs": "x7",
+      "se": 0.1918599289760475,
+      "z": 2.978684907021047
+    },
+    {
+      "ci.lower": 0.30939534092987386,
+      "ci.upper": 1.119534660254974,
+      "est": 0.714465000592424,
+      "group": "Pasteur",
+      "lhs": "speed",
+      "pvalue": 0.00054622557003281,
+      "rhs": "x8",
+      "se": 0.20667199135172282,
+      "z": 3.4569996443132847
+    },
+    {
+      "ci.lower": 1.0216221040638818,
+      "ci.upper": 2.4064673453451046,
+      "est": 1.7140447247044932,
+      "group": "Pasteur",
+      "lhs": "speed",
+      "pvalue": 1.2237283115723585e-06,
+      "rhs": "x9",
+      "se": 0.3532833389298746,
+      "z": 4.851756468042
+    },
+    {
+      "ci.lower": 0.9782469470950903,
+      "ci.upper": 1.4110328687015739,
+      "est": 1.194639907898332,
+      "group": "Grant-White",
+      "lhs": "visual",
+      "pvalue": 0,
+      "rhs": "x1",
+      "se": 0.11040660058558317,
+      "z": 10.8203667313558
+    },
+    {
+      "ci.lower": 0.5765889284520122,
+      "ci.upper": 1.0182094942593523,
+      "est": 0.7973992113556823,
+      "group": "Grant-White",
+      "lhs": "visual",
+      "pvalue": 1.4634959910608814e-12,
+      "rhs": "x2",
+      "se": 0.11266037776479236,
+      "z": 7.077902872121191
+    },
+    {
+      "ci.lower": 0.8033792824778994,
+      "ci.upper": 1.2125424790140729,
+      "est": 1.007960880745986,
+      "group": "Grant-White",
+      "lhs": "visual",
+      "pvalue": 0,
+      "rhs": "x3",
+      "se": 0.10438028447553135,
+      "z": 9.656621322796553
+    },
+    {
+      "ci.lower": 0.9185258083530149,
+      "ci.upper": 1.1158445599392428,
+      "est": 1.0171851841461288,
+      "group": "Grant-White",
+      "lhs": "textual",
+      "pvalue": 0,
+      "rhs": "x4",
+      "se": 0.05033734118143319,
+      "z": 20.207368134122174
+    },
+    {
+      "ci.lower": 0.9045335818211381,
+      "ci.upper": 1.107880117797485,
+      "est": 1.0062068498093115,
+      "group": "Grant-White",
+      "lhs": "textual",
+      "pvalue": 0,
+      "rhs": "x5",
+      "se": 0.05187506953707275,
+      "z": 19.396732549731258
+    },
+    {
+      "ci.lower": 0.875800310154247,
+      "ci.upper": 1.0774156219348727,
+      "est": 0.9766079660445599,
+      "group": "Grant-White",
+      "lhs": "textual",
+      "pvalue": 0,
+      "rhs": "x6",
+      "se": 0.05143342259626752,
+      "z": 18.987808252827246
+    },
+    {
+      "ci.lower": 0.44870959119994847,
+      "ci.upper": 0.8616281773395348,
+      "est": 0.6551688842697416,
+      "group": "Grant-White",
+      "lhs": "speed",
+      "pvalue": 4.982207979509212e-10,
+      "rhs": "x7",
+      "se": 0.10533830963135943,
+      "z": 6.219663924383846
+    },
+    {
+      "ci.lower": 0.6326520173219723,
+      "ci.upper": 1.058621850803293,
+      "est": 0.8456369340626326,
+      "group": "Grant-White",
+      "lhs": "speed",
+      "pvalue": 7.105427357601002e-15,
+      "rhs": "x8",
+      "se": 0.10866777064306196,
+      "z": 7.781855917890071
+    },
+    {
+      "ci.lower": 1.1538100408761514,
+      "ci.upper": 1.8445783224590997,
+      "est": 1.4991941816676255,
+      "group": "Grant-White",
+      "lhs": "speed",
+      "pvalue": 0,
+      "rhs": "x9",
+      "se": 0.17621963644016947,
+      "z": 8.507531918422925
+    }
+  ],
+  "footnotes": [],
+  "name": "estimates_fl1",
+  "overTitle": false,
+  "schema": {
+    "fields": [
+      {
+        "combine": true,
+        "name": "group",
+        "title": "Group",
+        "type": "string"
+      },
+      {
+        "combine": true,
+        "name": "lhs",
+        "title": "Factor",
+        "type": "string"
+      },
+      {
+        "name": "rhs",
+        "title": "Indicator",
+        "type": "string"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "est",
+        "title": "Estimate",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "se",
+        "title": "Std. Error",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "z",
+        "title": "z-value",
+        "type": "number"
+      },
+      {
+        "format": "dp:3;p:.001",
+        "name": "pvalue",
+        "title": "p",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "ci.lower",
+        "overTitle": "95% Confidence Interval",
+        "title": "Lower",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "ci.upper",
+        "overTitle": "95% Confidence Interval",
+        "title": "Upper",
+        "type": "number"
+      }
+    ]
+  },
+  "status": "complete",
+  "title": "Factor loadings"
+}

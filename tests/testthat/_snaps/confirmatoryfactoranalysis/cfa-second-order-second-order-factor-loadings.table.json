@@ -1,0 +1,93 @@
+{
+  "casesAcrossColumns": false,
+  "data": [
+    {
+      "ci.lower": -0.1491040540752222,
+      "ci.upper": 3.7316161923076425,
+      "est": 1.79125606911621,
+      "lhs": "SecondOrder",
+      "pvalue": 0.07039610214462555,
+      "rhs": "Factor 1",
+      "se": 0.9899978461322483,
+      "z": 1.8093535012367352
+    },
+    {
+      "ci.lower": 0.3649859925983075,
+      "ci.upper": 0.8691003747463475,
+      "est": 0.6170431836723275,
+      "lhs": "SecondOrder",
+      "pvalue": 1.6021965671964011e-06,
+      "rhs": "Factor 2",
+      "se": 0.1286029708005938,
+      "z": 4.7980476643038665
+    },
+    {
+      "ci.lower": 0.36041027659851677,
+      "ci.upper": 0.9190533604683649,
+      "est": 0.6397318185334409,
+      "lhs": "SecondOrder",
+      "pvalue": 7.1586052781125176e-06,
+      "rhs": "Factor 3",
+      "se": 0.14251360950414235,
+      "z": 4.488917379605392
+    }
+  ],
+  "footnotes": [],
+  "name": "estimates_fl2",
+  "overTitle": false,
+  "schema": {
+    "fields": [
+      {
+        "combine": true,
+        "name": "lhs",
+        "title": "Factor",
+        "type": "string"
+      },
+      {
+        "name": "rhs",
+        "title": "Indicator",
+        "type": "string"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "est",
+        "title": "Estimate",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "se",
+        "title": "Std. Error",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "z",
+        "title": "z-value",
+        "type": "number"
+      },
+      {
+        "format": "dp:3;p:.001",
+        "name": "pvalue",
+        "title": "p",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "ci.lower",
+        "overTitle": "95% Confidence Interval",
+        "title": "Lower",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "ci.upper",
+        "overTitle": "95% Confidence Interval",
+        "title": "Upper",
+        "type": "number"
+      }
+    ]
+  },
+  "status": "complete",
+  "title": "Second-order factor loadings"
+}

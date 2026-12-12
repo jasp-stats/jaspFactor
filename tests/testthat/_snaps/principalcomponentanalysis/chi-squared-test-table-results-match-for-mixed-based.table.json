@@ -1,0 +1,42 @@
+{
+  "casesAcrossColumns": false,
+  "data": [
+    {
+      "chisq": 21.387876489003308,
+      "df": 5,
+      "model": "Model",
+      "p": 0.0006841418843945171
+    }
+  ],
+  "footnotes": [],
+  "name": "modelContainer_goodnessOfFitTable",
+  "overTitle": false,
+  "schema": {
+    "fields": [
+      {
+        "name": "model",
+        "title": "",
+        "type": "string"
+      },
+      {
+        "format": "dp:3",
+        "name": "chisq",
+        "title": "Value",
+        "type": "number"
+      },
+      {
+        "name": "df",
+        "title": "df",
+        "type": "integer"
+      },
+      {
+        "format": "dp:3;p:.001",
+        "name": "p",
+        "title": "p",
+        "type": "number"
+      }
+    ]
+  },
+  "status": "complete",
+  "title": "Chi-Squared Test"
+}

@@ -1,0 +1,51 @@
+{
+  "casesAcrossColumns": false,
+  "data": [
+    {
+      "method": "Parallel analysis (PC-based)",
+      "n": 3
+    },
+    {
+      "method": "Eigenvalue criterion (above 1)",
+      "n": 3
+    },
+    {
+      "method": "Velicer's MAP",
+      "n": 0
+    }
+  ],
+  "footnotes": [
+    {
+      "cols": null,
+      "myOrder": 0,
+      "rows": null,
+      "symbol": "<em>Note.<\/em>",
+      "text": "Eigenvalue criterion based on principal component eigenvalues."
+    },
+    {
+      "cols": null,
+      "myOrder": 0,
+      "rows": null,
+      "symbol": "<em>Note.<\/em>",
+      "text": "Parallel analysis compares against the mean of the simulated eigenvalues."
+    }
+  ],
+  "name": "nofContainer_summaryTable",
+  "overTitle": false,
+  "schema": {
+    "fields": [
+      {
+        "name": "method",
+        "title": "Method",
+        "type": "string"
+      },
+      {
+        "name": "n",
+        "title": "Suggested number",
+        "type": "integer"
+      }
+    ]
+  },
+  "status": "complete",
+  "title": "Suggested Number of Factors/Components"
+}

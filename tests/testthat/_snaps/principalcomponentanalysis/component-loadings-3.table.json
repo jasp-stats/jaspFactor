@@ -1,0 +1,84 @@
+{
+  "casesAcrossColumns": false,
+  "data": [
+    {
+      "c1": 0.6583019704251382,
+      "uni": 0.5666385157343805,
+      "var": "x1"
+    },
+    {
+      "c1": 0.38968529908260885,
+      "uni": 0.8481453676788977,
+      "var": "x2"
+    },
+    {
+      "c1": 0.4770406130019093,
+      "uni": 0.7724322535467626,
+      "var": "x3"
+    },
+    {
+      "c1": 0.7658117553260151,
+      "uni": 0.4135323554044875,
+      "var": "x4"
+    },
+    {
+      "c1": 0.7375441540704928,
+      "uni": 0.45602862079644124,
+      "var": "x5"
+    },
+    {
+      "c1": 0.7721627478941394,
+      "uni": 0.40376469076457144,
+      "var": "x6"
+    },
+    {
+      "c1": 0.34879647466952474,
+      "uni": 0.8783410192581116,
+      "var": "x7"
+    },
+    {
+      "c1": 0.45424718393351626,
+      "uni": 0.7936594958884704,
+      "var": "x8"
+    },
+    {
+      "c1": 0.590666149791767,
+      "uni": 0.6511134994901696,
+      "var": "x9"
+    }
+  ],
+  "footnotes": [
+    {
+      "cols": null,
+      "myOrder": 0,
+      "rows": null,
+      "symbol": "<em>Note.<\/em>",
+      "text": "No rotation method applied."
+    }
+  ],
+  "name": "modelContainer_loadingsTable",
+  "overTitle": false,
+  "schema": {
+    "fields": [
+      {
+        "name": "var",
+        "title": "",
+        "type": "string"
+      },
+      {
+        "format": "dp:3",
+        "name": "c1",
+        "title": "PC1",
+        "type": "number"
+      },
+      {
+        "format": "dp:3",
+        "name": "uni",
+        "title": "Uniqueness",
+        "type": "number"
+      }
+    ]
+  },
+  "status": "complete",
+  "title": "Component Loadings"
+}

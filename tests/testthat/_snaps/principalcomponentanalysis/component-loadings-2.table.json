@@ -1,0 +1,59 @@
+{
+  "casesAcrossColumns": false,
+  "data": [
+    {
+      "c1": -0.16742487303200412,
+      "uni": 1.0922082800155137,
+      "var": "contNormal"
+    },
+    {
+      "c1": 1.4694796948735247,
+      "uni": 0.18891328608795188,
+      "var": "contGamma"
+    },
+    {
+      "c1": -0.4123480472894942,
+      "uni": 0.8537865291390552,
+      "var": "contcor1"
+    },
+    {
+      "c1": -0.3028051788881015,
+      "uni": 0.9166249166706958,
+      "var": "contcor2"
+    }
+  ],
+  "footnotes": [
+    {
+      "cols": null,
+      "myOrder": 0,
+      "rows": null,
+      "symbol": "<em>Note.<\/em>",
+      "text": "No rotation applied, because there is only one component."
+    }
+  ],
+  "name": "modelContainer_loadingsTable",
+  "overTitle": false,
+  "schema": {
+    "fields": [
+      {
+        "name": "var",
+        "title": "",
+        "type": "string"
+      },
+      {
+        "format": "dp:3",
+        "name": "c1",
+        "title": "PC1",
+        "type": "number"
+      },
+      {
+        "format": "dp:3",
+        "name": "uni",
+        "title": "Uniqueness",
+        "type": "number"
+      }
+    ]
+  },
+  "status": "complete",
+  "title": "Component Loadings"
+}

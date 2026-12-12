@@ -1,0 +1,53 @@
+{
+  "casesAcrossColumns": false,
+  "data": [
+    {
+      "col": "Overall MSA",
+      "val": 0.47233837458812383
+    },
+    {
+      "col": "contcor1",
+      "val": 0.4901516958588732
+    },
+    {
+      "col": "contcor2",
+      "val": 0.49029987989214024
+    },
+    {
+      "col": "facFifty",
+      "val": 0.4734177089768191
+    },
+    {
+      "col": "facFive",
+      "val": 0.5159094463564119
+    },
+    {
+      "col": "contNormal",
+      "val": 0.3642842776770575
+    },
+    {
+      "col": "debMiss1",
+      "val": 0.4210703713459914
+    }
+  ],
+  "footnotes": [],
+  "name": "modelContainer_kmoTable",
+  "overTitle": false,
+  "schema": {
+    "fields": [
+      {
+        "name": "col",
+        "title": "",
+        "type": "string"
+      },
+      {
+        "format": "dp:3",
+        "name": "val",
+        "title": "MSA",
+        "type": "number"
+      }
+    ]
+  },
+  "status": "complete",
+  "title": "Kaiser-Meyer-Olkin Test"
+}

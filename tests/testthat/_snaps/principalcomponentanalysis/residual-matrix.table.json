@@ -1,0 +1,89 @@
+{
+  "casesAcrossColumns": false,
+  "data": [
+    {
+      "col1": "contNormal",
+      "value1": 0.49409836485057945,
+      "value2": 0.0406497391363532,
+      "value3": 0.14279067659263145,
+      "value4": -0.2595441022544628,
+      "value5": 0.2874795552088026
+    },
+    {
+      "col1": "contGamma",
+      "value1": 0.0406497391363532,
+      "value2": 0.42655275185773145,
+      "value3": 0.3594485917890884,
+      "value4": 0.15416761758378916,
+      "value5": -0.029774448276884018
+    },
+    {
+      "col1": "debCollin1",
+      "value1": 0.14279067659263145,
+      "value2": 0.3594485917890884,
+      "value3": 0.38800048760739747,
+      "value4": -0.07649611708148521,
+      "value5": -0.13722051757801065
+    },
+    {
+      "col1": "contcor1",
+      "value1": -0.2595441022544628,
+      "value2": 0.15416761758378916,
+      "value3": -0.07649611708148521,
+      "value4": 0.5567162147766959,
+      "value5": 0.24768823692004588
+    },
+    {
+      "col1": "facFifty",
+      "value1": 0.2874795552088026,
+      "value2": -0.029774448276884018,
+      "value3": -0.13722051757801065,
+      "value4": 0.24768823692004588,
+      "value5": 0.6835777319886808
+    }
+  ],
+  "footnotes": [],
+  "name": "modelContainer_residualTable",
+  "overTitle": false,
+  "schema": {
+    "fields": [
+      {
+        "name": "col1",
+        "title": "",
+        "type": "string"
+      },
+      {
+        "format": "dp:3",
+        "name": "value1",
+        "title": "contNormal",
+        "type": "number"
+      },
+      {
+        "format": "dp:3",
+        "name": "value2",
+        "title": "contGamma",
+        "type": "number"
+      },
+      {
+        "format": "dp:3",
+        "name": "value3",
+        "title": "debCollin1",
+        "type": "number"
+      },
+      {
+        "format": "dp:3",
+        "name": "value4",
+        "title": "contcor1",
+        "type": "number"
+      },
+      {
+        "format": "dp:3",
+        "name": "value5",
+        "title": "facFifty",
+        "type": "number"
+      }
+    ]
+  },
+  "status": "complete",
+  "title": "Residual Matrix"
+}

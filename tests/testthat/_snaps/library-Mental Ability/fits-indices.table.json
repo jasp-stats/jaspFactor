@@ -1,0 +1,57 @@
+{
+  "casesAcrossColumns": false,
+  "data": [
+    {
+      "index": "Comparative Fit Index (CFI)",
+      "value": 0.9305596517993361
+    },
+    {
+      "index": "Tucker-Lewis Index (TLI)",
+      "value": 0.8958394776990041
+    },
+    {
+      "index": "Bentler-Bonett Non-normed Fit Index (NNFI)",
+      "value": 0.8958394776990041
+    },
+    {
+      "index": "Bentler-Bonett Normed Fit Index (NFI)",
+      "value": 0.9071607180484204
+    },
+    {
+      "index": "Parsimony Normed Fit Index (PNFI)",
+      "value": 0.6047738120322802
+    },
+    {
+      "index": "Bollen's Relative Fit Index (RFI)",
+      "value": 0.8607410770726305
+    },
+    {
+      "index": "Bollen's Incremental Fit Index (IFI)",
+      "value": 0.9314908499872577
+    },
+    {
+      "index": "Relative Noncentrality Index (RNI)",
+      "value": 0.9305596517993361
+    }
+  ],
+  "footnotes": [],
+  "name": "maincontainer_fits_indices",
+  "overTitle": false,
+  "schema": {
+    "fields": [
+      {
+        "name": "index",
+        "title": "Index",
+        "type": "string"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "value",
+        "title": "Value",
+        "type": "number"
+      }
+    ]
+  },
+  "status": "complete",
+  "title": "Fit indices"
+}

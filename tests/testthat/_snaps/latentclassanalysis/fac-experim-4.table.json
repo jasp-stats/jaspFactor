@@ -1,0 +1,41 @@
+{
+  "casesAcrossColumns": false,
+  "data": [
+    {
+      "cat1": 1,
+      "cat2": 4.12152819805474e-31,
+      "class": "Class 1"
+    },
+    {
+      "cat1": 8.513150245487782e-38,
+      "cat2": 1,
+      "class": "Class 2"
+    }
+  ],
+  "footnotes": [],
+  "name": "modelContainer_model_2_probsContainer_facExperim",
+  "overTitle": false,
+  "schema": {
+    "fields": [
+      {
+        "name": "class",
+        "title": "Class",
+        "type": "string"
+      },
+      {
+        "format": "dp:3",
+        "name": "cat1",
+        "title": "control",
+        "type": "number"
+      },
+      {
+        "format": "dp:3",
+        "name": "cat2",
+        "title": "experimental",
+        "type": "number"
+      }
+    ]
+  },
+  "status": "complete",
+  "title": "facExperim"
+}

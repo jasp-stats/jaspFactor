@@ -35,18 +35,13 @@ options$variables <- c("contcor1", "contcor2", "facFifty", "facFive", "contNorma
 results <- jaspTools::runAnalysis("numberOfFactors", "test.csv", options, makeTests = F)
 
 test_that("Summary table results match (PC-based)", {
-  table <- results[["results"]][["nofContainer"]][["collection"]][["nofContainer_summaryTable"]][["data"]]
-  jaspTools::expect_equal_tables(table,
-                                 list("Parallel analysis (PC-based)", 2,
-                                      "Eigenvalue criterion (above 1)", 3,
-                                      "Velicer's MAP", 0))
+  table <- results[["results"]][["nofContainer"]][["collection"]][["nofContainer_summaryTable"]]
+  jaspTools::expect_snapshot_table(table, "summary-table-results-match-pc-based")
 })
 
 test_that("MAP table results match", {
-  table <- results[["results"]][["nofContainer"]][["collection"]][["nofContainer_mapTable"]][["data"]]
-  jaspTools::expect_equal_tables(table,
-                                 list("0*", 0.04314047779, "1", 0.05852907536, "2", 0.11721132093,
-                                      "3", 0.2207663532, "4", 0.46692540953, "5", 1))
+  table <- results[["results"]][["nofContainer"]][["collection"]][["nofContainer_mapTable"]]
+  jaspTools::expect_snapshot_table(table, "map")
 })
 
 test_that("Parallel Analysis table stars match the summary count (PC-based, 95th percentile)", {
@@ -77,21 +72,13 @@ options$parallelAnalysisThreshold <- "mean"
 results <- jaspTools::runAnalysis("numberOfFactors", "test.csv", options, makeTests = F)
 
 test_that("Summary table results match (PC-based, mean)", {
-  table <- results[["results"]][["nofContainer"]][["collection"]][["nofContainer_summaryTable"]][["data"]]
-  jaspTools::expect_equal_tables(table,
-                                 list("Parallel analysis (PC-based)", 3,
-                                      "Eigenvalue criterion (above 1)", 3,
-                                      "Velicer's MAP", 0))
+  table <- results[["results"]][["nofContainer"]][["collection"]][["nofContainer_summaryTable"]]
+  jaspTools::expect_snapshot_table(table, "summary-table-results-match-pc-based-mean")
 })
 
 test_that("Parallel Analysis table results match (PC-based, mean)", {
-  table <- results[["results"]][["nofContainer"]][["collection"]][["nofContainer_parallelTable"]][["data"]]
-  jaspTools::expect_equal_tables(table,
-                                 list("Component 1*", 1.7795916550878, 1.33038825631076, "Component 2*",
-                                      1.28644706023115, 1.17764078937677, "Component 3*", 1.08333785331839,
-                                      1.06059898353413, "Component 4", 0.848949206589453,
-                                      0.937630020338414, "Component 5", 0.696170865182367, 0.8104282277456,
-                                      "Component 6", 0.305503359590833, 0.683313722694323))
+  table <- results[["results"]][["nofContainer"]][["collection"]][["nofContainer_parallelTable"]]
+  jaspTools::expect_snapshot_table(table, "parallel-analysis-table-results-match-pc-based-mean")
 })
 
 test_that("Default threshold displays the 95th percentile, not the mean", {
@@ -168,13 +155,8 @@ options$parallelAnalysisThreshold <- "mean"
 results <- jaspTools::runAnalysis("numberOfFactors", "test.csv", options, makeTests = F)
 
 test_that("Parallel Analysis table results match with poly cor (mean)", {
-  table <- results[["results"]][["nofContainer"]][["collection"]][["nofContainer_parallelTable"]][["data"]]
-  jaspTools::expect_equal_tables(table,
-                                 list("Component 1*", 1.78311572348898, 1.33849952828362, "Component 2*",
-                                      1.28924116893078, 1.19495601423762, "Component 3*", 1.08833059622023,
-                                      1.03657350841346, "Component 4", 0.845932695389084, 0.919703170460585,
-                                      "Component 5", 0.688011322780564, 0.817254742438021, "Component 6",
-                                      0.305368493190363, 0.693013036166699))
+  table <- results[["results"]][["nofContainer"]][["collection"]][["nofContainer_parallelTable"]]
+  jaspTools::expect_snapshot_table(table, "parallel-analysis-table-results-match-with-poly-cor-mean")
 })
 
 
@@ -186,11 +168,8 @@ options$eigenvalueThreshold <- 0.8
 results <- jaspTools::runAnalysis("numberOfFactors", "test.csv", options, makeTests = F)
 
 test_that("Eigenvalue criterion respects the threshold", {
-  table <- results[["results"]][["nofContainer"]][["collection"]][["nofContainer_summaryTable"]][["data"]]
-  jaspTools::expect_equal_tables(table,
-                                 list("Parallel analysis (PC-based)", 2,
-                                      "Eigenvalue criterion (above 0.8)", 4,
-                                      "Velicer's MAP", 0))
+  table <- results[["results"]][["nofContainer"]][["collection"]][["nofContainer_summaryTable"]]
+  jaspTools::expect_snapshot_table(table, "eigenvalue-criterion-respects-the-threshold")
 })
 
 
@@ -206,11 +185,9 @@ test_that("MAP results match EFA.dimensions (Holzinger-Swineford)", {
   testthat::expect_identical(summaryData[[3]][["method"]], "Velicer's MAP")
   testthat::expect_equal(summaryData[[3]][["n"]], 2)
 
-  table <- results[["results"]][["nofContainer"]][["collection"]][["nofContainer_mapTable"]][["data"]]
-  jaspTools::expect_equal_tables(table,
-                                 list("0", 0.10188449563, "1", 0.0802261369, "2*", 0.06341522893,
-                                      "3", 0.06822706134, "4", 0.12005229672, "5", 0.206652421,
-                                      "6", 0.34253617281, "7", 0.44266426238, "8", 1))
+  snapshotTableNode <- results[["results"]][["nofContainer"]][["collection"]][["nofContainer_mapTable"]]
+  table <- snapshotTableNode[["data"]]
+  jaspTools::expect_snapshot_table(snapshotTableNode, "map-results-match-efa-dimensions-holzinger-swineford")
 })
 
 

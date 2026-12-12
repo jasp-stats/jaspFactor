@@ -1,0 +1,97 @@
+{
+  "casesAcrossColumns": false,
+  "data": [
+    {
+      "alpha": 0.5676963694169695,
+      "factor": "Factor 1",
+      "group": "1",
+      "rel": 0.5350286794777805
+    },
+    {
+      "alpha": 0.8722172721022721,
+      "factor": "Factor 2",
+      "group": "1",
+      "rel": 0.8749970600388202
+    },
+    {
+      "alpha": 0.6969398850142402,
+      "factor": "Factor 3",
+      "group": "1",
+      "rel": 0.7027066089789792
+    },
+    {
+      "alpha": 0.7202187629310556,
+      "factor": "total",
+      "group": "1",
+      "rel": 0.8439881526809175
+    },
+    {
+      "alpha": "",
+      "factor": "SecondOrder",
+      "group": "1",
+      "rel": 0.517318225683045
+    },
+    {
+      "alpha": 0.6636132528826124,
+      "factor": "Factor 1",
+      "group": "2",
+      "rel": 0.6764664925540969
+    },
+    {
+      "alpha": 0.892257640765487,
+      "factor": "Factor 2",
+      "group": "2",
+      "rel": 0.8953391243168394
+    },
+    {
+      "alpha": 0.6861702580235811,
+      "factor": "Factor 3",
+      "group": "2",
+      "rel": 0.6481729249325336
+    },
+    {
+      "alpha": 0.7966251771635253,
+      "factor": "total",
+      "group": "2",
+      "rel": 0.8320407674249092
+    },
+    {
+      "alpha": "",
+      "factor": "SecondOrder",
+      "group": "2",
+      "rel": 0.5682956383321324
+    }
+  ],
+  "footnotes": [],
+  "name": "resRelTable",
+  "overTitle": false,
+  "schema": {
+    "fields": [
+      {
+        "combine": true,
+        "name": "group",
+        "title": "Group",
+        "type": "string"
+      },
+      {
+        "name": "factor",
+        "title": "",
+        "type": "string"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "rel",
+        "title": "Coefficient ω",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "alpha",
+        "title": "Coefficient α",
+        "type": "number"
+      }
+    ]
+  },
+  "status": "complete",
+  "title": "Reliability"
+}

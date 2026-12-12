@@ -1,0 +1,121 @@
+{
+  "casesAcrossColumns": false,
+  "data": [
+    {
+      "col": "Overall MSA",
+      "val": 0.9302244991164793
+    },
+    {
+      "col": "Question_01",
+      "val": 0.9297610298519621
+    },
+    {
+      "col": "Question_02",
+      "val": 0.8747754386964095
+    },
+    {
+      "col": "Question_03",
+      "val": 0.9510378376081586
+    },
+    {
+      "col": "Question_04",
+      "val": 0.9553403462818472
+    },
+    {
+      "col": "Question_05",
+      "val": 0.9600892496193423
+    },
+    {
+      "col": "Question_06",
+      "val": 0.8913313915190467
+    },
+    {
+      "col": "Question_07",
+      "val": 0.9416799839714163
+    },
+    {
+      "col": "Question_08",
+      "val": 0.8713054507347917
+    },
+    {
+      "col": "Question_09",
+      "val": 0.833729474658888
+    },
+    {
+      "col": "Question_10",
+      "val": 0.9486857590353853
+    },
+    {
+      "col": "Question_11",
+      "val": 0.905933843822659
+    },
+    {
+      "col": "Question_12",
+      "val": 0.9548323790443634
+    },
+    {
+      "col": "Question_13",
+      "val": 0.9482269891130074
+    },
+    {
+      "col": "Question_14",
+      "val": 0.9671721778809051
+    },
+    {
+      "col": "Question_15",
+      "val": 0.940440196823871
+    },
+    {
+      "col": "Question_16",
+      "val": 0.9336439445301825
+    },
+    {
+      "col": "Question_17",
+      "val": 0.9306205407622483
+    },
+    {
+      "col": "Question_18",
+      "val": 0.9479508405122069
+    },
+    {
+      "col": "Question_19",
+      "val": 0.9407020741651959
+    },
+    {
+      "col": "Question_20",
+      "val": 0.889051428926174
+    },
+    {
+      "col": "Question_21",
+      "val": 0.9293369444480634
+    },
+    {
+      "col": "Question_22",
+      "val": 0.8784508477703977
+    },
+    {
+      "col": "Question_23",
+      "val": 0.7663994089587698
+    }
+  ],
+  "footnotes": [],
+  "name": "modelContainer_kmoTable",
+  "overTitle": false,
+  "schema": {
+    "fields": [
+      {
+        "name": "col",
+        "title": "",
+        "type": "string"
+      },
+      {
+        "format": "dp:3",
+        "name": "val",
+        "title": "MSA",
+        "type": "number"
+      }
+    ]
+  },
+  "status": "complete",
+  "title": "Kaiser-Meyer-Olkin Test"
+}

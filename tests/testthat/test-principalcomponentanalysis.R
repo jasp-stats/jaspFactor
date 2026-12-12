@@ -12,6 +12,7 @@ defaultOptions <- list(
   rotationMethodOblique = "promax",
   loadingsDisplayLimit = 0,
   componentCorrelations = FALSE,
+  componentStructure = FALSE,
   residualMatrix = FALSE,
   pathDiagram = FALSE,
   kaiserMeyerOlkinTest = FALSE,
@@ -65,6 +66,11 @@ test_that("Component Loadings table results match", {
                            0.556716214776696, "contcor1", -0.560112933829558,
                            0.0519207989938901, 0.316422268011319, 0.683577731988681,
                            "facFifty"))
+})
+
+test_that("Rotated components are labelled RC, also with an orthogonal rotation", {
+  fields <- results[["results"]][["modelContainer"]][["collection"]][["modelContainer_loadingsTable"]][["schema"]][["fields"]]
+  testthat::expect_identical(vapply(fields[2:3], `[[`, "", "title"), c("RC1", "RC2"))
 })
 
 test_that("Component Characteristics table results match with varimax rotation", {
@@ -348,7 +354,6 @@ test_that("Component Loadings table results match for mixed based", {
 
 
 # variance covariance matrix input
-# this test fails because columnIndexInData does not play nice with jaspTools
 dt <- read.csv(testthat::test_path("holzingerswineford.csv"))
 cdt <- as.data.frame(cov(dt[, 7:15]))
 options <- list(
@@ -358,6 +363,7 @@ options <- list(
   baseDecompositionOn = "correlationMatrix",
   bartlettTest = FALSE,
   componentCorrelations = FALSE,
+  componentStructure = FALSE,
   loadingOrder = "variables",
   dataType = "varianceCovariance",
   kaiserMeyerOlkinTest = FALSE,
@@ -381,10 +387,9 @@ options <- list(
 )
 
 set.seed(1)
-results <- runAnalysis("principalComponentAnalysis", cdt, options, makeTests = F)
+results <- runAnalysisOnMatrix("principalComponentAnalysis", cdt, options)
 
 test_that("Component Characteristics table results match", {
-  skip("Skip test because columnIndexInData does not play nice with jaspTools yet")
   table <- results[["results"]][["modelContainer"]][["collection"]][["modelContainer_eigenTable"]][["data"]]
   jaspTools::expect_equal_tables(table,
                                  list("Component 1", 0.357371575715301, 3.2163441814377, 0.357371575715301
@@ -392,14 +397,12 @@ test_that("Component Characteristics table results match", {
 })
 
 test_that("Chi-squared Test table results match", {
-  skip("Skip test because columnIndexInData does not play nice with jaspTools yet")
   table <- results[["results"]][["modelContainer"]][["collection"]][["modelContainer_goodnessOfFitTable"]][["data"]]
   jaspTools::expect_equal_tables(table,
                                  list(268.944880177337, 27, "Model", 1.0379031932901e-41))
 })
 
 test_that("Component Loadings table results match", {
-  skip("Skip test because columnIndexInData does not play nice with jaspTools yet")
   table <- results[["results"]][["modelContainer"]][["collection"]][["modelContainer_loadingsTable"]][["data"]]
   jaspTools::expect_equal_tables(table,
                                  list(0.658301970425138, 0.433361484265619, 0.566638515734381,
@@ -581,4 +584,171 @@ test_that("Median imputation for a PCA based on the covariance matrix centres th
   expected <- centred %*% fit[["weights"]]
   expected[rowSums(!is.na(data)) == 0, ] <- NA
   expect_equal(unname(scores), unname(expected))
+})
+
+# Structure matrix: equals psych::principal()$Structure (= pattern %*% Phi) for an oblique rotation;
+# with an orthogonal rotation the structure and correlation tables are not shown (checkboxes disabled in QML)
+hsData <- read.csv(testthat::test_path("holzingerswineford.csv"))
+hsVars <- paste0("x", 1:9)
+
+options <- defaultOptions
+options$variables                <- hsVars
+options$manualNumberOfComponents <- 3
+options$rotationMethod           <- "oblique"
+options$rotationMethodOblique    <- "oblimin"
+options$componentStructure       <- TRUE
+
+set.seed(1)
+results <- jaspTools::runAnalysis("principalComponentAnalysis", testthat::test_path("holzingerswineford.csv"), options,
+                                  makeTests = FALSE, view = FALSE)
+
+test_that("Structure matrix matches psych::principal (oblique)", {
+  structureData <- results[["results"]][["modelContainer"]][["collection"]][["modelContainer_structureTable"]][["data"]]
+  table         <- t(sapply(structureData, function(row) unlist(row[paste0("c", 1:3)])))
+
+  reference <- suppressWarnings(psych::principal(hsData[, hsVars], nfactors = 3, rotate = "oblimin"))
+  testthat::expect_equal(unname(table), unname(unclass(reference$Structure)), tolerance = 1e-6)
+  testthat::expect_identical(sapply(structureData, `[[`, "var"), hsVars)
+  testthat::expect_identical(results[["results"]][["modelContainer"]][["collection"]][["modelContainer_loadingsTable"]][["title"]],
+                             "Component Loadings (Pattern Matrix)")
+})
+
+test_that("Oblique sums of squared loadings add up to the explained variance and have a footnote", {
+  eigenTable <- results[["results"]][["modelContainer"]][["collection"]][["modelContainer_eigenTable"]]
+  footnotes  <- sapply(eigenTable[["footnotes"]], `[[`, "text")
+  testthat::expect_true(any(grepl("take the component correlations into account", footnotes, fixed = TRUE)))
+
+  reference <- suppressWarnings(psych::principal(hsData[, hsVars], nfactors = 3, rotate = "oblimin"))
+  testthat::expect_equal(sum(sapply(eigenTable[["data"]], `[[`, "eigvR")), sum(reference$communality), tolerance = 1e-6)
+})
+
+options$rotationMethod           <- "orthogonal"
+options$rotationMethodOrthogonal <- "varimax"
+options$componentCorrelations    <- TRUE
+
+set.seed(1)
+results <- jaspTools::runAnalysis("principalComponentAnalysis", testthat::test_path("holzingerswineford.csv"), options,
+                                  makeTests = FALSE, view = FALSE)
+
+test_that("Structure matrix and component correlations are not shown with an orthogonal rotation", {
+  testthat::expect_identical(results[["status"]], "complete")
+  collection <- results[["results"]][["modelContainer"]][["collection"]]
+  testthat::expect_length(collection[["modelContainer_loadingsTable"]][["data"]], 9L)
+  testthat::expect_null(collection[["modelContainer_structureTable"]])
+  testthat::expect_null(collection[["modelContainer_correlationTable"]])
+  testthat::expect_identical(collection[["modelContainer_loadingsTable"]][["title"]], "Component Loadings")
+  footnotes <- sapply(collection[["modelContainer_eigenTable"]][["footnotes"]], `[[`, "text")
+  testthat::expect_false(any(grepl("take the component correlations into account", unlist(footnotes), fixed = TRUE)))
+})
+
+# covariance-based oblique PCA: the structure matrix holds covariances, which the footnote states
+options$rotationMethod      <- "oblique"
+options$baseDecompositionOn <- "covarianceMatrix"
+
+set.seed(1)
+results <- jaspTools::runAnalysis("principalComponentAnalysis", testthat::test_path("holzingerswineford.csv"), options,
+                                  makeTests = FALSE, view = FALSE)
+
+test_that("Structure matrix based on the covariance matrix has a covariance footnote", {
+  testthat::expect_identical(results[["status"]], "complete")
+  structureTable <- results[["results"]][["modelContainer"]][["collection"]][["modelContainer_structureTable"]]
+  testthat::expect_length(structureTable[["data"]], 9L)
+  footnotes <- vapply(structureTable[["footnotes"]], `[[`, "", "text")
+  testthat::expect_true(any(grepl("covariances between the variables and the components", footnotes, fixed = TRUE)))
+})
+
+# one component with an oblique selection: psych does not rotate, so no rotation footnote
+options$baseDecompositionOn      <- "correlationMatrix"
+options$manualNumberOfComponents <- 1
+options$rotationMethodOblique    <- "promax"
+
+set.seed(1)
+results <- jaspTools::runAnalysis("principalComponentAnalysis", testthat::test_path("holzingerswineford.csv"), options,
+                                  makeTests = FALSE, view = FALSE)
+
+test_that("One component with an oblique selection reports no rotation", {
+  testthat::expect_identical(results[["status"]], "complete")
+  collection    <- results[["results"]][["modelContainer"]][["collection"]]
+  loadingsTable <- collection[["modelContainer_loadingsTable"]]
+  testthat::expect_length(loadingsTable[["data"]], 9L)
+  structureTable <- collection[["modelContainer_structureTable"]]
+  testthat::expect_length(structureTable[["data"]], 9L)
+  for (tableFootnotes in list(loadingsTable[["footnotes"]], structureTable[["footnotes"]])) {
+    footnotes <- vapply(tableFootnotes, `[[`, "", "text")
+    testthat::expect_false(any(grepl("promax", footnotes, fixed = TRUE)))
+    testthat::expect_true(any(grepl("only one component", footnotes, fixed = TRUE)))
+  }
+  # psych does not rotate a single component, so it keeps the PC label
+  testthat::expect_identical(loadingsTable[["schema"]][["fields"]][[2]][["title"]], "PC1")
+  testthat::expect_identical(structureTable[["schema"]][["fields"]][[2]][["title"]], "PC1")
+  eigenFootnotes <- unlist(lapply(collection[["modelContainer_eigenTable"]][["footnotes"]], `[[`, "text"))
+  testthat::expect_false(any(grepl("take the component correlations into account", eigenFootnotes, fixed = TRUE)))
+})
+
+
+# no rotation: principal components are labelled PC
+options <- defaultOptions
+options$variables                <- hsVars
+options$manualNumberOfComponents <- 2
+
+set.seed(1)
+results <- jaspTools::runAnalysis("principalComponentAnalysis", testthat::test_path("holzingerswineford.csv"), options,
+                                  makeTests = FALSE, view = FALSE)
+
+test_that("Unrotated components are labelled PC", {
+  testthat::expect_identical(results[["status"]], "complete")
+  fields <- results[["results"]][["modelContainer"]][["collection"]][["modelContainer_loadingsTable"]][["schema"]][["fields"]]
+  testthat::expect_identical(vapply(fields[2:3], `[[`, "", "title"), c("PC1", "PC2"))
+})
+
+# Bartlett's test with variance-covariance matrix input
+
+test_that("Bartlett's test uses the entered sample size with variance-covariance matrix input", {
+  # every correlation is 0.5 (standard deviations 1 to 4), so det(R) = 0.5^3 * (1 + 3 * 0.5) = 0.3125;
+  # Bartlett (1951): chi2 = -(n - 1 - (2p + 5) / 6) * log(det(R)) with df = p(p - 1) / 2 = 6
+  sds <- 1:4
+  covMatrix <- as.data.frame(0.5 * outer(sds, sds) + diag(0.5 * sds^2))
+  colnames(covMatrix) <- c("x1", "x2", "x3", "x4")
+  options <- defaultOptions
+  options$variables <- colnames(covMatrix)
+  options$dataType <- "varianceCovariance"
+  options$bartlettTest <- TRUE
+  options$sampleSize <- 12
+  results <- runAnalysisOnMatrix("principalComponentAnalysis", covMatrix, options)
+  table <- results[["results"]][["modelContainer"]][["collection"]][["modelContainer_bartlettTable"]][["data"]]
+  chisq <- -(12 - 1 - (2 * 4 + 5) / 6) * log(0.3125)
+  jaspTools::expect_equal_tables(table, list(chisq, 6, pchisq(chisq, 6, lower.tail = FALSE)))
+  # as JASP prints them (dp:3): 10.274 and .114; before this fix, which used n = 100 for every sample size, 112.632 and < .001
+  expect_identical(sprintf("%.3f", c(table[[1]][["chisq"]], table[[1]][["pval"]])), c("10.274", "0.114"))
+})
+
+test_that("Bartlett's test with variance-covariance matrix input gives an error when there are more variables than observations", {
+  # 4 variables and a sample size of 3: the same check and message as for raw data (.pcaCheckErrors)
+  sds <- 1:4
+  covMatrix <- as.data.frame(0.5 * outer(sds, sds) + diag(0.5 * sds^2))
+  colnames(covMatrix) <- c("x1", "x2", "x3", "x4")
+  options <- defaultOptions
+  options$variables <- colnames(covMatrix)
+  options$dataType <- "varianceCovariance"
+  options$bartlettTest <- TRUE
+  options$sampleSize <- 3
+  results <- runAnalysisOnMatrix("principalComponentAnalysis", covMatrix, options)
+  bartlettTable <- results[["results"]][["modelContainer"]][["collection"]][["modelContainer_bartlettTable"]]
+  expect_identical(bartlettTable[["error"]][["errorMessage"]], "Data not valid: there are more variables than observations")
+  expect_length(bartlettTable[["data"]], 0L)
+})
+
+test_that("Bartlett's test with variance-covariance matrix input gives an error with fewer than 3 cases", {
+  # 2 variables and a sample size of 2: Bartlett's chi2 = -(2 - 1 - 9 / 6) * log(1 - 0.5^2) would be negative;
+  # the same minimum of 3 cases and message as for raw data (.pcaCheckErrors)
+  covMatrix <- data.frame(x1 = c(1, 1), x2 = c(1, 4))
+  options <- defaultOptions
+  options$variables <- colnames(covMatrix)
+  options$dataType <- "varianceCovariance"
+  options$bartlettTest <- TRUE
+  options$sampleSize <- 2
+  results <- runAnalysisOnMatrix("principalComponentAnalysis", covMatrix, options)
+  bartlettTable <- results[["results"]][["modelContainer"]][["collection"]][["modelContainer_bartlettTable"]]
+  expect_identical(bartlettTable[["error"]][["errorMessage"]], "Not enough valid cases (2) to run this analysis")
+  expect_length(bartlettTable[["data"]], 0L)
 })

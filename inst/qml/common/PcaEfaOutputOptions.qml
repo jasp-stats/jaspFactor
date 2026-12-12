@@ -26,6 +26,7 @@ Section
 	property bool pca: true
 	property bool dataRaw: true
 	property int variablesCount: 1
+	property bool oblique: false
 
 	title: qsTr("Output Options")
 	info: qsTr("Additional output options for the PCA/EFA analysis.")
@@ -56,7 +57,13 @@ Section
 	{
 		title: qsTr("Tables")
 		info: qsTr("Display addition tables in the output.")
-		CheckBox { visible: !pca; name: "factorStructure";	label: qsTr("Structure matrix"); info: qsTr("An item by factor structure matrix. This is just the loadings (pattern) matrix times the factor intercorrelation matrix.")}
+		CheckBox {
+			name:		pca ? "componentStructure" : "factorStructure"
+			label:		qsTr("Structure matrix")
+			enabled:	oblique
+			info:		pca ? qsTr("An item by component structure matrix: the correlations between the variables and the components (covariances when the decomposition is based on the covariance matrix). This is the loadings (pattern) matrix times the component correlation matrix. Only available with an oblique rotation, because otherwise it equals the loadings.")
+							: qsTr("An item by factor structure matrix. This is just the loadings (pattern) matrix times the factor intercorrelation matrix. Only available with an oblique rotation, because otherwise it equals the loadings.")
+		}
 		CheckBox
 		{
 			visible: !pca
@@ -64,10 +71,11 @@ Section
 			label: qsTr("Schmid-Leiman transformation")
 			info: qsTr("Transforms the oblique factor solution into a hierarchical solution with a general factor (g), which all variables load on, and group factors that are orthogonal to the general factor. The loadings of the variables on the general factor and on the residualized group factors are displayed, together with the communalities (h\u00B2), the uniquenesses (u\u00B2), and the proportion of the common variance that is due to the general factor (p\u00B2). The general factor is the first factor of a factor analysis of the factor correlations of the oblique solution. This needs an oblique rotation and at least three factors (Schmid & Leiman, 1957).")
 		}
-		CheckBox { 								
-			name: 	pca ? "componentCorrelations" : "factorCorrelations";		
-			label: 	pca ? qsTr("Component correlations") : qsTr("Factor correlations")
-			info: 	qsTr("When selecting this option, a table with the correlations between the components/factors will be displayed.")
+		CheckBox {
+			name:		pca ? "componentCorrelations" : "factorCorrelations"
+			label:		pca ? qsTr("Component correlations") : qsTr("Factor correlations")
+			enabled:	oblique
+			info:		qsTr("When selecting this option, a table with the correlations between the components/factors will be displayed. Only available with an oblique rotation, because otherwise the components/factors are uncorrelated.")
 		}
 		CheckBox { 
 			visible: !pca; 
@@ -91,7 +99,8 @@ Section
 		CheckBox {
 			name: "pathDiagram"
 			label: qsTr("Path diagram")
-			info: qsTr("By selecting this option, a visual representation of the direction and strength of the relation between the variable and factor will be displayed.")
+			info: pca ? qsTr("By selecting this option, a visual representation of the direction and strength of the relation between the variables and components will be displayed.")
+					: qsTr("By selecting this option, a visual representation of the direction and strength of the relation between the variables and factors will be displayed.")
 		}
 	}
 

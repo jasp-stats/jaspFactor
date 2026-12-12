@@ -586,12 +586,14 @@ Upgrades
 
 		//: Shown at the top of the analysis options when a JASP file made with an older version is opened.
 		//: "Number of Factors/Components" is an analysis name in the Factor menu, translate it the same way there.
-		msg: qsTr("Parallel analysis, the eigenvalue criterion, the parallel analysis table and the scree plot have moved to the new <b>Number of Factors/Components</b> analysis in the Factor menu. The number of components is now always entered manually here, so please check that it is still correct.")
+		msg: qsTr("Parallel analysis, the eigenvalue criterion, the parallel analysis table and the scree plot have moved to the new <b>Number of Factors/Components</b> analysis in the Factor menu. The number of components is now always entered manually here. If it used to be determined automatically, it is now the manual value (1 unless you changed it), so results can differ from before: run <b>Number of Factors/Components</b> and enter the number suggested there by the method you used before.")
 
 		ChangeJS {
 			name:      "manualNumberOfComponents"
 			condition: function(options) { return options["manualNumberOfComponents"] !== undefined && options["componentCountMethod"] !== undefined && options["componentCountMethod"] !== "manual" }
-			msg:       qsTr("This number used to be determined automatically; please check that it is still what you want.")
+			//: Shown next to the number of factors/components when a JASP file made with an older version is opened.
+			//: "Number of Factors/Components" is an analysis name in the Factor menu, translate it the same way there.
+			msg:       qsTr("This number used to be determined automatically and is now the manual value (1 unless you changed it). Results can differ from before: enter the number suggested by the method you used before in the Number of Factors/Components analysis.")
 			jsFunction: function(options) { return options["manualNumberOfComponents"]; }
 		}
 
@@ -621,6 +623,8 @@ Upgrades
 		ChangeRemove { name: "screePlotParallelAnalysisResults";	condition: function(options) { return options["screePlotParallelAnalysisResults"] !== undefined } }
 		ChangeRemove { name: "setSeed";								condition: function(options) { return options["setSeed"] !== undefined } }
 		ChangeRemove { name: "seed";								condition: function(options) { return options["seed"] !== undefined } }
+		// the structure matrix checkbox was hidden (always FALSE) in PCA; it is now "componentStructure"
+		ChangeRemove { name: "factorStructure";						condition: function(options) { return options["factorStructure"] !== undefined } }
 	}
 
 	// Number-of-factors determination split into separate "Number of Factors/Components" analysis
@@ -632,12 +636,14 @@ Upgrades
 
 		//: Shown at the top of the analysis options when a JASP file made with an older version is opened.
 		//: "Number of Factors/Components" is an analysis name in the Factor menu, translate it the same way there.
-		msg: qsTr("Parallel analysis, the eigenvalue criterion, the parallel analysis table and the scree plot have moved to the new <b>Number of Factors/Components</b> analysis in the Factor menu. The number of factors is now always entered manually here, so please check that it is still correct.")
+		msg: qsTr("Parallel analysis, the eigenvalue criterion, the parallel analysis table and the scree plot have moved to the new <b>Number of Factors/Components</b> analysis in the Factor menu. The number of factors is now always entered manually here. If it used to be determined automatically, it is now the manual value (1 unless you changed it), so results can differ from before: run <b>Number of Factors/Components</b> and enter the number suggested there by the method you used before.")
 
 		ChangeJS {
 			name:      "manualNumberOfFactors"
 			condition: function(options) { return options["manualNumberOfFactors"] !== undefined && options["factorCountMethod"] !== undefined && options["factorCountMethod"] !== "manual" }
-			msg:       qsTr("This number used to be determined automatically; please check that it is still what you want.")
+			//: Shown next to the number of factors/components when a JASP file made with an older version is opened.
+			//: "Number of Factors/Components" is an analysis name in the Factor menu, translate it the same way there.
+			msg:       qsTr("This number used to be determined automatically and is now the manual value (1 unless you changed it). Results can differ from before: enter the number suggested by the method you used before in the Number of Factors/Components analysis.")
 			jsFunction: function(options) { return options["manualNumberOfFactors"]; }
 		}
 

@@ -54,6 +54,10 @@ options$variables <- c("contWide", "contcor1", "contcor2", "facFifty", "contExpo
 set.seed(1)
 results <- jaspTools::runAnalysis("exploratoryFactorAnalysis", "test.csv", options, makeTests = F)
 
+test_that("Loadings table is titled as pattern matrix with an oblique rotation", {
+  testthat::expect_identical(results[["results"]][["modelContainer"]][["collection"]][["modelContainer_loadingsTable"]][["title"]],
+                             "Factor Loadings (Pattern Matrix)")
+})
 
 test_that("Factor Correlations table results match", {
   table <- results[["results"]][["modelContainer"]][["collection"]][["modelContainer_correlationTable"]][["data"]]
@@ -207,7 +211,7 @@ test_that("Estimation options do not crash", {
                            "minimumChiSquare",
                            "minimumRank")) {
     options$factoringMethod <- factoringMethod
-    results <- runAnalysis("exploratoryFactorAnalysis", "Fear of Statistics.csv", options)
+    results <- runAnalysis("exploratoryFactorAnalysis", testthat::test_path("Fear of Statistics.csv"), options)
     testthat::expect(is.null(results[["results"]][["error"]]),
                      sprintf("Estimation with method '%s' crashes", factoringMethod))
   }
@@ -266,6 +270,16 @@ test_that("Factor Loadings table results match with 3 factors", {
                                       0.460461383517247, 0.539538616482753, "x9"))
 })
 
+test_that("Factor correlations are not shown with an orthogonal rotation", {
+  testthat::expect_identical(results[["status"]], "complete")
+  collection <- results[["results"]][["modelContainer"]][["collection"]]
+  testthat::expect_length(collection[["modelContainer_loadingsTable"]][["data"]], 9L)
+  testthat::expect_null(collection[["modelContainer_correlationTable"]])
+  testthat::expect_identical(collection[["modelContainer_loadingsTable"]][["title"]], "Factor Loadings")
+  footnotes <- sapply(collection[["modelContainer_eigenTable"]][["footnotes"]], `[[`, "text")
+  testthat::expect_false(any(grepl("take the factor correlations into account", unlist(footnotes), fixed = TRUE)))
+})
+
 # 2 factors as previously suggested by PC-based parallel analysis
 options <- defaultOptions
 options$manualNumberOfFactors <- 2
@@ -289,6 +303,8 @@ test_that("Factor Characteristics table results match", {
                                       0.23744462193867, 0.23818022169266, 1.42466773163202, 1.42908133015596,
                                       "Factor 2", 0.411139518227585, 0.411139518227585, 1.289241168930776,
                                       0.173694896288915, 0.172959296534925, 1.042169377733492, 1.037755779209552))
+  footnotes <- sapply(results[["results"]][["modelContainer"]][["collection"]][["modelContainer_eigenTable"]][["footnotes"]], `[[`, "text")
+  testthat::expect_true(any(grepl("take the factor correlations into account", footnotes, fixed = TRUE)))
 })
 
 test_that("Mardia's Test of Multivariate Normality table results match with poly cor", {
@@ -325,7 +341,6 @@ test_that("Kaiser-Meyer-Olkin Test table results match", {
 
 
 # variance covariance matrix input
-# this test fails because the columnIndexInData function does not play well with jaspTools
 dt <- read.csv(testthat::test_path("holzingerswineford.csv"))
 cdt <- as.data.frame(cov(dt[, 7:15]))
 options <- list(
@@ -362,10 +377,9 @@ options <- list(
 )
 
 set.seed(1)
-results <- runAnalysis("exploratoryFactorAnalysis", cdt, options, makeTests = F)
+results <- runAnalysisOnMatrix("exploratoryFactorAnalysis", cdt, options)
 
 test_that("Factor Characteristics table results match", {
-  skip("Skip test because columnIndexInData does not play nice with jaspTools yet")
   table <- results[["results"]][["modelContainer"]][["collection"]][["modelContainer_eigenTable"]][["data"]]
    jaspTools::expect_equal_tables(table,
                                  list("Factor 1", 0.292468456392298, 3.216344181437708, 0.292468456392298, 2.632216107530681
@@ -373,15 +387,12 @@ test_that("Factor Characteristics table results match", {
 })
 
 test_that("Chi-squared Test table results match", {
-  skip("Skip test because columnIndexInData does not play nice with jaspTools yet")
   table <- results[["results"]][["modelContainer"]][["collection"]][["modelContainer_goodnessOfFitTable"]][["data"]]
   jaspTools::expect_equal_tables(table,
                                  list(235.832782509408, 27, "Model", 3.1571356942318e-35))
 })
 
 test_that("Factor Loadings table results match", {
-  skip("Skip test because columnIndexInData does not play nice with jaspTools yet")
-
   table <- results[["results"]][["modelContainer"]][["collection"]][["modelContainer_loadingsTable"]][["data"]]
   jaspTools::expect_equal_tables(table,
                                  list(0.558950485489651, 0.312425645229117, 0.687574354770883,
@@ -674,4 +685,83 @@ test_that("The Mahalanobis outlier table and plot are made", {
   expect_true(all(vapply(container[["modelContainer_mahalanobisTable"]][["data"]], function(row) row[["p"]] < 0.05, logical(1))))
   expect_false(is.null(container[["modelContainer_mahalanobisPlot"]]))
   expect_null(container[["modelContainer_mahalanobisPlot"]][["error"]])
+})
+
+# Bartlett's test with variance-covariance matrix input
+
+test_that("Bartlett's test uses the entered sample size with variance-covariance matrix input", {
+  # every correlation is 0.5 (standard deviations 1 to 4), so det(R) = 0.5^3 * (1 + 3 * 0.5) = 0.3125;
+  # Bartlett (1951): chi2 = -(n - 1 - (2p + 5) / 6) * log(det(R)) with df = p(p - 1) / 2 = 6
+  sds <- 1:4
+  covMatrix <- as.data.frame(0.5 * outer(sds, sds) + diag(0.5 * sds^2))
+  colnames(covMatrix) <- c("x1", "x2", "x3", "x4")
+  options <- defaultOptions
+  options$variables <- colnames(covMatrix)
+  options$dataType <- "varianceCovariance"
+  options$bartlettTest <- TRUE
+  options$sampleSize <- 12
+  results <- runAnalysisOnMatrix("exploratoryFactorAnalysis", covMatrix, options)
+  table <- results[["results"]][["modelContainer"]][["collection"]][["modelContainer_bartlettTable"]][["data"]]
+  chisq <- -(12 - 1 - (2 * 4 + 5) / 6) * log(0.3125)
+  jaspTools::expect_equal_tables(table, list(chisq, 6, pchisq(chisq, 6, lower.tail = FALSE)))
+  # as JASP prints them (dp:3): 10.274 and .114; before this fix, which used n = 100 for every sample size, 112.632 and < .001
+  expect_identical(sprintf("%.3f", c(table[[1]][["chisq"]], table[[1]][["pval"]])), c("10.274", "0.114"))
+
+  options$sampleSize <- 300
+  results <- runAnalysisOnMatrix("exploratoryFactorAnalysis", covMatrix, options)
+  table <- results[["results"]][["modelContainer"]][["collection"]][["modelContainer_bartlettTable"]][["data"]]
+  chisq <- -(300 - 1 - (2 * 4 + 5) / 6) * log(0.3125)
+  jaspTools::expect_equal_tables(table, list(chisq, 6, pchisq(chisq, 6, lower.tail = FALSE)))
+})
+
+test_that("Bartlett's test on raw data equals the test on its covariance matrix with the same sample size", {
+  dataset <- data.frame(a = c(2, 4, 3, 7, 5, 6, 9, 8),
+                        b = c(1, 3, 2, 5, 6, 4, 8, 9),
+                        c = c(5, 3, 4, 2, 6, 1, 3, 2))
+  options <- defaultOptions
+  options$variables <- c("a", "b", "c")
+  options$bartlettTest <- TRUE
+  rawResults <- jaspTools::runAnalysis("exploratoryFactorAnalysis", dataset, options, makeTests = FALSE)
+  rawTable <- rawResults[["results"]][["modelContainer"]][["collection"]][["modelContainer_bartlettTable"]][["data"]]
+
+  options$dataType <- "varianceCovariance"
+  options$sampleSize <- nrow(dataset)
+  matrixResults <- runAnalysisOnMatrix("exploratoryFactorAnalysis", as.data.frame(cov(dataset)), options)
+  matrixTable <- matrixResults[["results"]][["modelContainer"]][["collection"]][["modelContainer_bartlettTable"]][["data"]]
+
+  # 8 complete rows, p = 3: chi2 = -(8 - 1 - 11 / 6) * log(det(cor(dataset))), df = 3
+  chisq <- -(8 - 1 - 11 / 6) * log(det(cor(dataset)))
+  jaspTools::expect_equal_tables(rawTable,    list(chisq, 3, pchisq(chisq, 3, lower.tail = FALSE)))
+  jaspTools::expect_equal_tables(matrixTable, list(chisq, 3, pchisq(chisq, 3, lower.tail = FALSE)))
+})
+
+test_that("Bartlett's test with variance-covariance matrix input gives an error when there are more variables than observations", {
+  # 4 variables and a sample size of 3: the same check and message as for raw data (.pcaCheckErrors)
+  sds <- 1:4
+  covMatrix <- as.data.frame(0.5 * outer(sds, sds) + diag(0.5 * sds^2))
+  colnames(covMatrix) <- c("x1", "x2", "x3", "x4")
+  options <- defaultOptions
+  options$variables <- colnames(covMatrix)
+  options$dataType <- "varianceCovariance"
+  options$bartlettTest <- TRUE
+  options$sampleSize <- 3
+  results <- runAnalysisOnMatrix("exploratoryFactorAnalysis", covMatrix, options)
+  bartlettTable <- results[["results"]][["modelContainer"]][["collection"]][["modelContainer_bartlettTable"]]
+  expect_identical(bartlettTable[["error"]][["errorMessage"]], "Data not valid: there are more variables than observations")
+  expect_length(bartlettTable[["data"]], 0L)
+})
+
+test_that("Bartlett's test with variance-covariance matrix input gives an error with fewer than 3 cases", {
+  # 2 variables and a sample size of 2: Bartlett's chi2 = -(2 - 1 - 9 / 6) * log(1 - 0.5^2) would be negative;
+  # the same minimum of 3 cases and message as for raw data (.pcaCheckErrors)
+  covMatrix <- data.frame(x1 = c(1, 1), x2 = c(1, 4))
+  options <- defaultOptions
+  options$variables <- colnames(covMatrix)
+  options$dataType <- "varianceCovariance"
+  options$bartlettTest <- TRUE
+  options$sampleSize <- 2
+  results <- runAnalysisOnMatrix("exploratoryFactorAnalysis", covMatrix, options)
+  bartlettTable <- results[["results"]][["modelContainer"]][["collection"]][["modelContainer_bartlettTable"]]
+  expect_identical(bartlettTable[["error"]][["errorMessage"]], "Not enough valid cases (2) to run this analysis")
+  expect_length(bartlettTable[["data"]], 0L)
 })

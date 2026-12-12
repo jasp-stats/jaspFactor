@@ -227,11 +227,19 @@ exploratoryFactorAnalysisInternal <- function(jaspResults, dataset, options, ...
     polyTetraCor <- .efaComputePolyCorMatrix(modelContainer, dataset, options)
     if (is.null(polyTetraCor)) return()
     bar <- psych::cortest.bartlett(polyTetraCor, n = nrow(dataset))
+  } else if (options[["dataType"]] == "raw") {
+    bar <- psych::cortest.bartlett(dataset)
   } else {
-    if (options[["dataType"]] == "raw")
-      bar <- psych::cortest.bartlett(dataset)
-    else
-      bar <- psych::cortest.bartlett(cov2cor(as.matrix(dataset)))
+    # matrix input: same minimum cases and variables-vs-observations checks as .pcaCheckErrors does for raw data
+    if (options[["sampleSize"]] < 3) {
+      bartlettTable$setError(gettextf("Not enough valid cases (%i) to run this analysis", options[["sampleSize"]]))
+      return()
+    }
+    if (ncol(dataset) > options[["sampleSize"]]) {
+      bartlettTable$setError(gettext("Data not valid: there are more variables than observations"))
+      return()
+    }
+    bar <- psych::cortest.bartlett(cov2cor(as.matrix(dataset)), n = options[["sampleSize"]])
   }
 
   bartlettTable[["chisq"]] <- bar[["chisq"]]
@@ -455,7 +463,9 @@ exploratoryFactorAnalysisInternal <- function(jaspResults, dataset, options, ...
   if (!is.null(modelContainer[["loadingsTable"]]))
     return()
 
-  loadingsTable <- createJaspTable(gettext("Factor Loadings"))
+  # with an oblique rotation the loadings are the pattern matrix (see the structure matrix table)
+  loadingsTitle <- if (options[["rotationMethod"]] == "oblique") gettext("Factor Loadings (Pattern Matrix)") else gettext("Factor Loadings")
+  loadingsTable <- createJaspTable(loadingsTitle)
   loadingsTable$dependOn(c("loadingsDisplayLimit", "loadingOrder"))
   loadingsTable$position <- 2
 
@@ -480,8 +490,11 @@ exploratoryFactorAnalysisInternal <- function(jaspResults, dataset, options, ...
   loadingsTable$addColumnInfo(name = "h2",  title = gettext("Communality"), type = "number", format = "dp:3")
   loadingsTable$addColumnInfo(name = "uni", title = gettext("Uniqueness"),  type = "number", format = "dp:3")
 
+  # psych does not rotate a single factor
   if (options[["rotationMethod"]] == "orthogonal" && options[["rotationMethodOrthogonal"]] == "none") {
     loadingsTable$addFootnote(message = gettext("No rotation method applied."))
+  } else if (ncol(loads) == 1) {
+    loadingsTable$addFootnote(message = gettext("No rotation applied, because there is only one factor."))
   } else {
     rotationSelector <- if (options[["rotationMethod"]] == "orthogonal") {
       "rotationMethodOrthogonal"
@@ -519,7 +532,8 @@ exploratoryFactorAnalysisInternal <- function(jaspResults, dataset, options, ...
 }
 
 .efaStructureTable <- function(modelContainer, dataset, options, ready) {
-  if (!options[["factorStructure"]] || !is.null(modelContainer[["structureTable"]])) return()
+  # only for oblique rotations (the checkbox is disabled otherwise, but may still be TRUE)
+  if (!options[["factorStructure"]] || options[["rotationMethod"]] != "oblique" || !is.null(modelContainer[["structureTable"]])) return()
   structureTable <- createJaspTable(gettext("Factor Loadings (Structure Matrix)"))
   structureTable$dependOn(c("loadingsDisplayLimit", "factorStructure"))
   structureTable$position <- 2.5
@@ -530,8 +544,11 @@ exploratoryFactorAnalysisInternal <- function(jaspResults, dataset, options, ...
 
   efaResults <- modelContainer[["model"]][["object"]]
 
+  # psych does not rotate a single factor
   if (options$rotationMethod == "orthogonal" && options$rotationMethodOrthogonal == "none") {
     structureTable$addFootnote(message = gettext("No rotation method applied."))
+  } else if (efaResults$factors == 1) {
+    structureTable$addFootnote(message = gettext("No rotation applied, because there is only one factor."))
   } else {
     rotationSelector <- if (options[["rotationMethod"]] == "orthogonal") {
       "rotationMethodOrthogonal"
@@ -693,6 +710,9 @@ exploratoryFactorAnalysisInternal <- function(jaspResults, dataset, options, ...
     eigenTable[["propR"]] <- Vaccounted["Proportion Var", idx]
     eigenTable[["cumpR"]] <- if (efaResults[["factors"]] == 1L) Vaccounted["Proportion Var", idx] else Vaccounted["Cumulative Var", idx]
   }
+  # psych: with correlated factors, SS loadings = diag(Phi %*% t(P) %*% P) = column sums of pattern * structure
+  if (options[["rotationMethod"]] == "oblique" && efaResults[["factors"]] > 1L)
+    eigenTable$addFootnote(gettext("With an oblique rotation, the sums of squared loadings take the factor correlations into account (sum of pattern \u00D7 structure loadings), so they add up to the total explained variance. Proportion var. is this sum divided by the total variance (the number of variables for a correlation matrix)."))
 }
 
 # psych::fa only returns the sums of squared loadings of the rotated solution. The extraction does not depend on
@@ -718,7 +738,8 @@ exploratoryFactorAnalysisInternal <- function(jaspResults, dataset, options, ...
 
 .efaCorrTable <- function(modelContainer, dataset, options, ready) {
 
-  if (!options[["factorCorrelations"]] || !is.null(modelContainer[["correlationTable"]])) return()
+  # only for oblique rotations (the checkbox is disabled otherwise, but may still be TRUE)
+  if (!options[["factorCorrelations"]] || options[["rotationMethod"]] != "oblique" || !is.null(modelContainer[["correlationTable"]])) return()
   correlationTable <- createJaspTable(gettext("Factor Correlations"))
   correlationTable$dependOn("factorCorrelations")
   correlationTable$addColumnInfo(name = "col", title = "", type = "string")
@@ -838,12 +859,13 @@ exploratoryFactorAnalysisInternal <- function(jaspResults, dataset, options, ...
   efaResult <- modelContainer[["model"]][["object"]]
   LY <- as.matrix(loadings(efaResult))
   TE <- diag(efaResult$uniqueness)
-  PS <- efaResult$r.scores
-
+  # factor correlations as in the Factor Correlations table: Phi, not r.scores (correlations of the estimated
+  # factor scores, which differ from Phi and are nonzero even for orthogonal rotations)
+  PS <- if (efaResult$factors > 1 && options[["rotationMethod"]] == "oblique") efaResult$Phi
 
   # Variable names
-  xName   <- ifelse(options$rotationMethod == "orthogonal" && options$rotationMethodOrthogonal == "none", "PC", "RC")
-  factors <- paste0(xName, seq_len(ncol(LY)))
+  # factors, not components: F1, F2, ... (the tables say "Factor 1", ...)
+  factors <- paste0("F", seq_len(ncol(LY)))
   labels  <- rownames(LY)
 
   # Number of variables:
@@ -873,12 +895,12 @@ exploratoryFactorAnalysisInternal <- function(jaspResults, dataset, options, ...
   E_resid <- data.frame(
     from   = labels,
     to     = labels,
-    weight = diag(TE)
+    weight = diag(TE)[ord]
   )
 
-  # Factor correlations:
-  if (efaResult$factors == 1) {
-    E_cor <- data.frame(from = NULL, to = NULL, weight = NULL)
+  # Factor correlations (none for one factor or an orthogonal rotation):
+  if (is.null(PS)) {
+    E_cor <- data.frame(from = character(0), to = character(0), weight = numeric(0))
   } else {
     E_cor <- data.frame(
       from   = c(factors[col(PS)]),
@@ -901,23 +923,26 @@ exploratoryFactorAnalysisInternal <- function(jaspResults, dataset, options, ...
   )
 
   # Compute curvature of correlations:
-  # Numeric edgelist:
-  E_cor_numeric <- cbind(match(E_cor$from, factors), match(E_cor$to, factors))
+  dist <- numeric(0)
+  if (nrow(E_cor) > 0) {
+    # Numeric edgelist:
+    E_cor_numeric <- cbind(match(E_cor$from, factors), match(E_cor$to, factors))
 
-  # Compute distance:
-  dist <- abs(layout_mat[E_cor_numeric[,1], 2] - layout_mat[E_cor_numeric[,2], 2])
-  min <- 2
-  max <- 8
+    # Compute distance:
+    dist <- abs(layout_mat[E_cor_numeric[,1], 2] - layout_mat[E_cor_numeric[,2], 2])
+    min <- 2
+    max <- 8
 
-  # Scale to max:
-  dist <- min + dist / (max(dist)) * (max - min)
-  if (length(unique(dist)) == 1) {
-    dist[] <- mean(c(max, min))
+    # Scale to max:
+    dist <- min + dist / (max(dist)) * (max - min)
+    if (length(unique(dist)) == 1) {
+      dist[] <- mean(c(max, min))
+    }
+
+    # Scale to plot width:
+    Scale <- sqrt(path$width^2 + path$height^2) / sqrt(480^2 + 300^2)
+    dist <- 1 / Scale * dist
   }
-
-  # Scale to plot width:
-  Scale <- sqrt(path$width^2 + path$height^2) / sqrt(480^2 + 300^2)
-  dist <- 1 / Scale * dist
 
   # Curvature:
   curve <- c(rep(0, nrow(E_loadings)), rep(0, nrow(E_resid)), dist)

@@ -26,6 +26,7 @@ Section
 	property bool pca: true
 	property bool dataRaw: true
 	property bool nonScale: false
+	property bool oblique: rotationMethod.value === "oblique"
 
 	id: analysisoptions
 	title: qsTr("Analysis Options")
@@ -35,9 +36,11 @@ Section
 
 	RadioButtonGroup
 	{
+		id: rotationMethod
 		name: "rotationMethod"
 		title: qsTr("Rotation Method")
-		info: qsTr("Here, the rotation method to apply to the components can be specified. Rotation ensures a simpler understanding of the data structure. The rotation parameters cannot be changed, the default values of the R packages psych and GPArotation are used (see the individual methods). Rotation is only applied if more than one component/factor is extracted.")
+		info: pca ? qsTr("Here, the rotation method to apply to the components can be specified. Rotation ensures a simpler understanding of the data structure. Rotation parameters use the defaults from psych and GPArotation. Rotation is applied only when more than one dimension is extracted.")
+				  : qsTr("Here, the rotation method to apply to the factors can be specified. Rotation ensures a simpler understanding of the data structure. Rotation parameters use the defaults from psych and GPArotation. Rotation is applied only when more than one dimension is extracted.")
 		RadioButton
 		{
 			value	: "orthogonal"

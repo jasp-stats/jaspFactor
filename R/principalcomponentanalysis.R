@@ -37,6 +37,7 @@ principalComponentAnalysisInternal <- function(jaspResults, dataset, options, ..
   # output functions
   .pcaGoodnessOfFitTable(   modelContainer, dataset, options, ready)
   .pcaLoadingsTable(        modelContainer, dataset, options, ready)
+  .pcaStructureTable(       modelContainer, dataset, options, ready)
   .pcaEigenTable(           modelContainer, dataset, options, ready)
   .pcaCorrTable(            modelContainer, dataset, options, ready)
   .pcaResidualTable(        modelContainer, dataset, options, ready)
@@ -355,6 +356,13 @@ principalComponentAnalysisInternal <- function(jaspResults, dataset, options, ..
   return(pcaResult)
 }
 
+# PC = principal (unrotated) component, RC = rotated component, for orthogonal and oblique rotations alike;
+# psych does not rotate a single component, so that stays PC. (psych itself names some oblique solutions TC, e.g. oblimin.)
+.pcaComponentPrefix <- function(options, nComponents) {
+  rotated <- nComponents > 1 && !(options[["rotationMethod"]] == "orthogonal" && options[["rotationMethodOrthogonal"]] == "none")
+  return(if (rotated) "RC" else "PC")
+}
+
 # Output functions ----
 .pcaGoodnessOfFitTable <- function(modelContainer, dataset, options, ready) {
   if (!is.null(modelContainer[["goodnessOfFitTable"]])) return()
@@ -388,7 +396,9 @@ principalComponentAnalysisInternal <- function(jaspResults, dataset, options, ..
 
   if (!is.null(modelContainer[["loadingsTable"]])) return()
 
-  loadingsTable <- createJaspTable(gettext("Component Loadings"))
+  # with an oblique rotation the loadings are the pattern matrix (see the structure matrix table)
+  loadingsTitle <- if (options[["rotationMethod"]] == "oblique") gettext("Component Loadings (Pattern Matrix)") else gettext("Component Loadings")
+  loadingsTable <- createJaspTable(loadingsTitle)
   loadingsTable$dependOn(c("loadingsDisplayLimit", "loadingOrder"))
   loadingsTable$position <- 2
   loadingsTable$addColumnInfo(name = "var", title = "", type = "string")
@@ -399,15 +409,18 @@ principalComponentAnalysisInternal <- function(jaspResults, dataset, options, ..
   pcaResults <- modelContainer[["model"]][["object"]]
   loads <- loadings(pcaResults)
 
-  coltitle <- if (options[["rotationMethod"]] == "orthogonal") "PC" else "RC"
+  coltitle <- .pcaComponentPrefix(options, ncol(loads))
   for (i in seq_len(ncol(loads))) {
     loadingsTable$addColumnInfo(name = paste0("c", i), title = paste0(coltitle, i), type = "number", format = "dp:3")
   }
   loadingsTable$addColumnInfo(name = "h2",  title = gettext("Communality"), type = "number", format = "dp:3")
   loadingsTable$addColumnInfo(name = "uni", title = gettext("Uniqueness"),  type = "number", format = "dp:3")
 
+  # psych does not rotate a single component
   if (options[["rotationMethod"]] == "orthogonal" && options[["rotationMethodOrthogonal"]] == "none") {
     loadingsTable$addFootnote(message = gettext("No rotation method applied."))
+  } else if (ncol(loads) == 1) {
+    loadingsTable$addFootnote(message = gettext("No rotation applied, because there is only one component."))
   } else {
     loadingsTable$addFootnote(
       message = gettextf("Applied rotation method is %s.",
@@ -438,6 +451,56 @@ principalComponentAnalysisInternal <- function(jaspResults, dataset, options, ..
   loadingsTable$setData(df)
   modelContainer[["loadingsTable"]] <- loadingsTable
 
+}
+
+
+# structure matrix = correlations between the variables and the components = pattern %*% Phi;
+# rows in the same order as the loadings table. Only for oblique rotations (the checkbox is disabled
+# otherwise, but may still be TRUE): with an orthogonal rotation it equals the loadings.
+.pcaStructureTable <- function(modelContainer, dataset, options, ready) {
+  if (!options[["componentStructure"]] || options[["rotationMethod"]] != "oblique" || !is.null(modelContainer[["structureTable"]])) return()
+
+  structureTable <- createJaspTable(gettext("Component Loadings (Structure Matrix)"))
+  structureTable$dependOn(c("loadingsDisplayLimit", "loadingOrder", "componentStructure"))
+  structureTable$position <- 2.5
+  structureTable$addColumnInfo(name = "var", title = "", type = "string")
+  modelContainer[["structureTable"]] <- structureTable
+
+  if (!ready || modelContainer$getError()) return()
+
+  pcaResults <- modelContainer[["model"]][["object"]]
+  pattern    <- unclass(loadings(pcaResults))
+  correlated <- ncol(pattern) > 1 && !is.null(pcaResults[["Phi"]])
+  structure  <- if (correlated) pattern %*% pcaResults[["Phi"]] else pattern
+
+  for (i in seq_len(ncol(structure)))
+    structureTable$addColumnInfo(name = paste0("c", i), title = paste0(.pcaComponentPrefix(options, ncol(structure)), i), type = "number", format = "dp:3")
+
+  # psych does not rotate a single component
+  if (correlated)
+    structureTable$addFootnote(message = gettextf("Applied rotation method is %s.", options[["rotationMethodOblique"]]))
+  else
+    structureTable$addFootnote(message = gettext("No rotation applied, because there is only one component; the structure matrix equals the component loadings."))
+  # loadings, and thus the structure matrix, are on the covariance scale then
+  if (options[["baseDecompositionOn"]] == "covarianceMatrix")
+    structureTable$addFootnote(message = gettext("Based on the covariance matrix: the values are covariances between the variables and the components, not correlations."))
+
+  limit <- options[["loadingsDisplayLimit"]]
+  structureShown <- structure
+  structureShown[abs(structure) < limit] <- NA_real_
+
+  df <- cbind.data.frame(var = rownames(structure), as.data.frame(structureShown))
+  rownames(df) <- NULL
+  colnames(df)[-1] <- paste0("c", seq_len(ncol(structure)))
+
+  # same row order as the loadings table, which orders by the displayed pattern loadings
+  if (options[["loadingOrder"]] == "size") {
+    patternShown <- pattern
+    patternShown[abs(pattern) < limit] <- NA_real_
+    df <- df[do.call(order, c(abs(as.data.frame(patternShown)), na.last = TRUE, decreasing = TRUE)), ]
+  }
+
+  structureTable$setData(df)
 }
 
 
@@ -488,12 +551,16 @@ principalComponentAnalysisInternal <- function(jaspResults, dataset, options, ..
     eigenTable[["propR"]] <- Vaccounted["Proportion Var", idx]
     eigenTable[["cumpR"]] <- if (pcaResults[["factors"]] == 1L) Vaccounted["Proportion Var", idx] else Vaccounted["Cumulative Var", idx]
   }
+  # psych: with correlated components, SS loadings = diag(Phi %*% t(P) %*% P) = column sums of pattern * structure
+  if (options[["rotationMethod"]] == "oblique" && pcaResults[["factors"]] > 1L)
+    eigenTable$addFootnote(gettext("With an oblique rotation, the sums of squared loadings take the component correlations into account (sum of pattern \u00D7 structure loadings), so they add up to the total explained variance. Proportion var. is this sum divided by the total variance (the number of variables for a correlation matrix)."))
 }
 
 
 .pcaCorrTable <- function(modelContainer, dataset, options, ready) {
 
-  if (!options[["componentCorrelations"]] || !is.null(modelContainer[["correlationTable"]])) return()
+  # only for oblique rotations (the checkbox is disabled otherwise, but may still be TRUE)
+  if (!options[["componentCorrelations"]] || options[["rotationMethod"]] != "oblique" || !is.null(modelContainer[["correlationTable"]])) return()
   correlationTable <- createJaspTable(gettext("Component Correlations"))
   correlationTable$dependOn("componentCorrelations")
   correlationTable$addColumnInfo(name = "col", title = "", type = "string")
@@ -566,8 +633,7 @@ principalComponentAnalysisInternal <- function(jaspResults, dataset, options, ..
   PS <- pcaResult$r.scores
 
   # Variable names
-  xName   <- ifelse(options$rotationMethod == "orthogonal" && options$rotationMethodOrthogonal == "none", "PC", "RC")
-  factors <- paste0(xName, seq_len(ncol(LY)))
+  factors <- paste0(.pcaComponentPrefix(options, ncol(LY)), seq_len(ncol(LY)))
   labels  <- rownames(LY)
 
   # Number of variables:
@@ -597,17 +663,21 @@ principalComponentAnalysisInternal <- function(jaspResults, dataset, options, ..
   E_resid <- data.frame(
     from   = labels,
     to     = labels,
-    weight = diag(TE)
+    weight = diag(TE)[ord]
   )
 
-  # Factor correlations:
-  E_cor <- data.frame(
-    from   = c(factors[col(PS)]),
-    to     = c(factors[row(PS)]),
-    weight = c(PS),
-    stringsAsFactors = FALSE
-  )
-  E_cor <- E_cor[E_cor$from != E_cor$to, ]
+  # Component correlations (none for a single component):
+  if (nFactor == 1) {
+    E_cor <- data.frame(from = character(0), to = character(0), weight = numeric(0))
+  } else {
+    E_cor <- data.frame(
+      from   = c(factors[col(PS)]),
+      to     = c(factors[row(PS)]),
+      weight = c(PS),
+      stringsAsFactors = FALSE
+    )
+    E_cor <- E_cor[E_cor$from != E_cor$to, ]
+  }
 
   # Combine everything:
   edge_df <- rbind(E_loadings, E_resid, E_cor)
@@ -621,23 +691,26 @@ principalComponentAnalysisInternal <- function(jaspResults, dataset, options, ..
   )
 
   # Compute curvature of correlations:
-  # Numeric edgelist:
-  E_cor_numeric <- cbind(match(E_cor$from, factors), match(E_cor$to, factors))
+  dist <- numeric(0)
+  if (nrow(E_cor) > 0) {
+    # Numeric edgelist:
+    E_cor_numeric <- cbind(match(E_cor$from, factors), match(E_cor$to, factors))
 
-  # Compute distance:
-  dist <- abs(layout_mat[E_cor_numeric[,1], 2] - layout_mat[E_cor_numeric[,2], 2])
-  min <- 2
-  max <- 8
+    # Compute distance:
+    dist <- abs(layout_mat[E_cor_numeric[,1], 2] - layout_mat[E_cor_numeric[,2], 2])
+    min <- 2
+    max <- 8
 
-  # Scale to max:
-  dist <- min + dist / (max(dist)) * (max - min)
-  if (length(unique(dist)) == 1) {
-    dist[] <- mean(c(max, min))
+    # Scale to max:
+    dist <- min + dist / (max(dist)) * (max - min)
+    if (length(unique(dist)) == 1) {
+      dist[] <- mean(c(max, min))
+    }
+
+    # Scale to plot width:
+    Scale <- sqrt(path$width^2 + path$height^2) / sqrt(480^2 + 300^2)
+    dist <- 1 / Scale * dist
   }
-
-  # Scale to plot width:
-  Scale <- sqrt(path$width^2 + path$height^2) / sqrt(480^2 + 300^2)
-  dist <- 1 / Scale * dist
 
   # Curvature:
   curve <- c(rep(0, nrow(E_loadings)), rep(0, nrow(E_resid)), dist)
@@ -702,33 +775,22 @@ principalComponentAnalysisInternal <- function(jaspResults, dataset, options, ..
   if (!is.null(scores) && !impute)
     return(scores)
 
-  if (is.null(scores)) {
-    # psych does not return scores if the model is based on a correlation matrix (as with the polychoric/tetrachoric option),
-    # so they are computed from the data, which is also what psych does when it is given the raw data
-    scoreResult <- psych::factor.scores(dataset, f = model, method = "Thurstone")
-    if (!impute)
-      return(scoreResult[["scores"]])
+  # A polychoric EFA has weights from the fitted correlation matrix but no case scores.
+  # Use those weights on the standardized data, or centred data for a covariance-based PCA.
+  weights    <- model[["weights"]]
+  centerOnly <- inherits(model, "principal") && options[["baseDecompositionOn"]] == "covarianceMatrix"
+  z          <- scale(as.matrix(dataset), scale = !centerOnly)
 
-    weights    <- scoreResult[["weights"]]
-    centerOnly <- FALSE
-  } else {
-    # the scores of psych are the standardized data times the weights of the model
-    # (the centred data for a PCA based on the covariance matrix)
-    weights    <- model[["weights"]]
-    centerOnly <- inherits(model, "principal") && options[["baseDecompositionOn"]] == "covarianceMatrix"
-  }
+  if (!impute)
+    return(z %*% weights)
 
-  # Missing values are replaced by the mean or median of the variable, as psych does with impute. The scores are then computed with
-  # the weights of the model, so that the scores of the cases without missing values do not change
-  # (psych itself rescales the scores of an EFA if it imputes).
-  z      <- scale(as.matrix(dataset), scale = !centerOnly) # mean and sd of the observed values, missing values are kept
+  # Fill the missing cells after centring and scaling so the scores of the complete cases stay fixed.
   center <- attr(z, "scaled:center")
   spread <- if (centerOnly) rep(1, ncol(z)) else attr(z, "scaled:scale")
   fill   <- if (imputation == "mean") rep(0, ncol(z)) else (apply(dataset, 2, median, na.rm = TRUE) - center) / spread
   z[is.na(z)] <- rep(fill, each = nrow(z))[is.na(z)]
 
   imputedScores <- z %*% weights
-  # a case without any observed value does not get a score
   imputedScores[rowSums(!is.na(dataset)) == 0, ] <- NA
 
   return(imputedScores)

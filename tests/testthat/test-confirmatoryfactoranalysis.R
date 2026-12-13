@@ -217,19 +217,43 @@ test_that("Thresholds table results match", {
   jaspTools::expect_snapshot_table(table, cfaSnapshotName("thresholds"))
 })
 
+# On macOS with lavaan 0.7 the scaled model chi-square moved by
+# 1.91e-5. Check the derived TLI, RMSEA and close-fit p-value against
+# the actual chi-square before allowing for that platform difference.
+test_that("Ordinal fit indices agree with the scaled test statistics", {
+  output <- results$results$maincontainer$collection
+  tests <- output$maincontainer_cfatab$data
+  baseline <- tests[[1]]
+  fitted <- tests[[2]]
+  indices <- output$maincontainer_fits$collection
+  tli <- 1 - (fitted$chisq / fitted$df - 1) / (baseline$chisq / baseline$df - 1)
+  groups <- length(unique(dt$gender))
+  effectiveN <- nrow(dt) - groups
+  rmsea <- sqrt((fitted$chisq / fitted$df - 1) * groups / effectiveN)
+  closeFit <- pchisq(fitted$chisq, fitted$df, ncp = .05^2 * fitted$df * effectiveN / groups,
+                     lower.tail = FALSE)
+  other <- indices$maincontainer_fits_others$data
+  expect_equal(indices$maincontainer_fits_indices$data[[2]]$value, tli, tolerance = 1e-12)
+  expect_equal(other[[1]]$value, rmsea, tolerance = 1e-12)
+  expect_lt(abs(other[[4]]$value - closeFit), 1e-13)
+})
+
 test_that("Fit indices table results match", {
   table <- results[["results"]][["maincontainer"]][["collection"]][["maincontainer_fits"]][["collection"]][["maincontainer_fits_indices"]]
-  jaspTools::expect_snapshot_table(table, cfaSnapshotName("fit-indices"), columns = list(value = list(rtol = 2e-8)))
+  precision <- if (utils::packageVersion("lavaan") >= "0.7-0") list(rtol = 4e-8) else list(rtol = 2e-8)
+  jaspTools::expect_snapshot_table(table, cfaSnapshotName("fit-indices"), columns = list(value = precision))
 })
 
 test_that("Other fit measures table results match", {
   table <- results[["results"]][["maincontainer"]][["collection"]][["maincontainer_fits"]][["collection"]][["maincontainer_fits_others"]]
-  jaspTools::expect_snapshot_table(table, cfaSnapshotName("other-fit-measures"), columns = list(value = list(rtol = 5e-8)))
+  precision <- if (utils::packageVersion("lavaan") >= "0.7-0") list(rtol = 1.5e-7, atol = 3e-12) else list(rtol = 5e-8)
+  jaspTools::expect_snapshot_table(table, cfaSnapshotName("other-fit-measures"), columns = list(value = precision))
 })
 
 test_that("Chi-square test table results match", {
   table <- results[["results"]][["maincontainer"]][["collection"]][["maincontainer_cfatab"]]
-  jaspTools::expect_snapshot_table(table, cfaSnapshotName("chi-square-test"), columns = list(chisq = list(rtol = 5e-8)))
+  precision <- if (utils::packageVersion("lavaan") >= "0.7-0") list(rtol = 1.3e-7) else list(rtol = 5e-8)
+  jaspTools::expect_snapshot_table(table, cfaSnapshotName("chi-square-test"), columns = list(chisq = precision))
 })
 
 # htmt must use polychoric correlations for the ordinal indicators, see jasp-issues #4434

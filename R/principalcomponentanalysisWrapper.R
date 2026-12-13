@@ -67,7 +67,7 @@
 #'   \item \code{"pairwise"}: If one observation from a variable is missing, all the other variable observations from the same case will still be used for the analysis. In this scenario, it is not necessary to have an observation for all the variables to include the case in the analysis. This option is selected by default.
 #'   \item \code{"listwise"}: If one observation from a variable is missing, the whole case, so all the other connected variable observations, will be dismissed from the analysis. In this scenario, observations for every variable are needed to include the case in the analysis. 
 #' }
-#' @param pathDiagram, By selecting this option, a visual representation of the direction and strength of the relation between the variable and factor will be displayed.
+#' @param pathDiagram, By selecting this option, a visual representation of the direction and strength of the relation between the variables and components will be displayed.
 #'    Defaults to \code{FALSE}.
 #' @param residualMatrix, Displays a table containing the residual variances and correlations.
 #'    Defaults to \code{FALSE}.
@@ -81,6 +81,7 @@
 #' @param variables, In this box, the variables to perform the analysis on are selected
 #' @param ... options that are not an argument of this function: the options of an older version of the
 #'   analysis, to be used together with `version`. They are upgraded to the options of this version.
+#' @export
 principalComponentAnalysis <- function(
           data = NULL,
           version = "1",

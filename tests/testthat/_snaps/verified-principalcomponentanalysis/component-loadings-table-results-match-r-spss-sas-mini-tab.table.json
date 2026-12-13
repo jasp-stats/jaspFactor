@@ -207,25 +207,25 @@
       {
         "format": "dp:3",
         "name": "c1",
-        "title": "PC1",
+        "title": "RC1",
         "type": "number"
       },
       {
         "format": "dp:3",
         "name": "c2",
-        "title": "PC2",
+        "title": "RC2",
         "type": "number"
       },
       {
         "format": "dp:3",
         "name": "c3",
-        "title": "PC3",
+        "title": "RC3",
         "type": "number"
       },
       {
         "format": "dp:3",
         "name": "c4",
-        "title": "PC4",
+        "title": "RC4",
         "type": "number"
       },
       {

@@ -65,7 +65,7 @@ numberOfFactorsInternal <- function(jaspResults, dataset, options, ...) {
   faMethod <- ifelse(options[["eigenvalueMethod"]] == "principalComponents", "pc", "fa")
   nIter    <- options[["parallelAnalysisIterations"]]
 
-  if (any(options$variables.types %in% c("ordinal", "nominal")) && options[["correlationMatrix"]] == "polychoricTetrachoric") {
+  if (.nofUsePolychoric(options)) {
     polyTetraCor <- .efaComputePolyCorMatrix(container, dataset, options)
     if (is.null(polyTetraCor)) return(NULL)
     .setSeedJASP(options)
@@ -135,7 +135,7 @@ numberOfFactorsInternal <- function(jaspResults, dataset, options, ...) {
 
 
 .nofCorrelationMatrix <- function(container, dataset, options) {
-  if (any(options$variables.types %in% c("ordinal", "nominal")) && options[["correlationMatrix"]] == "polychoricTetrachoric")
+  if (.nofUsePolychoric(options))
     return(.efaComputePolyCorMatrix(container, dataset, options))
 
   if (options[["dataType"]] == "varianceCovariance")
@@ -205,6 +205,23 @@ numberOfFactorsInternal <- function(jaspResults, dataset, options, ...) {
   summaryTable[["n"]]      <- c(paCount, sum(eigenValues > options[["eigenvalueThreshold"]]), mapCount)
   summaryTable$addFootnote(gettextf("Parallel analysis compares against the %s of the simulated eigenvalues.", .nofParallelThresholdText(options[["parallelAnalysisThreshold"]])))
   summaryTable$addFootnote(gettextf("Eigenvalue criterion based on %s eigenvalues.", eigType))
+  if (.nofPolychoricFallsBackToPearson(options))
+    summaryTable$addFootnote(gettext("Polychoric/tetrachoric correlations require ordinal or nominal variables. No variable is ordinal or nominal, so all results are based on Pearson correlations."))
+}
+
+# polychoric/tetrachoric correlations: only for raw data with at least one ordinal or nominal variable
+# (with variance-covariance input the input matrix is used, even if polychoric stayed selected)
+.nofUsePolychoric <- function(options) {
+  return(options[["dataType"]] == "raw" &&
+           options[["correlationMatrix"]] == "polychoricTetrachoric" &&
+           any(options[["variables.types"]] %in% c("ordinal", "nominal")))
+}
+
+# polychoric/tetrachoric selected, but no ordinal or nominal variable: the computations use Pearson correlations
+.nofPolychoricFallsBackToPearson <- function(options) {
+  return(options[["dataType"]] == "raw" &&
+           options[["correlationMatrix"]] == "polychoricTetrachoric" &&
+           !.nofUsePolychoric(options))
 }
 
 

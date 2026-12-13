@@ -98,7 +98,7 @@ Defaults to \code{FALSE}.}
   \item \code{"listwise"}: If one observation from a variable is missing, the whole case, so all the other connected variable observations, will be dismissed from the analysis. In this scenario, observations for every variable are needed to include the case in the analysis. 
 }}
 
-\item{pathDiagram, }{By selecting this option, a visual representation of the direction and strength of the relation between the variable and factor will be displayed.
+\item{pathDiagram, }{By selecting this option, a visual representation of the direction and strength of the relation between the variables and components will be displayed.
 Defaults to \code{FALSE}.}
 
 \item{residualMatrix, }{Displays a table containing the residual variances and correlations.

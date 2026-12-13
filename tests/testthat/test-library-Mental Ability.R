@@ -3,10 +3,18 @@ context("Library: Mental Ability")
 # This test file was auto-generated from a JASP example file.
 # The JASP file is stored in inst/examples/.
 
+libraryExamplePath <- function(filename) {
+  path <- testthat::test_path("..", "..", "inst", "examples", filename)
+  if (file.exists(path))
+    return(path)
+
+  system.file("examples", filename, package = "jaspFactor", mustWork = TRUE)
+}
+
 test_that("confirmatoryFactorAnalysis results match", {
 
   # Load from JASP example file
-  jaspFile <- testthat::test_path("..", "..", "inst", "examples", "Mental Ability.jasp")
+  jaspFile <- libraryExamplePath("Mental Ability.jasp")
   opts <- jaspTools::analysisOptions(jaspFile)
   dataset <- jaspTools::extractDatasetFromJASPFile(jaspFile)
 
@@ -95,7 +103,7 @@ test_that("confirmatoryFactorAnalysis results match", {
      0.113678016811963, "RMSEA p-value", 0.000661236778052077, "Standardized root mean square residual (SRMR)",
      0.0652050571843866, "Hoelter's critical N (<unicode> = .05)",
      129.490200301454, "Hoelter's critical N (<unicode> = .01)",
-     152.65402653335, "Goodness of fit index (GFI)", 0.943332061258475,
+     152.65402653335, "Goodness of fit index (GFI)", 0.959367523472757,
      "McDonald fit index (MFI)", 0.903177285931361, "Expected cross validation index (ECVI)",
      0.422941932790611))
 

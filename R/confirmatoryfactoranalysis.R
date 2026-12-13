@@ -253,6 +253,13 @@ confirmatoryFactorAnalysisInternal <- function(jaspResults, dataset, options, ..
     naAction <- "listwise"
   }
 
+  # lavaan 0.7 enables the mean structure when either set of intercepts is free.
+  # Keep the intercept settings for models that require a mean structure.
+  orderedVariables <- any(vapply(dataset, is.ordered, logical(1)))
+  estimateMeans <- options$meanStructure || orderedVariables ||
+    any(geq %in% c("intercepts", "means")) || naAction %in% c("fiml", "two.stage", "robust.two.stage")
+  interceptIdentification <- if (estimateMeans) options$meanStructureInterceptFixedToZero else ""
+
   # define estimator from options
   # the old option values used camelCase, but now we use the lavaan estimator names directly
   # keeping the switch for backwards compatibility with old analysis files
@@ -289,10 +296,10 @@ confirmatoryFactorAnalysisInternal <- function(jaspResults, dataset, options, ..
     std.lv          = options$modelIdentification == "factorVariance",
     auto.fix.first  = options$modelIdentification == "markerVariable",
     orthogonal      = options$factorsUncorrelated,
-    int.ov.free     = (options$meanStructureInterceptFixedToZero == "latent" || options$meanStructureInterceptFixedToZero == "meanManifest"),
-    int.lv.free     = (options$meanStructureInterceptFixedToZero == "manifest" || options$meanStructureInterceptFixedToZero == "meanManifest"),
+    int.ov.free     = interceptIdentification %in% c("latent", "meanManifest"),
+    int.lv.free     = interceptIdentification %in% c("manifest", "meanManifest"),
     effect.coding   = ifelse(options$modelIdentification == "effectsCoding", TRUE,
-                             ifelse(options$meanStructureInterceptFixedToZero == "meanManifest", "intercepts", FALSE)),
+                             ifelse(interceptIdentification == "meanManifest", "intercepts", FALSE)),
     auto.fix.single = TRUE,
     auto.var        = TRUE,
     auto.cov.lv.x   = TRUE,
@@ -305,7 +312,7 @@ confirmatoryFactorAnalysisInternal <- function(jaspResults, dataset, options, ..
   ))
 
   # are there ordered variables in the data?
-  cfaResult[["orderedVariables"]] <- any(sapply(dataset, is.ordered))
+  cfaResult[["orderedVariables"]] <- orderedVariables
 
   # Quit analysis on error
   if (inherits(cfaResult[["lav"]], "try-error")) {
@@ -1354,7 +1361,6 @@ confirmatoryFactorAnalysisInternal <- function(jaspResults, dataset, options, ..
       color          = list(lat = "#EAEAEA", man = "#EAEAEA", int = "#FFFFFF"),
       border.width   = 1.5,
       edge.label.cex = options$pathPlotFontSize,
-      lty            = 2,
       title          = FALSE,
       thresholds     = FALSE,
       residuals      = options$pathPlotVariance
@@ -1450,27 +1456,12 @@ confirmatoryFactorAnalysisInternal <- function(jaspResults, dataset, options, ..
   levels(ggmisfit$Var1) <- decodeColNames(levels(ggmisfit$Var1), strict = TRUE)
   levels(ggmisfit$Var2) <- decodeColNames(levels(ggmisfit$Var2), strict = TRUE)
 
-  misfitplot <-
-    ggplot2::ggplot(ggmisfit, ggplot2::aes(x = Var1, y = Var2, fill = value,
-                                           label = labels)) +
-    ggplot2::geom_tile(na.rm = TRUE) +
-    ggplot2::geom_text(color = ifelse(ggmisfit$value > .5, "white", "black"),
-                       na.rm = TRUE) +
-    ggplot2::scale_y_discrete(limits = rev(levels(ggmisfit$Var1))) +
-    ggplot2::scale_x_discrete(position = "top") +
-    ggplot2::scale_fill_continuous(low = "#FFFFFF", high = "#000000",
-                                   na.value = "transparent",
-                                   limits = c(0, 1)) +
-    ggplot2::coord_fixed() +
-    ggplot2::labs(x = "", y = "") +
-    ggplot2::theme(axis.ticks.x = ggplot2::element_blank()) +
-    ggplot2::theme(axis.ticks.y = ggplot2::element_blank()) +
-    ggplot2::theme(axis.text.x = ggplot2::element_text(angle = 90,
-                                                       hjust = 0)) +
-    jaspGraphs::themeJaspRaw()
-
-  return(misfitplot)
+  jaspGraphs::createJaspPlotRecipe(
+    fun = "jaspFactor:::.factorMisfitPlot",
+    args = list(ggmisfit = ggmisfit)
+  )
 }
+
 
 .cfaSyntax <- function(jaspResults, options, dataset, cfaResult) {
   if (is.null(cfaResult) || !options$lavaanSyntax || !is.null(jaspResults[["syntax"]])) return()

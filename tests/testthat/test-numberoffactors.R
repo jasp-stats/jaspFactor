@@ -121,6 +121,10 @@ test_that("Scree plot keeps factor eigenvalues when parallel analysis overlay is
   plotName <- results[["results"]][["nofContainer"]][["collection"]][["nofContainer_screePlot"]][["data"]]
   testPlot <- results[["state"]][["figures"]][[plotName]][["obj"]]
 
+  # Older runners retain the recipe in state. Inspect the realized series.
+  if (jaspGraphs::isJaspPlotRecipe(testPlot))
+    testPlot <- jaspGraphs::materializeJaspPlotRecipe(testPlot)
+
   testthat::expect_identical(unique(as.character(testPlot[["data"]][["type"]])), "Data")
   testthat::expect_equal(testPlot[["data"]][["ev"]], faEigenvalues, tolerance = 1e-6)
   testthat::expect_identical(testPlot[["labels"]][["x"]], "Factor")

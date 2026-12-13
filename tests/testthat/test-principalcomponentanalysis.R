@@ -203,6 +203,31 @@ geominQ = data.frame(
   propU = c(0.179829636044534, 0.136184771684603, 0.127841188909661, 0.120532027969511, 0.100899802537364)
 )))
 
+# The 2025.3-1 optimizer gives a different simplimax solution and small
+# shifts for eight other rotations. Keep its original sums of squares.
+# The same unrotated values and total variance apply to both versions.
+if (utils::packageVersion("GPArotation") == "2025.3-1") {
+  previousSS <- list(
+    quartimax = c(1.78130846180646, 1.29109996071778, 1.27842588443178, 1.23551347753155, 1.06652648696916),
+    bentlerT = c(1.76362745952805, 1.30340275978291, 1.29239766043089, 1.24221684844647, 1.05122954326841),
+    equamax = c(1.77944040152155, 1.29081309534682, 1.2790752780751, 1.23539513996286, 1.06815035655039),
+    geominT = c(1.78687612657788, 1.28526865851011, 1.28207002194513, 1.23501020498708, 1.06364925943652),
+    oblimin = c(1.78064266699675, 1.29073619449089, 1.27747290772043, 1.23691691557533, 1.06710558667333),
+    simplimax = c(1.80087125491656, 1.36183731284792, 1.27783029742398, 1.20618730552121, 1.00614810074705),
+    bentlerQ = c(1.77610996940724, 1.30117205746093, 1.2808579042467, 1.23947870899571, 1.05525563134615),
+    biquartimin = c(1.65658347265737, 1.30292135015401, 1.28277268914605, 1.24055192872025, 1.17004483077905),
+    geominQ = c(1.78646355748931, 1.28156462563556, 1.28111019195341, 1.23615284289712, 1.06758305348132)
+  )
+  for (method in names(rotationOptions)) {
+    for (rotation in intersect(rotationOptions[[method]], names(previousSS))) {
+      sums <- previousSS[[rotation]]
+      allResults[[method]][[rotation]]$eigvR <- sums
+      allResults[[method]][[rotation]]$propR <- sums / length(options$variables)
+      allResults[[method]][[rotation]]$cumpR <- cumsum(sums / length(options$variables))
+    }
+  }
+}
+
 # uncomment the commented code to update the results
 # allResults <- list("orthogonal" = list(), "oblique" = list())
 

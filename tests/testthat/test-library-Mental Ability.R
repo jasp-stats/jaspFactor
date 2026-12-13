@@ -3,10 +3,18 @@ context("Library: Mental Ability")
 # This test file was auto-generated from a JASP example file.
 # The JASP file is stored in inst/examples/.
 
+libraryExamplePath <- function(filename) {
+  path <- testthat::test_path("..", "..", "inst", "examples", filename)
+  if (file.exists(path))
+    return(path)
+
+  system.file("examples", filename, package = "jaspFactor", mustWork = TRUE)
+}
+
 test_that("confirmatoryFactorAnalysis results match", {
 
   # Load from JASP example file
-  jaspFile <- testthat::test_path("..", "..", "inst", "examples", "Mental Ability.jasp")
+  jaspFile <- libraryExamplePath("Mental Ability.jasp")
   opts <- jaspTools::analysisOptions(jaspFile)
   dataset <- jaspTools::extractDatasetFromJASPFile(jaspFile)
 
@@ -32,7 +40,7 @@ test_that("confirmatoryFactorAnalysis results match", {
 
   snapshotTableNode <- results[["results"]][["maincontainer"]][["collection"]][["maincontainer_cfatab"]]
   table <- snapshotTableNode[["data"]]
-  jaspTools::expect_snapshot_table(snapshotTableNode, "cfatab")
+  jaspTools::expect_snapshot_table(snapshotTableNode, cfaSnapshotName("cfatab"))
 
   snapshotTableNode <- results[["results"]][["maincontainer"]][["collection"]][["maincontainer_fits"]][["collection"]][["maincontainer_fits_incrits"]]
   table <- snapshotTableNode[["data"]]
@@ -44,7 +52,7 @@ test_that("confirmatoryFactorAnalysis results match", {
 
   snapshotTableNode <- results[["results"]][["maincontainer"]][["collection"]][["maincontainer_fits"]][["collection"]][["maincontainer_fits_others"]]
   table <- snapshotTableNode[["data"]]
-  jaspTools::expect_snapshot_table(snapshotTableNode, "fits-others")
+  jaspTools::expect_snapshot_table(snapshotTableNode, cfaSnapshotName("fits-others"))
 
   plotName <- results[["results"]][["plots"]][["collection"]][["plots_pathplot"]][["data"]]
   testPlot <- results[["state"]][["figures"]][[plotName]][["obj"]]

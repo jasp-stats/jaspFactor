@@ -35,7 +35,6 @@ options <- defaultOptions
 # https://jasp-stats.github.io/jasp-verification-project/factor.html
 # 4 components as previously suggested by PC-based parallel analysis
 options <- defaultOptions
-options$PCPrefix <- ""
 options$loadingsDisplayLimit <- 0.4
 options$rotationMethodOrthogonal <- "varimax"
 options$variables <- c(paste("Question", 1:9, sep="_0"), paste("Question", 10:23, sep="_"))

@@ -45,7 +45,7 @@ test_that("[CFA 3-Factor] Residual variances table results match", {
 
 test_that("[CFA 3-Factor] Chi-square test table results match", {
   table <- results[["results"]][["maincontainer"]][["collection"]][["maincontainer_cfatab"]]
-  jaspTools::expect_snapshot_table(table, "cfa-3-factor-chi-square-test")
+  jaspTools::expect_snapshot_table(table, cfaSnapshotName("cfa-3-factor-chi-square-test"))
 })
 
 test_that("[CFA 3-Factor] Chi-square table footnote reports estimator and test info", {
@@ -108,7 +108,7 @@ test_that("[CFA Second order] Residual variances table results match", {
 
 test_that("[CFA Second order] Chi-square test table results match", {
   table <- results[["results"]][["maincontainer"]][["collection"]][["maincontainer_cfatab"]]
-  jaspTools::expect_snapshot_table(table, "cfa-second-order-chi-square-test")
+  jaspTools::expect_snapshot_table(table, cfaSnapshotName("cfa-second-order-chi-square-test"))
 })
 
 
@@ -186,7 +186,7 @@ test_that("Residual variances table results match for multiple groups and effect
 
 test_that("Chi-square test table results match for multiple groups and effects coding", {
   table <- results[["results"]][["maincontainer"]][["collection"]][["maincontainer_cfatab"]]
-  jaspTools::expect_snapshot_table(table, "chi-square-test-table-results-match-for-multiple-groups-and-effects-coding")
+  jaspTools::expect_snapshot_table(table, cfaSnapshotName("chi-square-test-table-results-match-for-multiple-groups-and-effects-coding"))
 })
 
 
@@ -214,22 +214,22 @@ results <- jaspTools::runAnalysis("confirmatoryFactorAnalysis", dt, options)
 
 test_that("Thresholds table results match", {
   table <- results[["results"]][["estimates"]][["collection"]][["estimates_Thresholds"]]
-  jaspTools::expect_snapshot_table(table, "thresholds")
+  jaspTools::expect_snapshot_table(table, cfaSnapshotName("thresholds"))
 })
 
 test_that("Fit indices table results match", {
   table <- results[["results"]][["maincontainer"]][["collection"]][["maincontainer_fits"]][["collection"]][["maincontainer_fits_indices"]]
-  jaspTools::expect_snapshot_table(table, "fit-indices", columns = list(value = list(rtol = 2e-8)))
+  jaspTools::expect_snapshot_table(table, cfaSnapshotName("fit-indices"), columns = list(value = list(rtol = 2e-8)))
 })
 
 test_that("Other fit measures table results match", {
   table <- results[["results"]][["maincontainer"]][["collection"]][["maincontainer_fits"]][["collection"]][["maincontainer_fits_others"]]
-  jaspTools::expect_snapshot_table(table, "other-fit-measures", columns = list(value = list(rtol = 5e-8)))
+  jaspTools::expect_snapshot_table(table, cfaSnapshotName("other-fit-measures"), columns = list(value = list(rtol = 5e-8)))
 })
 
 test_that("Chi-square test table results match", {
   table <- results[["results"]][["maincontainer"]][["collection"]][["maincontainer_cfatab"]]
-  jaspTools::expect_snapshot_table(table, "chi-square-test", columns = list(chisq = list(rtol = 5e-8)))
+  jaspTools::expect_snapshot_table(table, cfaSnapshotName("chi-square-test"), columns = list(chisq = list(rtol = 5e-8)))
 })
 
 # htmt must use polychoric correlations for the ordinal indicators, see jasp-issues #4434
@@ -262,7 +262,7 @@ results <- jaspTools::runAnalysis("confirmatoryFactorAnalysis", dt, options)
 
 test_that("Scalar invariance constrains thresholds across groups for ordinal data", {
   table <- results[["results"]][["estimates"]][["collection"]][["estimates_Thresholds"]]
-  jaspTools::expect_snapshot_table(table, "scalar-invariance-constrains-thresholds-across-groups-for-ordinal-data")
+  jaspTools::expect_snapshot_table(table, cfaSnapshotName("scalar-invariance-constrains-thresholds-across-groups-for-ordinal-data"))
 })
 
 
@@ -542,7 +542,7 @@ test_that("Residual variances table results match", {
 
 test_that("Chi-square test table results match", {
   table <- results[["results"]][["maincontainer"]][["collection"]][["maincontainer_cfatab"]]
-  jaspTools::expect_snapshot_table(table, "chi-square-test-2")
+  jaspTools::expect_snapshot_table(table, cfaSnapshotName("chi-square-test-2"))
 })
 
 
@@ -598,5 +598,5 @@ test_that("Residual variances table results match", {
 
 test_that("Chi-square test table results match", {
   table <- results[["results"]][["maincontainer"]][["collection"]][["maincontainer_cfatab"]]
-  jaspTools::expect_snapshot_table(table, "chi-square-test-3")
+  jaspTools::expect_snapshot_table(table, cfaSnapshotName("chi-square-test-3"))
 })

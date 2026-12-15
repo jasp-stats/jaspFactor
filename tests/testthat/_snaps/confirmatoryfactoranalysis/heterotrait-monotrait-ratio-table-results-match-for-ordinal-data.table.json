@@ -1,0 +1,61 @@
+{
+  "casesAcrossColumns": false,
+  "data": [
+    {
+      "Factor 1": 1,
+      "Factor 2": "",
+      "faNames": "Factor 1",
+      "group": "f"
+    },
+    {
+      "Factor 1": 0.9346524957682021,
+      "Factor 2": 1,
+      "faNames": "Factor 2",
+      "group": "f"
+    },
+    {
+      "Factor 1": 1,
+      "Factor 2": "",
+      "faNames": "Factor 1",
+      "group": "m"
+    },
+    {
+      "Factor 1": 0.9774921088936694,
+      "Factor 2": 1,
+      "faNames": "Factor 2",
+      "group": "m"
+    }
+  ],
+  "footnotes": [],
+  "name": "resHtmtTable",
+  "overTitle": false,
+  "schema": {
+    "fields": [
+      {
+        "combine": true,
+        "name": "group",
+        "title": "Group",
+        "type": "string"
+      },
+      {
+        "name": "faNames",
+        "title": "",
+        "type": "string"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "Factor 1",
+        "title": "Factor 1",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "Factor 2",
+        "title": "Factor 2",
+        "type": "number"
+      }
+    ]
+  },
+  "status": "complete",
+  "title": "Heterotrait-monotrait ratio"
+}

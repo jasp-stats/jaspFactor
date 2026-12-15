@@ -1,0 +1,85 @@
+{
+  "casesAcrossColumns": false,
+  "data": [
+    {
+      "Factor 1": 1,
+      "Factor 2": "",
+      "Factor 3": "",
+      "faNames": "Factor 1",
+      "group": "1"
+    },
+    {
+      "Factor 1": 0.37641296172223804,
+      "Factor 2": 1,
+      "Factor 3": "",
+      "faNames": "Factor 2",
+      "group": "1"
+    },
+    {
+      "Factor 1": 0.3410520115892845,
+      "Factor 2": 0.09506546646953107,
+      "Factor 3": 1,
+      "faNames": "Factor 3",
+      "group": "1"
+    },
+    {
+      "Factor 1": 1,
+      "Factor 2": "",
+      "Factor 3": "",
+      "faNames": "Factor 1",
+      "group": "2"
+    },
+    {
+      "Factor 1": 0.4385729307365341,
+      "Factor 2": 1,
+      "Factor 3": "",
+      "faNames": "Factor 2",
+      "group": "2"
+    },
+    {
+      "Factor 1": 0.44662305062632185,
+      "Factor 2": 0.35587193235523473,
+      "Factor 3": 1,
+      "faNames": "Factor 3",
+      "group": "2"
+    }
+  ],
+  "footnotes": [],
+  "name": "resHtmtTable",
+  "overTitle": false,
+  "schema": {
+    "fields": [
+      {
+        "combine": true,
+        "name": "group",
+        "title": "Group",
+        "type": "string"
+      },
+      {
+        "name": "faNames",
+        "title": "",
+        "type": "string"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "Factor 1",
+        "title": "Factor 1",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "Factor 2",
+        "title": "Factor 2",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "Factor 3",
+        "title": "Factor 3",
+        "type": "number"
+      }
+    ]
+  },
+  "status": "complete",
+  "title": "Heterotrait-monotrait ratio"
+}

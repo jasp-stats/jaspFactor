@@ -1,0 +1,45 @@
+{
+  "casesAcrossColumns": false,
+  "data": [
+    {
+      "index": "Log-likelihood",
+      "value": -3737.744926626196
+    },
+    {
+      "index": "Number of free parameters",
+      "value": 21
+    },
+    {
+      "index": "Akaike (AIC)",
+      "value": 7517.489853252392
+    },
+    {
+      "index": "Bayesian (BIC)",
+      "value": 7595.339168812118
+    },
+    {
+      "index": "Sample-size adjusted Bayesian (SSABIC)",
+      "value": 7528.739111730782
+    }
+  ],
+  "footnotes": [],
+  "name": "maincontainer_fits_incrits",
+  "overTitle": false,
+  "schema": {
+    "fields": [
+      {
+        "name": "index",
+        "title": "",
+        "type": "string"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "value",
+        "title": "Value",
+        "type": "number"
+      }
+    ]
+  },
+  "status": "complete",
+  "title": "Information criteria"
+}

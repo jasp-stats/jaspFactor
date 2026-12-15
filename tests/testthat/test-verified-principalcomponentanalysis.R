@@ -39,7 +39,6 @@ options <- defaultOptions
 # https://jasp-stats.github.io/jasp-verification-project/factor.html
 # 4 components as previously suggested by PC-based parallel analysis
 options <- defaultOptions
-options$PCPrefix <- ""
 options$loadingsDisplayLimit <- 0.4
 options$rotationMethodOrthogonal <- "varimax"
 options$variables <- c(paste("Question", 1:9, sep="_0"), paste("Question", 10:23, sep="_"))
@@ -53,11 +52,8 @@ results <- jaspTools::runAnalysis("principalComponentAnalysis", "PCA.csv", optio
 
 # https://jasp-stats.github.io/jasp-verification-project/factor.html
 test_that("Chi-squared Test table results match R, SPSS, SAS, MiniTab", {
-  resultsTable <- results[["results"]][["modelContainer"]][["collection"]][["modelContainer_goodnessOfFitTable"]][["data"]]
-  jaspTools::expect_equal_tables(
-    "test"=resultsTable,
-    "ref"=list(2634.37444035402, 167, "Model", 0)
-  )
+  resultsTable <- results[["results"]][["modelContainer"]][["collection"]][["modelContainer_goodnessOfFitTable"]]
+  jaspTools::expect_snapshot_table(resultsTable, "chi-squared-test-table-results-match-r-spss-sas-mini-tab")
 })
 
 
@@ -101,14 +97,6 @@ test_that("Component Loadings table results match R, SPSS, SAS, MiniTab", {
 #' the reason for this is the optimization that just runs a bit shorter with the psych package we use for JASP
 #' adjusting the optimization (define a later breakpoint) results in the SPSS values
 test_that("Component Characteristics table results match R, SPSS, SAS, MiniTab", {
-  resultsTable <- results[["results"]][["modelContainer"]][["collection"]][["modelContainer_eigenTable"]][["data"]]
-  jaspTools::expect_equal_tables(resultsTable,
-                                 list("Component 1", 0.162054332805079, 0.316958567983434, 3.72724965451683,
-                                      7.29004706361899, 0.162054332805079, 0.316958567983434, "Component 2",
-                                      0.307422479496941, 0.392559817846783, 3.34346737391282, 1.73882874685703,
-                                      0.145368146691862, 0.0756012498633492, "Component 3", 0.418331823475735,
-                                      0.449809884276163, 2.55091491151227, 1.31675152787573, 0.110909343978794,
-                                      0.0572500664293797, "Component 4", 0.503166325737665, 0.503166325737664,
-                                      1.95119355202438, 1.22719815361453, 0.0848345022619297, 0.0533564414615014
-                                 ))
+  resultsTable <- results[["results"]][["modelContainer"]][["collection"]][["modelContainer_eigenTable"]]
+  jaspTools::expect_snapshot_table(resultsTable, "component-characteristics-table-results-match-r-spss-sas-mini-tab")
 })

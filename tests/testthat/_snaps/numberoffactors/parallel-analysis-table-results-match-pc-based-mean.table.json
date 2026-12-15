@@ -1,0 +1,69 @@
+{
+  "casesAcrossColumns": false,
+  "data": [
+    {
+      "col": "Component 1*",
+      "val1": 1.7795916550878044,
+      "val2": 1.330388256310764
+    },
+    {
+      "col": "Component 2*",
+      "val1": 1.2864470602311506,
+      "val2": 1.1776407893767689
+    },
+    {
+      "col": "Component 3*",
+      "val1": 1.0833378533183924,
+      "val2": 1.0605989835341303
+    },
+    {
+      "col": "Component 4",
+      "val1": 0.8489492065894529,
+      "val2": 0.9376300203384136
+    },
+    {
+      "col": "Component 5",
+      "val1": 0.6961708651823673,
+      "val2": 0.8104282277456004
+    },
+    {
+      "col": "Component 6",
+      "val1": 0.30550335959083297,
+      "val2": 0.6833137226943227
+    }
+  ],
+  "footnotes": [
+    {
+      "cols": null,
+      "myOrder": 0,
+      "rows": null,
+      "symbol": "<em>Note.<\/em>",
+      "text": "'*' = Component should be retained, as its eigenvalue exceeds the mean of the simulated eigenvalues; counting stops at the first eigenvalue that does not. Results from PC-based parallel analysis."
+    }
+  ],
+  "name": "nofContainer_parallelTable",
+  "overTitle": false,
+  "schema": {
+    "fields": [
+      {
+        "name": "col",
+        "title": "",
+        "type": "string"
+      },
+      {
+        "format": "dp:3",
+        "name": "val1",
+        "title": "Real data component eigenvalues",
+        "type": "number"
+      },
+      {
+        "format": "dp:3",
+        "name": "val2",
+        "title": "Simulated data mean eigenvalues",
+        "type": "number"
+      }
+    ]
+  },
+  "status": "complete",
+  "title": "Parallel Analysis"
+}

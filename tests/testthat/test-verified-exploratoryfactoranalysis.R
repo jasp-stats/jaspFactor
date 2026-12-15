@@ -55,43 +55,23 @@ results <- jaspTools::runAnalysis("exploratoryFactorAnalysis", testthat::test_pa
 # https://jasp-stats.github.io/jasp-verification-project/factor.html#exploratory-factor-analysis
 test_that("Kaiser-Meyer-Olkin test match R, SPSS, SAS, MiniTab", {
 
-  resultTable <- results$results$modelContainer$collection$modelContainer_kmoTable$data
-  jaspTools::expect_equal_tables(
-    "test"=resultTable,
-    "ref"=list("Overall MSA", 0.930224499116479, "Question_01", 0.929761029851962,
-               "Question_02", 0.87477543869641, "Question_03", 0.951037837608159,
-               "Question_04", 0.955340346281847, "Question_05", 0.960089249619342,
-               "Question_06", 0.891331391519047, "Question_07", 0.941679983971416,
-               "Question_08", 0.871305450734792, "Question_09", 0.833729474658888,
-               "Question_10", 0.948685759035385, "Question_11", 0.905933843822659,
-               "Question_12", 0.954832379044363, "Question_13", 0.948226989113007,
-               "Question_14", 0.967172177880905, "Question_15", 0.940440196823871,
-               "Question_16", 0.933643944530183, "Question_17", 0.930620540762248,
-               "Question_18", 0.947950840512207, "Question_19", 0.940702074165196,
-               "Question_20", 0.889051428926174, "Question_21", 0.929336944448063,
-               "Question_22", 0.878450847770398, "Question_23", 0.76639940895877)
-  )
+  resultTable <- results$results$modelContainer$collection$modelContainer_kmoTable
+  jaspTools::expect_snapshot_table(resultTable, "kaiser-meyer-olkin-test-match-r-spss-sas-mini-tab")
 })
 
 
 # https://jasp-stats.github.io/jasp-verification-project/factor.html#exploratory-factor-analysis
 test_that("Bartlett's test match R, SPSS, SAS, MiniTab", {
 
-  resultTable <- results$results$modelContainer$collection$modelContainer_bartlettTable$data
-  jaspTools::expect_equal_tables(
-    "test"=resultTable,
-    "ref"=list(19334.4919887839, 253, 0)
-  )
+  resultTable <- results$results$modelContainer$collection$modelContainer_bartlettTable
+  jaspTools::expect_snapshot_table(resultTable, "bartlett-s-test-match-r-spss-sas-mini-tab")
 })
 
 # https://jasp-stats.github.io/jasp-verification-project/factor.html#exploratory-factor-analysis
 test_that("Chi-squared Test table results match R, SPSS, SAS, MiniTab", {
 
-  resultTable <- results[["results"]][["modelContainer"]][["collection"]][["modelContainer_goodnessOfFitTable"]][["data"]]
-  jaspTools::expect_equal_tables(
-    "test"=resultTable,
-    "ref"=list(1166.49275431232, 167, "Model", 2.05253874626043e-149)
-  )
+  resultTable <- results[["results"]][["modelContainer"]][["collection"]][["modelContainer_goodnessOfFitTable"]]
+  jaspTools::expect_snapshot_table(resultTable, "chi-squared-test-table-results-match-r-spss-sas-mini-tab")
 })
 
 
@@ -166,9 +146,11 @@ results <- jaspTools::runAnalysis("exploratoryFactorAnalysis", "test.csv", optio
 
 test_that("Factor Correlations table results match", {
 
-  table <- results[["results"]][["modelContainer"]][["collection"]][["modelContainer_correlationTable"]][["data"]]
-  jaspTools::expect_equal_tables(table,
-                                 list(1, -0.0736228, "Factor 1", -0.0736228, 1, "Factor 2"))
+  table <- results[["results"]][["modelContainer"]][["collection"]][["modelContainer_correlationTable"]]
+  # The two tested psych and GPArotation versions shift the geominQ
+  # solution. Only the rotated fields vary across these packages.
+  jaspTools::expect_snapshot_table(table, "factor-correlations",
+                                   columns = list("Factor 1" = list(rtol = 1e-5), "Factor 2" = list(rtol = 1e-5)))
 })
 
 test_that("Factor Characteristics table results match", {
@@ -181,17 +163,14 @@ test_that("Factor Characteristics table results match", {
 })
 
 test_that("Additional fit indices table results match", {
-  table <- results[["results"]][["modelContainer"]][["collection"]][["modelContainer_fitTable"]][["data"]]
-  jaspTools::expect_equal_tables(table,
-                                 list(-32.7898349547043, 1, 0, "0 - 0.065", 0.0303448017639664, 1.20127892716092
-                                 ))
+  table <- results[["results"]][["modelContainer"]][["collection"]][["modelContainer_fitTable"]]
+  jaspTools::expect_snapshot_table(table, "additional-fit-indices")
 })
 
 test_that("Chi-squared Test table results match", {
 
-  table <- results[["results"]][["modelContainer"]][["collection"]][["modelContainer_goodnessOfFitTable"]][["data"]]
-  jaspTools::expect_equal_tables(table,
-                      list(4.05152653321549, 8, "Model", 0.85244487039262))
+  table <- results[["results"]][["modelContainer"]][["collection"]][["modelContainer_goodnessOfFitTable"]]
+  jaspTools::expect_snapshot_table(table, "chi-squared-test")
 })
 
 test_that("Factor Loadings table results match", {
@@ -215,11 +194,8 @@ test_that("Path Diagram plot matches", {
 })
 
 test_that("Factor Loadings (Structure Matrix) table results match", {
-  table <- results[["results"]][["modelContainer"]][["collection"]][["modelContainer_structureTable"]][["data"]]
-  jaspTools::expect_equal_tables(table,
-                      list("", "", "contWide", 0.651914307711847, "", "contcor1", 1.00118914256335,
-                           "", "contcor2", "", "", "facFifty", "", 0.997852981864278, "contExpon",
-                           "", "", "debCollin1", "", "", "debEqual1"))
+  table <- results[["results"]][["modelContainer"]][["collection"]][["modelContainer_structureTable"]]
+  jaspTools::expect_snapshot_table(table, "factor-loadings-structure-matrix")
 })
 
 test_that("Missing values works", {
@@ -230,13 +206,15 @@ test_that("Missing values works", {
   options$naAction <- "pairwise"
   results <- jaspTools::runAnalysis("exploratoryFactorAnalysis", "test.csv", options)
 
-  table <- results[["results"]][["modelContainer"]][["collection"]][["modelContainer_goodnessOfFitTable"]][["data"]]
-  jaspTools::expect_equal_tables(table, list("Model", 1.42781053334818, 2L, 0.489727939944839), label = "pairwise")
+  snapshotTableNode <- results[["results"]][["modelContainer"]][["collection"]][["modelContainer_goodnessOfFitTable"]]
+  table <- snapshotTableNode[["data"]]
+  jaspTools::expect_snapshot_table(snapshotTableNode, "pairwise")
 
   options$naAction <- "listwise"
   results <- jaspTools::runAnalysis("exploratoryFactorAnalysis", "test.csv", options)
 
-  table <- results[["results"]][["modelContainer"]][["collection"]][["modelContainer_goodnessOfFitTable"]][["data"]]
-  jaspTools::expect_equal_tables(table, list("Model", 0.491396758561133, 2L, 0.782158104440787), label = "listwise")
+  snapshotTableNode <- results[["results"]][["modelContainer"]][["collection"]][["modelContainer_goodnessOfFitTable"]]
+  table <- snapshotTableNode[["data"]]
+  jaspTools::expect_snapshot_table(snapshotTableNode, "listwise")
 })
 

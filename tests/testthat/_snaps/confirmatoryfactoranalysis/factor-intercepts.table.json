@@ -1,0 +1,124 @@
+{
+  "casesAcrossColumns": false,
+  "data": [
+    {
+      "ci.lower": 4.860297521149025,
+      "ci.upper": 5.214821190017428,
+      "est": 5.037559355583227,
+      "group": "1",
+      "lhs": "Factor 1",
+      "pvalue": 0,
+      "se": 0.09044137332747965,
+      "z": 55.69972204361273
+    },
+    {
+      "ci.lower": 2.756771201711704,
+      "ci.upper": 3.103732794058544,
+      "est": 2.930251997885124,
+      "group": "1",
+      "lhs": "Factor 2",
+      "pvalue": 0,
+      "se": 0.08851223672568212,
+      "z": 33.1056146165031
+    },
+    {
+      "ci.lower": 3.9040788157893234,
+      "ci.upper": 4.220624221632549,
+      "est": 4.062351518710936,
+      "group": "1",
+      "lhs": "Factor 3",
+      "pvalue": 0,
+      "se": 0.08075286289444486,
+      "z": 50.30597520760335
+    },
+    {
+      "ci.lower": 4.680639003898306,
+      "ci.upper": 5.038949938818621,
+      "est": 4.859794471358463,
+      "group": "2",
+      "lhs": "Factor 1",
+      "pvalue": 0,
+      "se": 0.09140753037979915,
+      "z": 53.166237520759736
+    },
+    {
+      "ci.lower": 3.0305682244416725,
+      "ci.upper": 3.3910762967597194,
+      "est": 3.210822260600696,
+      "group": "2",
+      "lhs": "Factor 2",
+      "pvalue": 0,
+      "se": 0.09196803491331694,
+      "z": 34.91237214785558
+    },
+    {
+      "ci.lower": 4.134107679343699,
+      "ci.upper": 4.48973776888175,
+      "est": 4.3119227241127245,
+      "group": "2",
+      "lhs": "Factor 3",
+      "pvalue": 0,
+      "se": 0.09072362868481681,
+      "z": 47.52811132690455
+    }
+  ],
+  "footnotes": [],
+  "name": "estimates_Factor Intercepts",
+  "overTitle": false,
+  "schema": {
+    "fields": [
+      {
+        "combine": true,
+        "name": "group",
+        "title": "Group",
+        "type": "string"
+      },
+      {
+        "combine": true,
+        "name": "lhs",
+        "title": "Factor",
+        "type": "string"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "est",
+        "title": "Estimate",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "se",
+        "title": "Std. Error",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "z",
+        "title": "z-value",
+        "type": "number"
+      },
+      {
+        "format": "dp:3;p:.001",
+        "name": "pvalue",
+        "title": "p",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "ci.lower",
+        "overTitle": "95% Confidence Interval",
+        "title": "Lower",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "ci.upper",
+        "overTitle": "95% Confidence Interval",
+        "title": "Upper",
+        "type": "number"
+      }
+    ]
+  },
+  "status": "complete",
+  "title": "Factor Intercepts"
+}

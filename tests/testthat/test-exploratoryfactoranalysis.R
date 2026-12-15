@@ -60,9 +60,11 @@ test_that("Loadings table is titled as pattern matrix with an oblique rotation",
 })
 
 test_that("Factor Correlations table results match", {
-  table <- results[["results"]][["modelContainer"]][["collection"]][["modelContainer_correlationTable"]][["data"]]
-  jaspTools::expect_equal_tables(table,
-                                 list(1, -0.0736228, "Factor 1", -0.0736228, 1, "Factor 2"))
+  table <- results[["results"]][["modelContainer"]][["collection"]][["modelContainer_correlationTable"]]
+  # The two tested psych and GPArotation versions shift the geominQ
+  # solution. Only the rotated fields vary across these packages.
+  jaspTools::expect_snapshot_table(table, "factor-correlations",
+                                   columns = list("Factor 1" = list(rtol = 1e-5), "Factor 2" = list(rtol = 1e-5)))
 })
 
 test_that("Factor Characteristics table results match", {
@@ -75,15 +77,12 @@ test_that("Factor Characteristics table results match", {
 })
 
 test_that("Additional fit indices table results match", {
-  table <- results[["results"]][["modelContainer"]][["collection"]][["modelContainer_fitTable"]][["data"]]
-  jaspTools::expect_equal_tables(table,
-                                 list(-32.7898349547043, 1, 0, "0 - 0.065", 0.0303448017639664, 1.20127892716092
-                                 ))
+  table <- results[["results"]][["modelContainer"]][["collection"]][["modelContainer_fitTable"]]
+  jaspTools::expect_snapshot_table(table, "additional-fit-indices")
 })
 test_that("Chi-squared Test table results match", {
-  table <- results[["results"]][["modelContainer"]][["collection"]][["modelContainer_goodnessOfFitTable"]][["data"]]
-  jaspTools::expect_equal_tables(table,
-                      list(4.05152653321549, 8, "Model", 0.85244487039262))
+  table <- results[["results"]][["modelContainer"]][["collection"]][["modelContainer_goodnessOfFitTable"]]
+  jaspTools::expect_snapshot_table(table, "chi-squared-test")
 })
 
 test_that("Factor Loadings table results match", {
@@ -100,25 +99,8 @@ test_that("Factor Loadings table results match", {
 })
 
 test_that("Residual Matrix table results match", {
-  table <- results[["results"]][["modelContainer"]][["collection"]][["modelContainer_residualTable"]][["data"]]
-  jaspTools::expect_equal_tables(table,
-                                 list("contWide", 0.951432334370607, 0.0112373371683486, -0.00454295818756886,
-                                      -0.0148706449107472, -0.00519428394442353, -0.125257443372847,
-                                      0.020275526281743, "contcor1", 0.0112373371683486, 0.57413710932081,
-                                      0.00471350991178054, 0.0263330466494297, -0.0127263359328001,
-                                      0.00285880595202862, 0.0382189272536737, "contcor2", -0.00454295818756886,
-                                      0.00471350991178077, -0.0025570747054946, -0.0178203074176956,
-                                      0.0108200520284527, 0.0172047845713419, -0.0387548561505903,
-                                      "facFifty", -0.0148706449107472, 0.0263330466494297, -0.0178203074176956,
-                                      0.9531089052801, 0.0141245292541732, -0.00176631106058231, -0.0632960313074266,
-                                      "contExpon", -0.00519428394442353, -0.0127263359328001, 0.0108200520284527,
-                                      0.0141245292541732, 0.00428892032584216, 0.0201554960330016,
-                                      0.00347754876308279, "debCollin1", -0.125257443372847, 0.00285880595202862,
-                                      0.0172047845713419, -0.00176631106058231, 0.0201554960330016,
-                                      0.998135387367303, 0.00898031463684731, "debEqual1", 0.020275526281743,
-                                      0.0382189272536737, -0.0387548561505903, -0.0632960313074266,
-                                      0.00347754876308276, 0.00898031463684731, 0.958751715702019
-                                 ))
+  table <- results[["results"]][["modelContainer"]][["collection"]][["modelContainer_residualTable"]]
+  jaspTools::expect_snapshot_table(table, "residual-matrix")
 })
 
 test_that("Path Diagram plot matches", {
@@ -128,11 +110,8 @@ test_that("Path Diagram plot matches", {
 })
 
 test_that("Factor Loadings (Structure Matrix) table results match", {
-  table <- results[["results"]][["modelContainer"]][["collection"]][["modelContainer_structureTable"]][["data"]]
-  jaspTools::expect_equal_tables(table,
-                      list("", "", "contWide", 0.651914307711847, "", "contcor1", 1.00118914256335,
-                           "", "contcor2", "", "", "facFifty", "", 0.997852981864278, "contExpon",
-                           "", "", "debCollin1", "", "", "debEqual1"))
+  table <- results[["results"]][["modelContainer"]][["collection"]][["modelContainer_structureTable"]]
+  jaspTools::expect_snapshot_table(table, "factor-loadings-structure-matrix")
 })
 
 test_that("Missing values works", {
@@ -142,13 +121,15 @@ test_that("Missing values works", {
 
   options$naAction <- "pairwise"
   results <- jaspTools::runAnalysis("exploratoryFactorAnalysis", "test.csv", options)
-  table <- results[["results"]][["modelContainer"]][["collection"]][["modelContainer_goodnessOfFitTable"]][["data"]]
-  jaspTools::expect_equal_tables(table, list("Model", 1.42781053334818, 2L, 0.489727939944839), label = "pairwise")
+  snapshotTableNode <- results[["results"]][["modelContainer"]][["collection"]][["modelContainer_goodnessOfFitTable"]]
+  table <- snapshotTableNode[["data"]]
+  jaspTools::expect_snapshot_table(snapshotTableNode, "pairwise")
 
   options$naAction <- "listwise"
   results <- jaspTools::runAnalysis("exploratoryFactorAnalysis", "test.csv", options)
-  table <- results[["results"]][["modelContainer"]][["collection"]][["modelContainer_goodnessOfFitTable"]][["data"]]
-  jaspTools::expect_equal_tables(table, list("Model", 0.491396758561133, 2L, 0.782158104440787), label = "listwise")
+  snapshotTableNode <- results[["results"]][["modelContainer"]][["collection"]][["modelContainer_goodnessOfFitTable"]]
+  table <- snapshotTableNode[["data"]]
+  jaspTools::expect_snapshot_table(snapshotTableNode, "listwise")
 })
 
 
@@ -241,9 +222,8 @@ test_that("Factor Characteristics table results match", {
 
 test_that("Chi-squared Test table results match with 3 factors", {
 
-  table <- results[["results"]][["modelContainer"]][["collection"]][["modelContainer_goodnessOfFitTable"]][["data"]]
-  jaspTools::expect_equal_tables(table,
-                                 list(22.5550491736693, 12, "Model", 0.0317499059313278))
+  table <- results[["results"]][["modelContainer"]][["collection"]][["modelContainer_goodnessOfFitTable"]]
+  jaspTools::expect_snapshot_table(table, "chi-squared-test-table-results-match-with-3-factors")
 })
 
 test_that("Factor Loadings table results match with 3 factors", {
@@ -309,34 +289,19 @@ test_that("Factor Characteristics table results match", {
 
 test_that("Mardia's Test of Multivariate Normality table results match with poly cor", {
 
-  table <- results[["results"]][["modelContainer"]][["collection"]][["modelContainer_mardiaTable"]][["data"]]
-  jaspTools::expect_equal_tables(table,
-                                 list(3.0201435883819, 56, 0.706100154506541, 49.8323692083014, "Skewness",
-                                      3.0201435883819, 56, 0.635010590136702, 51.78632377773, "Small Sample Skewness",
-                                      44.9365639232773, 0.119834882997249, -1.55546702109016, "Kurtosis"
-                                 ))
+  table <- results[["results"]][["modelContainer"]][["collection"]][["modelContainer_mardiaTable"]]
+  jaspTools::expect_snapshot_table(table, "mardia-s-test-of-multivariate-normality-table-results-match-with-poly-cor")
 })
 
 # might have to change this once psych is updated on CRAN so the diagonals are replced with MSA values
 test_that("Anti-Image Correlation Matrix table results match", {
-  table <- results[["results"]][["modelContainer"]][["collection"]][["modelContainer_antiMatrix"]][["data"]]
-  jaspTools::expect_equal_tables(table,
-                                 list("contcor1", 1, "", "", "", "", "", "contcor2", -0.657984850645737,
-                                      1, "", "", "", "", "facFifty", -0.0707897707888168, 0.19971424893446,
-                                      1, "", "", "", "facFive", -0.0333887919581817, -0.0581760551284757,
-                                      -0.129703921537719, 1, "", "", "contNormal", -0.223870987183178,
-                                      0.139339768605635, 0.126683690677884, -0.131651354480395, 1,
-                                      "", "debMiss1", 0.17345946187078, -0.0731362735186656, 0.00567413704057278,
-                                      0.142797986754177, -0.26988982715786, 1))
+  table <- results[["results"]][["modelContainer"]][["collection"]][["modelContainer_antiMatrix"]]
+  jaspTools::expect_snapshot_table(table, "anti-image-correlation-matrix")
 })
 
 test_that("Kaiser-Meyer-Olkin Test table results match", {
-  table <- results[["results"]][["modelContainer"]][["collection"]][["modelContainer_kmoTable"]][["data"]]
-  jaspTools::expect_equal_tables(table,
-                                 list("Overall MSA", 0.472338374588124, "contcor1", 0.490151695858873,
-                                      "contcor2", 0.49029987989214, "facFifty", 0.473417708976819,
-                                      "facFive", 0.515909446356412, "contNormal", 0.364284277677057,
-                                      "debMiss1", 0.421070371345991))
+  table <- results[["results"]][["modelContainer"]][["collection"]][["modelContainer_kmoTable"]]
+  jaspTools::expect_snapshot_table(table, "kaiser-meyer-olkin-test")
 })
 
 
@@ -387,9 +352,8 @@ test_that("Factor Characteristics table results match", {
 })
 
 test_that("Chi-squared Test table results match", {
-  table <- results[["results"]][["modelContainer"]][["collection"]][["modelContainer_goodnessOfFitTable"]][["data"]]
-  jaspTools::expect_equal_tables(table,
-                                 list(235.832782509408, 27, "Model", 3.1571356942318e-35))
+  table <- results[["results"]][["modelContainer"]][["collection"]][["modelContainer_goodnessOfFitTable"]]
+  jaspTools::expect_snapshot_table(table, "chi-squared-test-2")
 })
 
 test_that("Factor Loadings table results match", {

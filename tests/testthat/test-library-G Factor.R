@@ -3,10 +3,18 @@ context("Library: G Factor")
 # This test file was auto-generated from a JASP example file.
 # The JASP file is stored in inst/examples/.
 
+libraryExamplePath <- function(filename) {
+  path <- testthat::test_path("..", "..", "inst", "examples", filename)
+  if (file.exists(path))
+    return(path)
+
+  system.file("examples", filename, package = "jaspFactor", mustWork = TRUE)
+}
+
 test_that("exploratoryFactorAnalysis (analysis 2) results match", {
 
   # Load from JASP example file
-  jaspFile <- testthat::test_path("..", "..", "inst", "examples", "G Factor.jasp")
+  jaspFile <- libraryExamplePath("G Factor.jasp")
   opts <- jaspTools::analysisOptions(jaspFile)[[2]]
   dataset <- jaspTools::extractDatasetFromJASPFile(jaspFile)
 
@@ -19,14 +27,13 @@ test_that("exploratoryFactorAnalysis (analysis 2) results match", {
     list("Factor 1", 0.466283987164474, 0.466283987164475, 3.551168586325465,
      0.466283987164474, 0.466283987164475, 3.263987910151319, 3.263987910151319))
 
-  table <- results[["results"]][["modelContainer"]][["collection"]][["modelContainer_fitTable"]][["data"]]
-  jaspTools::expect_equal_tables(table,
-    list(-26.0735819236659, 0.941844735980518, 0.0994858437911664, "0 - 0.247",
-     0.0924937322585127, 0.908493260927005))
+  snapshotTableNode <- results[["results"]][["modelContainer"]][["collection"]][["modelContainer_fitTable"]]
+  table <- snapshotTableNode[["data"]]
+  jaspTools::expect_snapshot_table(snapshotTableNode, "analysis-2-fit")
 
-  table <- results[["results"]][["modelContainer"]][["collection"]][["modelContainer_goodnessOfFitTable"]][["data"]]
-  jaspTools::expect_equal_tables(table,
-    list(17.8233370993422, 14, "Model", 0.214945809355892))
+  snapshotTableNode <- results[["results"]][["modelContainer"]][["collection"]][["modelContainer_goodnessOfFitTable"]]
+  table <- snapshotTableNode[["data"]]
+  jaspTools::expect_snapshot_table(snapshotTableNode, "analysis-2-goodness-of-fit")
 
   table <- results[["results"]][["modelContainer"]][["collection"]][["modelContainer_loadingsTable"]][["data"]]
   jaspTools::expect_equal_tables(table,
@@ -47,7 +54,7 @@ test_that("exploratoryFactorAnalysis (analysis 2) results match", {
 test_that("principalComponentAnalysis (analysis 3) results match", {
 
   # Load from JASP example file
-  jaspFile <- testthat::test_path("..", "..", "inst", "examples", "G Factor.jasp")
+  jaspFile <- libraryExamplePath("G Factor.jasp")
   opts <- jaspTools::analysisOptions(jaspFile)[[3]]
   dataset <- jaspTools::extractDatasetFromJASPFile(jaspFile)
 
@@ -55,14 +62,13 @@ test_that("principalComponentAnalysis (analysis 3) results match", {
   set.seed(1)
   results <- jaspTools::runAnalysis("principalComponentAnalysis", dataset, opts)
 
-  table <- results[["results"]][["modelContainer"]][["collection"]][["modelContainer_eigenTable"]][["data"]]
-  jaspTools::expect_equal_tables(table,
-    list("Component 1", 0.507309798046495, 0.507309798046495, 3.55116858632547,
-     3.55116858632546, 0.507309798046495, 0.507309798046495))
+  snapshotTableNode <- results[["results"]][["modelContainer"]][["collection"]][["modelContainer_eigenTable"]]
+  table <- snapshotTableNode[["data"]]
+  jaspTools::expect_snapshot_table(snapshotTableNode, "analysis-3-eigen")
 
-  table <- results[["results"]][["modelContainer"]][["collection"]][["modelContainer_goodnessOfFitTable"]][["data"]]
-  jaspTools::expect_equal_tables(table,
-    list(20.4153154450051, 14, "Model", 0.117581780629009))
+  snapshotTableNode <- results[["results"]][["modelContainer"]][["collection"]][["modelContainer_goodnessOfFitTable"]]
+  table <- snapshotTableNode[["data"]]
+  jaspTools::expect_snapshot_table(snapshotTableNode, "analysis-3-goodness-of-fit")
 
   table <- results[["results"]][["modelContainer"]][["collection"]][["modelContainer_loadingsTable"]][["data"]]
   jaspTools::expect_equal_tables(table,

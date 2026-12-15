@@ -1,0 +1,145 @@
+{
+  "casesAcrossColumns": false,
+  "data": [
+    {
+      "ci.lower": 0.2641274994254468,
+      "ci.upper": 0.552335580285554,
+      "est": 0.40823153985550037,
+      "group": "1",
+      "lhs": "Factor 1",
+      "op": "↔",
+      "pvalue": 2.818204491994436e-08,
+      "rhs": "Factor 2",
+      "se": 0.07352382062462774,
+      "z": 5.552371141588336
+    },
+    {
+      "ci.lower": 0.15192499892101952,
+      "ci.upper": 0.3725245367602974,
+      "est": 0.26222476784065846,
+      "group": "1",
+      "lhs": "Factor 1",
+      "op": "↔",
+      "pvalue": 3.168482068272027e-06,
+      "rhs": "Factor 3",
+      "se": 0.0562764263984795,
+      "z": 4.659584565372178
+    },
+    {
+      "ci.lower": 0.07683979972175017,
+      "ci.upper": 0.270149836341137,
+      "est": 0.1734948180314436,
+      "group": "1",
+      "lhs": "Factor 2",
+      "op": "↔",
+      "pvalue": 0.00043462184937093085,
+      "rhs": "Factor 3",
+      "se": 0.04931469102090441,
+      "z": 3.518116294349273
+    },
+    {
+      "ci.lower": 0.2641274994254468,
+      "ci.upper": 0.5523355802855541,
+      "est": 0.4082315398555004,
+      "group": "2",
+      "lhs": "Factor 1",
+      "op": "↔",
+      "pvalue": 2.818204491994436e-08,
+      "rhs": "Factor 2",
+      "se": 0.07352382062462777,
+      "z": 5.552371141588335
+    },
+    {
+      "ci.lower": 0.15192499892101963,
+      "ci.upper": 0.3725245367602974,
+      "est": 0.2622247678406585,
+      "group": "2",
+      "lhs": "Factor 1",
+      "op": "↔",
+      "pvalue": 3.168482068272027e-06,
+      "rhs": "Factor 3",
+      "se": 0.056276426398479476,
+      "z": 4.659584565372181
+    },
+    {
+      "ci.lower": 0.07683979972175019,
+      "ci.upper": 0.27014983634113704,
+      "est": 0.17349481803144362,
+      "group": "2",
+      "lhs": "Factor 2",
+      "op": "↔",
+      "pvalue": 0.00043462184937093085,
+      "rhs": "Factor 3",
+      "se": 0.04931469102090442,
+      "z": 3.518116294349273
+    }
+  ],
+  "footnotes": [],
+  "name": "estimates_fc",
+  "overTitle": false,
+  "schema": {
+    "fields": [
+      {
+        "combine": true,
+        "name": "group",
+        "title": "Group",
+        "type": "string"
+      },
+      {
+        "name": "lhs",
+        "title": "",
+        "type": "string"
+      },
+      {
+        "name": "op",
+        "title": "",
+        "type": "string"
+      },
+      {
+        "name": "rhs",
+        "title": "",
+        "type": "string"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "est",
+        "title": "Estimate",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "se",
+        "title": "Std. Error",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "z",
+        "title": "z-value",
+        "type": "number"
+      },
+      {
+        "format": "dp:3;p:.001",
+        "name": "pvalue",
+        "title": "p",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "ci.lower",
+        "overTitle": "95% Confidence Interval",
+        "title": "Lower",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "ci.upper",
+        "overTitle": "95% Confidence Interval",
+        "title": "Upper",
+        "type": "number"
+      }
+    ]
+  },
+  "status": "complete",
+  "title": "Factor Covariances"
+}

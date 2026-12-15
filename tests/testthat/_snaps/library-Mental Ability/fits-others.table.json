@@ -1,0 +1,65 @@
+{
+  "casesAcrossColumns": false,
+  "data": [
+    {
+      "index": "Root mean square error of approximation (RMSEA)",
+      "value": 0.09212148451016863
+    },
+    {
+      "index": "RMSEA 90% CI lower bound",
+      "value": 0.07141849043993816
+    },
+    {
+      "index": "RMSEA 90% CI upper bound",
+      "value": 0.11367801681196256
+    },
+    {
+      "index": "RMSEA p-value",
+      "value": 0.0006612367780518547
+    },
+    {
+      "index": "Standardized root mean square residual (SRMR)",
+      "value": 0.06520505718438652
+    },
+    {
+      "index": "Hoelter's critical N (α = .05)",
+      "value": 129.49020030145593
+    },
+    {
+      "index": "Hoelter's critical N (α = .01)",
+      "value": 152.6540265333516
+    },
+    {
+      "index": "Goodness of fit index (GFI)",
+      "value": 0.9433320612584755
+    },
+    {
+      "index": "McDonald fit index (MFI)",
+      "value": 0.903177285931363
+    },
+    {
+      "index": "Expected cross validation index (ECVI)",
+      "value": 0.422941932790607
+    }
+  ],
+  "footnotes": [],
+  "name": "maincontainer_fits_others",
+  "overTitle": false,
+  "schema": {
+    "fields": [
+      {
+        "name": "index",
+        "title": "Metric",
+        "type": "string"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "value",
+        "title": "Value",
+        "type": "number"
+      }
+    ]
+  },
+  "status": "complete",
+  "title": "Other fit measures"
+}

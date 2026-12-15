@@ -1,0 +1,135 @@
+{
+  "casesAcrossColumns": false,
+  "data": [
+    {
+      "ci.lower": 0.8956692764976641,
+      "ci.upper": 2.0175513362308624,
+      "est": 1.4566103063642633,
+      "group": "Pasteur",
+      "lhs": "SecondOrder",
+      "pvalue": 3.590278656595558e-07,
+      "rhs": "visual",
+      "se": 0.2861996619791132,
+      "z": 5.089489960580619
+    },
+    {
+      "ci.lower": 0.5921874503577597,
+      "ci.upper": 1.4680053396573443,
+      "est": 1.030096395007552,
+      "group": "Pasteur",
+      "lhs": "SecondOrder",
+      "pvalue": 4.018223697110912e-06,
+      "rhs": "textual",
+      "se": 0.2234270364679975,
+      "z": 4.6104375338438395
+    },
+    {
+      "ci.lower": 0.21656632790760683,
+      "ci.upper": 0.8100202693487633,
+      "est": 0.5132932986281851,
+      "group": "Pasteur",
+      "lhs": "SecondOrder",
+      "pvalue": 0.0006977933643363965,
+      "rhs": "speed",
+      "se": 0.15139409349412683,
+      "z": 3.3904446783988815
+    },
+    {
+      "ci.lower": 0.8947432052101848,
+      "ci.upper": 1.4688603781487228,
+      "est": 1.1818017916794539,
+      "group": "Grant-White",
+      "lhs": "SecondOrder",
+      "pvalue": 6.661338147750939e-16,
+      "rhs": "visual",
+      "se": 0.1464611537423905,
+      "z": 8.069046033585922
+    },
+    {
+      "ci.lower": 0.7498858421944512,
+      "ci.upper": 1.2636332211742645,
+      "est": 1.0067595316843578,
+      "group": "Grant-White",
+      "lhs": "SecondOrder",
+      "pvalue": 1.5765166949677223e-14,
+      "rhs": "textual",
+      "se": 0.13106041310763547,
+      "z": 7.681644730186684
+    },
+    {
+      "ci.lower": 0.5618544472711896,
+      "ci.upper": 1.0610229060011864,
+      "est": 0.8114386766361881,
+      "group": "Grant-White",
+      "lhs": "SecondOrder",
+      "pvalue": 1.8638468546328113e-10,
+      "rhs": "speed",
+      "se": 0.12734123245819162,
+      "z": 6.372159755109938
+    }
+  ],
+  "footnotes": [],
+  "name": "estimates_fl2",
+  "overTitle": false,
+  "schema": {
+    "fields": [
+      {
+        "combine": true,
+        "name": "group",
+        "title": "Group",
+        "type": "string"
+      },
+      {
+        "combine": true,
+        "name": "lhs",
+        "title": "Factor",
+        "type": "string"
+      },
+      {
+        "name": "rhs",
+        "title": "Indicator",
+        "type": "string"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "est",
+        "title": "Estimate",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "se",
+        "title": "Std. Error",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "z",
+        "title": "z-value",
+        "type": "number"
+      },
+      {
+        "format": "dp:3;p:.001",
+        "name": "pvalue",
+        "title": "p",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "ci.lower",
+        "overTitle": "95% Confidence Interval",
+        "title": "Lower",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "ci.upper",
+        "overTitle": "95% Confidence Interval",
+        "title": "Upper",
+        "type": "number"
+      }
+    ]
+  },
+  "status": "complete",
+  "title": "Second-order factor loadings"
+}

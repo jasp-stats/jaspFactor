@@ -1,0 +1,57 @@
+{
+  "casesAcrossColumns": false,
+  "data": [
+    {
+      "BIC": -32.78983495471426,
+      "CFI": 1,
+      "RMSEA": 0,
+      "RMSEAci": "0 - 0.065",
+      "SRMR": 0.030344801763977518,
+      "TLI": 1.2012789271614337
+    }
+  ],
+  "footnotes": [],
+  "name": "modelContainer_fitTable",
+  "overTitle": false,
+  "schema": {
+    "fields": [
+      {
+        "format": "dp:3",
+        "name": "RMSEA",
+        "title": "RMSEA",
+        "type": "number"
+      },
+      {
+        "name": "RMSEAci",
+        "title": "RMSEA 90% confidence",
+        "type": "string"
+      },
+      {
+        "format": "dp:3",
+        "name": "SRMR",
+        "title": "SRMR",
+        "type": "number"
+      },
+      {
+        "format": "dp:3",
+        "name": "TLI",
+        "title": "TLI",
+        "type": "number"
+      },
+      {
+        "format": "dp:3",
+        "name": "CFI",
+        "title": "CFI",
+        "type": "number"
+      },
+      {
+        "format": "dp:3",
+        "name": "BIC",
+        "title": "BIC",
+        "type": "number"
+      }
+    ]
+  },
+  "status": "complete",
+  "title": "Additional fit indices"
+}

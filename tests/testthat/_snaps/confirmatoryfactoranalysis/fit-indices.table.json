@@ -1,0 +1,65 @@
+{
+  "casesAcrossColumns": false,
+  "data": [
+    {
+      "index": "Comparative Fit Index (CFI)",
+      "value": 0.8372709963612549
+    },
+    {
+      "index": "Tucker-Lewis Index (TLI)",
+      "value": 0.7601888367429019
+    },
+    {
+      "index": "Bentler-Bonett Non-normed Fit Index (NNFI)",
+      "value": 0.7601888367429019
+    },
+    {
+      "index": "Bentler-Bonett Normed Fit Index (NFI)",
+      "value": 0.814729950768132
+    },
+    {
+      "index": "Parsimony Normed Fit Index (PNFI)",
+      "value": 0.648989559539764
+    },
+    {
+      "index": "Bollen's Relative Fit Index (RFI)",
+      "value": 0.7269704537635631
+    },
+    {
+      "index": "Bollen's Incremental Fit Index (IFI)",
+      "value": 0.8396264734537374
+    },
+    {
+      "index": "Relative Noncentrality Index (RNI)",
+      "value": 0.8372709963612549
+    }
+  ],
+  "footnotes": [
+    {
+      "cols": null,
+      "myOrder": 0,
+      "rows": null,
+      "symbol": "<em>Note.<\/em>",
+      "text": "Except for the PNFI, the fit indices are scaled because of categorical variables in the data."
+    }
+  ],
+  "name": "maincontainer_fits_indices",
+  "overTitle": false,
+  "schema": {
+    "fields": [
+      {
+        "name": "index",
+        "title": "Index",
+        "type": "string"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "value",
+        "title": "Value",
+        "type": "number"
+      }
+    ]
+  },
+  "status": "complete",
+  "title": "Fit indices"
+}

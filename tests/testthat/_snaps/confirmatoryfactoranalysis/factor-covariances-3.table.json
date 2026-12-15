@@ -1,0 +1,145 @@
+{
+  "casesAcrossColumns": false,
+  "data": [
+    {
+      "ci.lower": 0.20135089817866447,
+      "ci.upper": 0.662642445356551,
+      "est": 0.4896515018092081,
+      "group": "Pasteur",
+      "lhs": "Factor 1",
+      "op": "↔",
+      "pvalue": 1.7795323508984495e-05,
+      "rhs": "Factor 2",
+      "se": 0.11411403196534183,
+      "z": 4.290896512691119
+    },
+    {
+      "ci.lower": 0.12445635812072549,
+      "ci.upper": 0.6180995802933121,
+      "est": 0.35144513710376696,
+      "group": "Pasteur",
+      "lhs": "Factor 1",
+      "op": "↔",
+      "pvalue": 0.004856218092479159,
+      "rhs": "Factor 3",
+      "se": 0.12478436259906828,
+      "z": 2.8164197002228475
+    },
+    {
+      "ci.lower": 0.1072480266602973,
+      "ci.upper": 0.5470565474656984,
+      "est": 0.3382297659209237,
+      "group": "Pasteur",
+      "lhs": "Factor 2",
+      "op": "↔",
+      "pvalue": 0.0013088534028415921,
+      "rhs": "Factor 3",
+      "se": 0.10523536314301504,
+      "z": 3.2140314417052833
+    },
+    {
+      "ci.lower": 0.27670720899026563,
+      "ci.upper": 0.7826847351475066,
+      "est": 0.5439994357233826,
+      "group": "Grant-White",
+      "lhs": "Factor 1",
+      "op": "↔",
+      "pvalue": 3.3948546973583404e-07,
+      "rhs": "Factor 2",
+      "se": 0.10666459739212361,
+      "z": 5.100093648912539
+    },
+    {
+      "ci.lower": 0.22039760939296954,
+      "ci.upper": 0.8373583703062619,
+      "est": 0.5495636765128511,
+      "group": "Grant-White",
+      "lhs": "Factor 1",
+      "op": "↔",
+      "pvalue": 0.00025563174927878407,
+      "rhs": "Factor 3",
+      "se": 0.15029564840705795,
+      "z": 3.6565508205827957
+    },
+    {
+      "ci.lower": 0.029531669057253313,
+      "ci.upper": 0.6047344915022502,
+      "est": 0.356206518510521,
+      "group": "Grant-White",
+      "lhs": "Factor 2",
+      "op": "↔",
+      "pvalue": 0.011774450935037262,
+      "rhs": "Factor 3",
+      "se": 0.1414172864752216,
+      "z": 2.5188329332916006
+    }
+  ],
+  "footnotes": [],
+  "name": "estimates_fc",
+  "overTitle": false,
+  "schema": {
+    "fields": [
+      {
+        "combine": true,
+        "name": "group",
+        "title": "Group",
+        "type": "string"
+      },
+      {
+        "name": "lhs",
+        "title": "",
+        "type": "string"
+      },
+      {
+        "name": "op",
+        "title": "",
+        "type": "string"
+      },
+      {
+        "name": "rhs",
+        "title": "",
+        "type": "string"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "est",
+        "title": "Std. estimate",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "se",
+        "title": "Std. Error",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "z",
+        "title": "z-value",
+        "type": "number"
+      },
+      {
+        "format": "dp:3;p:.001",
+        "name": "pvalue",
+        "title": "p",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "ci.lower",
+        "overTitle": "95% Confidence Interval",
+        "title": "Lower",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "ci.upper",
+        "overTitle": "95% Confidence Interval",
+        "title": "Upper",
+        "type": "number"
+      }
+    ]
+  },
+  "status": "complete",
+  "title": "Factor Covariances"
+}

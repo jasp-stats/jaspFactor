@@ -1,0 +1,74 @@
+{
+  "casesAcrossColumns": false,
+  "data": [
+    {
+      "c1": 0.9647446132544397,
+      "uni": 0.06926783119654156,
+      "var": "Residuals Classics"
+    },
+    {
+      "c1": 0.9056974062152999,
+      "uni": 0.179712208374878,
+      "var": "Residuals French"
+    },
+    {
+      "c1": 0.85059359025568,
+      "uni": 0.2764905442159523,
+      "var": "Residuals Mathematics"
+    },
+    {
+      "c1": 0.7286779391313389,
+      "uni": 0.46902846102330475,
+      "var": "Residuals English"
+    },
+    {
+      "c1": 0.43143616898303117,
+      "uni": 0.8138628320932454,
+      "var": "Residuals Pitch"
+    },
+    {
+      "c1": 0.21827388757319435,
+      "uni": 0.9523565100036845,
+      "var": "Residuals Light"
+    },
+    {
+      "c1": 0.1571823685442189,
+      "uni": 0.9752937030188293,
+      "var": "Residuals Weight"
+    }
+  ],
+  "footnotes": [
+    {
+      "cols": null,
+      "myOrder": 0,
+      "rows": null,
+      "symbol": "<em>Note.<\/em>",
+      "text": "No rotation applied, because there is only one factor."
+    }
+  ],
+  "name": "modelContainer_loadingsTable",
+  "overTitle": false,
+  "schema": {
+    "fields": [
+      {
+        "name": "var",
+        "title": "",
+        "type": "string"
+      },
+      {
+        "format": "dp:3",
+        "name": "c1",
+        "title": "Factor 1",
+        "type": "number"
+      },
+      {
+        "format": "dp:3",
+        "name": "uni",
+        "title": "Uniqueness",
+        "type": "number"
+      }
+    ]
+  },
+  "status": "complete",
+  "title": "Factor Loadings (Pattern Matrix)"
+}

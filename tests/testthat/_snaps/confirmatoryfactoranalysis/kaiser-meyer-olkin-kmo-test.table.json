@@ -1,0 +1,65 @@
+{
+  "casesAcrossColumns": false,
+  "data": [
+    {
+      "indicator": "x1",
+      "value": 0.805021226632053
+    },
+    {
+      "indicator": "x2",
+      "value": 0.7779382853984658
+    },
+    {
+      "indicator": "x3",
+      "value": 0.7343028772820044
+    },
+    {
+      "indicator": "x4",
+      "value": 0.7632620452805616
+    },
+    {
+      "indicator": "x5",
+      "value": 0.7387238565198598
+    },
+    {
+      "indicator": "x6",
+      "value": 0.8075590548034254
+    },
+    {
+      "indicator": "x7",
+      "value": 0.5930468106325667
+    },
+    {
+      "indicator": "x8",
+      "value": 0.6829379392312819
+    },
+    {
+      "indicator": "x9",
+      "value": 0.7878648518594714
+    },
+    {
+      "indicator": "Overall",
+      "value": 0.752244592603047
+    }
+  ],
+  "footnotes": [],
+  "name": "maincontainer_kmo",
+  "overTitle": false,
+  "schema": {
+    "fields": [
+      {
+        "name": "indicator",
+        "title": "Indicator",
+        "type": "string"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "value",
+        "title": "MSA",
+        "type": "number"
+      }
+    ]
+  },
+  "status": "complete",
+  "title": "Kaiser-Meyer-Olkin (KMO) test"
+}

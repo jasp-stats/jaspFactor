@@ -1,0 +1,41 @@
+{
+  "casesAcrossColumns": false,
+  "data": [
+    {
+      "cat1": 0.58,
+      "cat2": 0.42,
+      "class": "Class 1"
+    },
+    {
+      "cat1": 0.42,
+      "cat2": 0.58,
+      "class": "Class 2"
+    }
+  ],
+  "footnotes": [],
+  "name": "modelContainer_model_2_probsContainer_facGender",
+  "overTitle": false,
+  "schema": {
+    "fields": [
+      {
+        "name": "class",
+        "title": "Class",
+        "type": "string"
+      },
+      {
+        "format": "dp:3",
+        "name": "cat1",
+        "title": "f",
+        "type": "number"
+      },
+      {
+        "format": "dp:3",
+        "name": "cat2",
+        "title": "m",
+        "type": "number"
+      }
+    ]
+  },
+  "status": "complete",
+  "title": "facGender"
+}

@@ -1,0 +1,87 @@
+{
+  "casesAcrossColumns": false,
+  "data": [
+    {
+      "c1": "",
+      "c2": "",
+      "uni": 0.9514323343718698,
+      "var": "contWide"
+    },
+    {
+      "c1": 0.6540925610931488,
+      "c2": "",
+      "uni": 0.5741371093095686,
+      "var": "contcor1"
+    },
+    {
+      "c1": 1.0002059481429606,
+      "c2": "",
+      "uni": -0.002557074701278639,
+      "var": "contcor2"
+    },
+    {
+      "c1": "",
+      "c2": "",
+      "uni": 0.9531089052801707,
+      "var": "facFifty"
+    },
+    {
+      "c1": "",
+      "c2": 0.9978004553302651,
+      "uni": 0.0042889203256781805,
+      "var": "contExpon"
+    },
+    {
+      "c1": "",
+      "c2": "",
+      "uni": 0.9981353873673946,
+      "var": "debCollin1"
+    },
+    {
+      "c1": "",
+      "c2": "",
+      "uni": 0.9587517157016099,
+      "var": "debEqual1"
+    }
+  ],
+  "footnotes": [
+    {
+      "cols": null,
+      "myOrder": 0,
+      "rows": null,
+      "symbol": "<em>Note.<\/em>",
+      "text": "Applied rotation method is geominQ."
+    }
+  ],
+  "name": "modelContainer_loadingsTable",
+  "overTitle": false,
+  "schema": {
+    "fields": [
+      {
+        "name": "var",
+        "title": "",
+        "type": "string"
+      },
+      {
+        "format": "dp:3",
+        "name": "c1",
+        "title": "Factor 1",
+        "type": "number"
+      },
+      {
+        "format": "dp:3",
+        "name": "c2",
+        "title": "Factor 2",
+        "type": "number"
+      },
+      {
+        "format": "dp:3",
+        "name": "uni",
+        "title": "Uniqueness",
+        "type": "number"
+      }
+    ]
+  },
+  "status": "complete",
+  "title": "Factor Loadings (Pattern Matrix)"
+}

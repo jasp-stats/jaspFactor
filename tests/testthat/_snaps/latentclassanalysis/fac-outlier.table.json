@@ -1,0 +1,50 @@
+{
+  "casesAcrossColumns": false,
+  "data": [
+    {
+      "cat1": 0.49,
+      "cat2": 0.49,
+      "cat3": 0.01,
+      "cat4": 0.01,
+      "class": "Class 1"
+    }
+  ],
+  "footnotes": [],
+  "name": "modelContainer_model_1_probsContainer_facOutlier",
+  "overTitle": false,
+  "schema": {
+    "fields": [
+      {
+        "name": "class",
+        "title": "Class",
+        "type": "string"
+      },
+      {
+        "format": "dp:3",
+        "name": "cat1",
+        "title": "f1",
+        "type": "number"
+      },
+      {
+        "format": "dp:3",
+        "name": "cat2",
+        "title": "f2",
+        "type": "number"
+      },
+      {
+        "format": "dp:3",
+        "name": "cat3",
+        "title": "f3",
+        "type": "number"
+      },
+      {
+        "format": "dp:3",
+        "name": "cat4",
+        "title": "totallyridiculoussuperlongfactorme",
+        "type": "number"
+      }
+    ]
+  },
+  "status": "complete",
+  "title": "facOutlier"
+}

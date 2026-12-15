@@ -1,0 +1,37 @@
+{
+  "casesAcrossColumns": false,
+  "data": [
+    {
+      "chisq": 19334.491988783928,
+      "df": 253,
+      "pval": 0
+    }
+  ],
+  "footnotes": [],
+  "name": "modelContainer_bartlettTable",
+  "overTitle": false,
+  "schema": {
+    "fields": [
+      {
+        "format": "dp:3",
+        "name": "chisq",
+        "title": "Χ²",
+        "type": "number"
+      },
+      {
+        "format": "dp:3",
+        "name": "df",
+        "title": "df",
+        "type": "number"
+      },
+      {
+        "format": "dp:3;p:.001",
+        "name": "pval",
+        "title": "p",
+        "type": "number"
+      }
+    ]
+  },
+  "status": "complete",
+  "title": "Bartlett's Test"
+}

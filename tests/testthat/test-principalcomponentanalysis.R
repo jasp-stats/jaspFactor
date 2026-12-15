@@ -44,21 +44,14 @@ results <- jaspTools::runAnalysis("principalComponentAnalysis", "test.csv", opti
 
 test_that("Chi-squared Test table results match", {
 
-  table <- results[["results"]][["modelContainer"]][["collection"]][["modelContainer_goodnessOfFitTable"]][["data"]]
-  jaspTools::expect_equal_tables(table,
-                      list(56.1723464768203, 1, "Model", 6.63887442169672e-14))
+  table <- results[["results"]][["modelContainer"]][["collection"]][["modelContainer_goodnessOfFitTable"]]
+  jaspTools::expect_snapshot_table(table, "chi-squared-test")
 })
 
 test_that("Component Loadings table results match", {
 
-  table <- results[["results"]][["modelContainer"]][["collection"]][["modelContainer_loadingsTable"]][["data"]]
-  jaspTools::expect_equal_tables(table,
-                      list(0.709068975944499, -0.055882219913321, 0.494098364850579, "contNormal",
-                           -0.198414056307147, -0.730807163622534, 0.426552751857732, "contGamma",
-                           -0.154267640888903, 0.766942636295035, 0.388000487607395, "debCollin1",
-                           0.613519408318389, 0.258607271436745, 0.556716214776696, "contcor1",
-                           -0.560112933829558, 0.0519207989938901, 0.683577731988681, "facFifty"
-                      ))
+  table <- results[["results"]][["modelContainer"]][["collection"]][["modelContainer_loadingsTable"]]
+  jaspTools::expect_snapshot_table(table, "component-loadings")
 })
 
 test_that("Rotated components are labelled RC, also with an orthogonal rotation", {
@@ -68,25 +61,13 @@ test_that("Rotated components are labelled RC, also with an orthogonal rotation"
 
 test_that("Component Characteristics table results match with varimax rotation", {
 
-  table <- results[["results"]][["modelContainer"]][["collection"]][["modelContainer_eigenTable"]][["data"]]
-  jaspTools::expect_equal_tables(table,
-                                 list("Component 1", 0.251215603687833, 0.269220893232411, 1.25607801843916,
-                                      1.34610446616205, 0.251215603687833, 0.269220893232411, "Component 2",
-                                      0.490210889783784, 0.490210889783784, 1.19497643047975, 1.10494998275686,
-                                      0.238995286095951, 0.220989996551372))
+  table <- results[["results"]][["modelContainer"]][["collection"]][["modelContainer_eigenTable"]]
+  jaspTools::expect_snapshot_table(table, "component-characteristics-table-results-match-with-varimax-rotation")
 })
 
 test_that("Residual Matrix table results match", {
-  table <- results[["results"]][["modelContainer"]][["collection"]][["modelContainer_residualTable"]][["data"]]
-  jaspTools::expect_equal_tables(table,
-                                 list("contNormal", 0.494098364850579, 0.0406497391363535, 0.142790676592631,
-                                      -0.259544102254463, 0.287479555208803, "contGamma", 0.0406497391363535,
-                                      0.426552751857732, 0.35944859178909, 0.154167617583788, -0.0297744482768839,
-                                      "debCollin1", 0.142790676592631, 0.35944859178909, 0.388000487607394,
-                                      -0.0764961170814851, -0.137220517578011, "contcor1", -0.259544102254463,
-                                      0.154167617583788, -0.0764961170814851, 0.556716214776696, 0.247688236920046,
-                                      "facFifty", 0.287479555208803, -0.0297744482768839, -0.137220517578011,
-                                      0.247688236920046, 0.683577731988681))
+  table <- results[["results"]][["modelContainer"]][["collection"]][["modelContainer_residualTable"]]
+  jaspTools::expect_snapshot_table(table, "residual-matrix")
 })
 
 test_that("Path Diagram plot matches", {
@@ -222,6 +203,31 @@ geominQ = data.frame(
   propU = c(0.179829636044534, 0.136184771684603, 0.127841188909661, 0.120532027969511, 0.100899802537364)
 )))
 
+# The 2025.3-1 optimizer gives a different simplimax solution and small
+# shifts for eight other rotations. Keep its original sums of squares.
+# The same unrotated values and total variance apply to both versions.
+if (utils::packageVersion("GPArotation") == "2025.3-1") {
+  previousSS <- list(
+    quartimax = c(1.78130846180646, 1.29109996071778, 1.27842588443178, 1.23551347753155, 1.06652648696916),
+    bentlerT = c(1.76362745952805, 1.30340275978291, 1.29239766043089, 1.24221684844647, 1.05122954326841),
+    equamax = c(1.77944040152155, 1.29081309534682, 1.2790752780751, 1.23539513996286, 1.06815035655039),
+    geominT = c(1.78687612657788, 1.28526865851011, 1.28207002194513, 1.23501020498708, 1.06364925943652),
+    oblimin = c(1.78064266699675, 1.29073619449089, 1.27747290772043, 1.23691691557533, 1.06710558667333),
+    simplimax = c(1.80087125491656, 1.36183731284792, 1.27783029742398, 1.20618730552121, 1.00614810074705),
+    bentlerQ = c(1.77610996940724, 1.30117205746093, 1.2808579042467, 1.23947870899571, 1.05525563134615),
+    biquartimin = c(1.65658347265737, 1.30292135015401, 1.28277268914605, 1.24055192872025, 1.17004483077905),
+    geominQ = c(1.78646355748931, 1.28156462563556, 1.28111019195341, 1.23615284289712, 1.06758305348132)
+  )
+  for (method in names(rotationOptions)) {
+    for (rotation in intersect(rotationOptions[[method]], names(previousSS))) {
+      sums <- previousSS[[rotation]]
+      allResults[[method]][[rotation]]$eigvR <- sums
+      allResults[[method]][[rotation]]$propR <- sums / length(options$variables)
+      allResults[[method]][[rotation]]$cumpR <- cumsum(sums / length(options$variables))
+    }
+  }
+}
+
 # uncomment the commented code to update the results
 # allResults <- list("orthogonal" = list(), "oblique" = list())
 
@@ -285,25 +291,18 @@ results <- runAnalysis("principalComponentAnalysis", "test.csv", options)
 
 
 test_that("Component Characteristics table results match", {
-  table <- results[["results"]][["modelContainer"]][["collection"]][["modelContainer_eigenTable"]][["data"]]
-  jaspTools::expect_equal_tables(table,
-                                 list("Component 1", 0.445242040210262, 0.445242040210261, 2.44912355022028,
-                                      2.44912355022028, 0.445242040210262, 0.445242040210261))
+  table <- results[["results"]][["modelContainer"]][["collection"]][["modelContainer_eigenTable"]]
+  jaspTools::expect_snapshot_table(table, "component-characteristics")
 })
 
 test_that("Chi-squared Test table results match", {
-  table <- results[["results"]][["modelContainer"]][["collection"]][["modelContainer_goodnessOfFitTable"]][["data"]]
-  jaspTools::expect_equal_tables(table,
-                                 list(0, 2, "Model", 68.91351))
+  table <- results[["results"]][["modelContainer"]][["collection"]][["modelContainer_goodnessOfFitTable"]]
+  jaspTools::expect_snapshot_table(table, "chi-squared-test-2")
 })
 
 test_that("Component Loadings table results match", {
-  table <- results[["results"]][["modelContainer"]][["collection"]][["modelContainer_loadingsTable"]][["data"]]
-  jaspTools::expect_equal_tables(table,
-                                 list(-0.167424873032004, 1.09220828001551, "contNormal", 1.46947969487352,
-                                      0.188913286087952, "contGamma", -0.412348047289494, 0.853786529139055,
-                                      "contcor1", -0.302805178888101, 0.916624916670696, "contcor2"
-                                 ))
+  table <- results[["results"]][["modelContainer"]][["collection"]][["modelContainer_loadingsTable"]]
+  jaspTools::expect_snapshot_table(table, "component-loadings-2")
 })
 
 
@@ -319,25 +318,18 @@ set.seed(1)
 results <- jaspTools::runAnalysis("principalComponentAnalysis", "test.csv", options)
 
 test_that("Component Characteristics table results match for mixed based", {
-  table <- results[["results"]][["modelContainer"]][["collection"]][["modelContainer_eigenTable"]][["data"]]
-  jaspTools::expect_equal_tables(table,
-                                 list("Component 1", 0.28119928428077, 0.28119928428077, 1.40599642140385,
-                                      1.40599642140385, 0.28119928428077, 0.28119928428077))
+  table <- results[["results"]][["modelContainer"]][["collection"]][["modelContainer_eigenTable"]]
+  jaspTools::expect_snapshot_table(table, "component-characteristics-table-results-match-for-mixed-based")
 })
 
 test_that("Chi-squared Test table results match for mixed based", {
-  table <- results[["results"]][["modelContainer"]][["collection"]][["modelContainer_goodnessOfFitTable"]][["data"]]
-  jaspTools::expect_equal_tables(table,
-                                 list(21.3878764890033, 5, "Model", 0.000684141884394517))
+  table <- results[["results"]][["modelContainer"]][["collection"]][["modelContainer_goodnessOfFitTable"]]
+  jaspTools::expect_snapshot_table(table, "chi-squared-test-table-results-match-for-mixed-based")
 })
 
 test_that("Component Loadings table results match for mixed based", {
-  table <- results[["results"]][["modelContainer"]][["collection"]][["modelContainer_loadingsTable"]][["data"]]
-  jaspTools::expect_equal_tables(table,
-                                 list(0.468967752780233, 0.780069246852258, "contNormal", -0.644079133313335,
-                                      0.585162070030343, "contGamma", 0.277117722692202, 0.923205767769888,
-                                      "debCollin1", 0.624793529702314, 0.609633045242123, "contcor1",
-                                      0.551422298513999, 0.695933448701539, "facFive"))
+  table <- results[["results"]][["modelContainer"]][["collection"]][["modelContainer_loadingsTable"]]
+  jaspTools::expect_snapshot_table(table, "component-loadings-table-results-match-for-mixed-based")
 })
 
 
@@ -374,28 +366,18 @@ set.seed(1)
 results <- runAnalysisOnMatrix("principalComponentAnalysis", cdt, options)
 
 test_that("Component Characteristics table results match", {
-  table <- results[["results"]][["modelContainer"]][["collection"]][["modelContainer_eigenTable"]][["data"]]
-  jaspTools::expect_equal_tables(table,
-                                 list("Component 1", 0.357371575715301, 3.2163441814377, 0.357371575715301
-                                 ))
+  table <- results[["results"]][["modelContainer"]][["collection"]][["modelContainer_eigenTable"]]
+  jaspTools::expect_snapshot_table(table, "component-characteristics-2")
 })
 
 test_that("Chi-squared Test table results match", {
-  table <- results[["results"]][["modelContainer"]][["collection"]][["modelContainer_goodnessOfFitTable"]][["data"]]
-  jaspTools::expect_equal_tables(table,
-                                 list(268.944880177337, 27, "Model", 1.0379031932901e-41))
+  table <- results[["results"]][["modelContainer"]][["collection"]][["modelContainer_goodnessOfFitTable"]]
+  jaspTools::expect_snapshot_table(table, "chi-squared-test-3")
 })
 
 test_that("Component Loadings table results match", {
-  table <- results[["results"]][["modelContainer"]][["collection"]][["modelContainer_loadingsTable"]][["data"]]
-  jaspTools::expect_equal_tables(table,
-                                 list(0.658301970425138, 0.566638515734381, "x1", 0.389685299082607,
-                                      0.848145367678899, "x2", 0.477040613001908, 0.772432253546763,
-                                      "x3", 0.765811755326015, 0.413532355404489, "x4", 0.737544154070493,
-                                      0.456028620796441, "x5", 0.772162747894139, 0.403764690764573,
-                                      "x6", 0.348796474669525, 0.878341019258111, "x7", 0.454247183933516,
-                                      0.793659495888471, "x8", 0.590666149791766, 0.651113499490171,
-                                      "x9"))
+  table <- results[["results"]][["modelContainer"]][["collection"]][["modelContainer_loadingsTable"]]
+  jaspTools::expect_snapshot_table(table, "component-loadings-3")
 })
 
 

@@ -1,0 +1,43 @@
+{
+  "casesAcrossColumns": false,
+  "data": [
+    {
+      "class": "Class 1",
+      "modalProportion": 1,
+      "proportion": 1,
+      "se": ""
+    }
+  ],
+  "footnotes": [],
+  "name": "modelContainer_model_1_prevalencesTable",
+  "overTitle": false,
+  "schema": {
+    "fields": [
+      {
+        "name": "class",
+        "title": "Class",
+        "type": "string"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "proportion",
+        "title": "Proportion",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "se",
+        "title": "SE",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "modalProportion",
+        "title": "Modal proportion",
+        "type": "number"
+      }
+    ]
+  },
+  "status": "complete",
+  "title": "Class Prevalences"
+}

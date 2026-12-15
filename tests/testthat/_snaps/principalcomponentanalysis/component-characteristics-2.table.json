@@ -1,0 +1,43 @@
+{
+  "casesAcrossColumns": false,
+  "data": [
+    {
+      "comp": "Component 1",
+      "cumpU": 0.35737157571530065,
+      "eigvU": 3.216344181437707,
+      "propU": 0.35737157571530065
+    }
+  ],
+  "footnotes": [],
+  "name": "modelContainer_eigenTable",
+  "overTitle": false,
+  "schema": {
+    "fields": [
+      {
+        "name": "comp",
+        "title": "",
+        "type": "string"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "eigvU",
+        "title": "Eigenvalue",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "propU",
+        "title": "Proportion var.",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "cumpU",
+        "title": "Cumulative",
+        "type": "number"
+      }
+    ]
+  },
+  "status": "complete",
+  "title": "Component Characteristics"
+}

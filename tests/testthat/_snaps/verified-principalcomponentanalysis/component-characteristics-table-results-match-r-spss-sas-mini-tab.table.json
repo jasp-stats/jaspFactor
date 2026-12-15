@@ -1,0 +1,97 @@
+{
+  "casesAcrossColumns": false,
+  "data": [
+    {
+      "comp": "Component 1",
+      "cumpR": 0.1620543328050795,
+      "cumpU": 0.3169585679834341,
+      "eigvR": 3.7272496545168288,
+      "eigvU": 7.290047063618987,
+      "propR": 0.1620543328050795,
+      "propU": 0.3169585679834341
+    },
+    {
+      "comp": "Component 2",
+      "cumpR": 0.30742247949694124,
+      "cumpU": 0.3925598178467833,
+      "eigvR": 3.34346737391282,
+      "eigvU": 1.7388287468570338,
+      "propR": 0.14536814669186174,
+      "propU": 0.07560124986334926
+    },
+    {
+      "comp": "Component 3",
+      "cumpR": 0.4183318234757354,
+      "cumpU": 0.44980988427616303,
+      "eigvR": 2.5509149115122662,
+      "eigvU": 1.3167515278757327,
+      "propR": 0.11090934397879418,
+      "propU": 0.05725006642937965
+    },
+    {
+      "comp": "Component 4",
+      "cumpR": 0.5031663257376651,
+      "cumpU": 0.5031663257376644,
+      "eigvR": 1.9511935520243822,
+      "eigvU": 1.2271981536145333,
+      "propR": 0.08483450226192966,
+      "propU": 0.053356441461501425
+    }
+  ],
+  "footnotes": [],
+  "name": "modelContainer_eigenTable",
+  "overTitle": false,
+  "schema": {
+    "fields": [
+      {
+        "name": "comp",
+        "title": "",
+        "type": "string"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "eigvU",
+        "overTitle": "Unrotated solution",
+        "title": "Eigenvalue",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "propU",
+        "overTitle": "Unrotated solution",
+        "title": "Proportion var.",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "cumpU",
+        "overTitle": "Unrotated solution",
+        "title": "Cumulative",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "eigvR",
+        "overTitle": "Rotated solution",
+        "title": "SumSq. Loadings",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "propR",
+        "overTitle": "Rotated solution",
+        "title": "Proportion var.",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "cumpR",
+        "overTitle": "Rotated solution",
+        "title": "Cumulative",
+        "type": "number"
+      }
+    ]
+  },
+  "status": "complete",
+  "title": "Component Characteristics"
+}

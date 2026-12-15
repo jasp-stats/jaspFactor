@@ -1,0 +1,244 @@
+{
+  "casesAcrossColumns": false,
+  "data": [
+    {
+      "ci.lower": 3.825372633918063,
+      "ci.upper": 4.992153493848423,
+      "est": 4.301900680906876,
+      "group": "Pasteur",
+      "lhs": "x1",
+      "pvalue": 0,
+      "se": 0.29271074856602386,
+      "z": 14.696763620679063
+    },
+    {
+      "ci.lower": 4.465621166924843,
+      "ci.upper": 5.540857246955212,
+      "est": 4.924674999422171,
+      "group": "Pasteur",
+      "lhs": "x2",
+      "pvalue": 0,
+      "se": 0.2810981712119246,
+      "z": 17.51941315800798
+    },
+    {
+      "ci.lower": 1.6777521961515205,
+      "ci.upper": 2.135397187255518,
+      "est": 1.8848602238306287,
+      "group": "Pasteur",
+      "lhs": "x3",
+      "pvalue": 0,
+      "se": 0.10936680648995248,
+      "z": 17.234298818113434
+    },
+    {
+      "ci.lower": 2.1567388924252646,
+      "ci.upper": 2.7436991320138895,
+      "est": 2.4134315169962397,
+      "group": "Pasteur",
+      "lhs": "x4",
+      "pvalue": 0,
+      "se": 0.13431347640976551,
+      "z": 17.968647536404372
+    },
+    {
+      "ci.lower": 2.8210116788840165,
+      "ci.upper": 3.5855827995885834,
+      "est": 3.1843128376455914,
+      "group": "Pasteur",
+      "lhs": "x5",
+      "pvalue": 0,
+      "se": 0.18313498331149733,
+      "z": 17.387791125791303
+    },
+    {
+      "ci.lower": 1.6964902011650749,
+      "ci.upper": 2.124595214525583,
+      "est": 1.9000755033972354,
+      "group": "Pasteur",
+      "lhs": "x6",
+      "pvalue": 0,
+      "se": 0.11316472703010905,
+      "z": 16.790351139111518
+    },
+    {
+      "ci.lower": 3.5285150704602866,
+      "ci.upper": 4.247568668631586,
+      "est": 3.855317201865403,
+      "group": "Pasteur",
+      "lhs": "x7",
+      "pvalue": 0,
+      "se": 0.18908786450158568,
+      "z": 20.389025028272357
+    },
+    {
+      "ci.lower": 5.130821796705993,
+      "ci.upper": 6.464403997866472,
+      "est": 5.770595110693871,
+      "group": "Pasteur",
+      "lhs": "x8",
+      "pvalue": 0,
+      "se": 0.32241611435519996,
+      "z": 17.897973624037014
+    },
+    {
+      "ci.lower": 4.918250765921455,
+      "ci.upper": 6.163250265840232,
+      "est": 5.515625431849781,
+      "group": "Pasteur",
+      "lhs": "x9",
+      "pvalue": 0,
+      "se": 0.29358834630155667,
+      "z": 18.786935862176406
+    },
+    {
+      "ci.lower": 3.8458233107780453,
+      "ci.upper": 4.82112368087805,
+      "est": 4.285978770893303,
+      "group": "Grant-White",
+      "lhs": "x1",
+      "pvalue": 0,
+      "se": 0.24773145214557393,
+      "z": 17.300906823792168
+    },
+    {
+      "ci.lower": 4.884735296073217,
+      "ci.upper": 6.435141630562034,
+      "est": 5.618100879728153,
+      "group": "Grant-White",
+      "lhs": "x2",
+      "pvalue": 0,
+      "se": 0.40442669124236313,
+      "z": 13.8915185406528
+    },
+    {
+      "ci.lower": 2.012089533686059,
+      "ci.upper": 2.4753443634983547,
+      "est": 2.173517424784765,
+      "group": "Grant-White",
+      "lhs": "x3",
+      "pvalue": 0,
+      "se": 0.11040678322046164,
+      "z": 19.686448254222373
+    },
+    {
+      "ci.lower": 2.2297411611085054,
+      "ci.upper": 2.9362646765917697,
+      "est": 2.5220398450269608,
+      "group": "Grant-White",
+      "lhs": "x4",
+      "pvalue": 0,
+      "se": 0.17240597923056158,
+      "z": 14.628494071276913
+    },
+    {
+      "ci.lower": 2.9541178336804,
+      "ci.upper": 3.823809468103641,
+      "est": 3.330467409719369,
+      "group": "Grant-White",
+      "lhs": "x5",
+      "pvalue": 0,
+      "se": 0.20720188765090872,
+      "z": 16.07353797534172
+    },
+    {
+      "ci.lower": 1.5528291378731616,
+      "ci.upper": 2.0134497348517257,
+      "est": 1.7631240404812052,
+      "group": "Grant-White",
+      "lhs": "x6",
+      "pvalue": 0,
+      "se": 0.11892705936468309,
+      "z": 14.825255496099379
+    },
+    {
+      "ci.lower": 3.581259526777211,
+      "ci.upper": 4.3780326984517375,
+      "est": 3.990570537165592,
+      "group": "Grant-White",
+      "lhs": "x7",
+      "pvalue": 0,
+      "se": 0.18669446545507176,
+      "z": 21.37487325850014
+    },
+    {
+      "ci.lower": 4.549365368678525,
+      "ci.upper": 6.304188208478813,
+      "est": 5.422042777135409,
+      "group": "Grant-White",
+      "lhs": "x8",
+      "pvalue": 0,
+      "se": 0.397325612554478,
+      "z": 13.646345983779193
+    },
+    {
+      "ci.lower": 4.597222355748636,
+      "ci.upper": 6.039920599785443,
+      "est": 5.368569454056476,
+      "group": "Grant-White",
+      "lhs": "x9",
+      "pvalue": 0,
+      "se": 0.34812236104923944,
+      "z": 15.421501330381734
+    }
+  ],
+  "footnotes": [],
+  "name": "estimates_Intercepts",
+  "overTitle": false,
+  "schema": {
+    "fields": [
+      {
+        "combine": true,
+        "name": "group",
+        "title": "Group",
+        "type": "string"
+      },
+      {
+        "combine": true,
+        "name": "lhs",
+        "title": "Indicator",
+        "type": "string"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "est",
+        "title": "Std. estimate",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "se",
+        "title": "Std. Error",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "z",
+        "title": "z-value",
+        "type": "number"
+      },
+      {
+        "format": "dp:3;p:.001",
+        "name": "pvalue",
+        "title": "p",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "ci.lower",
+        "overTitle": "95% Confidence Interval",
+        "title": "Lower",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "ci.upper",
+        "overTitle": "95% Confidence Interval",
+        "title": "Upper",
+        "type": "number"
+      }
+    ]
+  },
+  "status": "complete",
+  "title": "Intercepts"
+}

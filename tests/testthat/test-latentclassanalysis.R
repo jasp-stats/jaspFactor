@@ -27,62 +27,48 @@ set.seed(1)
 results <- jaspTools::runAnalysis("latentClassAnalysis", "test.csv", options, makeTests = FALSE)
 
 test_that("Model Fit table results match", {
-  table <- results[["results"]][["modelContainer"]][["collection"]][["modelContainer_fitTable"]][["data"]]
-  jaspTools::expect_equal_tables(table,
-                                 list(445.496130991918, 458.521981921859, 1, 10, 144.726991957046, -217.748065495959,
-                                      100, 316.295658806363, 344.952530852232, 2, 4, 3.52651977149818,
-                                      -147.147829403181, 100))
+  table <- results[["results"]][["modelContainer"]][["collection"]][["modelContainer_fitTable"]]
+  jaspTools::expect_snapshot_table(table, "model-fit")
 })
 
 test_that("Class Prevalences table results match", {
-  table <- results[["results"]][["modelContainer"]][["collection"]][["modelContainer_model_1"]][["collection"]][["modelContainer_model_1_prevalencesTable"]][["data"]]
-  jaspTools::expect_equal_tables(table,
-                                 list("Class 1", 1, 1, ""))
+  table <- results[["results"]][["modelContainer"]][["collection"]][["modelContainer_model_1"]][["collection"]][["modelContainer_model_1_prevalencesTable"]]
+  jaspTools::expect_snapshot_table(table, "class-prevalences")
 })
 
 test_that("facExperim table results match", {
-  table <- results[["results"]][["modelContainer"]][["collection"]][["modelContainer_model_1"]][["collection"]][["modelContainer_model_1_probsContainer"]][["collection"]][["modelContainer_model_1_probsContainer_facExperim"]][["data"]]
-  jaspTools::expect_equal_tables(table,
-                                 list(0.5, 0.5, "Class 1"))
+  table <- results[["results"]][["modelContainer"]][["collection"]][["modelContainer_model_1"]][["collection"]][["modelContainer_model_1_probsContainer"]][["collection"]][["modelContainer_model_1_probsContainer_facExperim"]]
+  jaspTools::expect_snapshot_table(table, "fac-experim")
 })
 
 test_that("facGender table results match", {
-  table <- results[["results"]][["modelContainer"]][["collection"]][["modelContainer_model_1"]][["collection"]][["modelContainer_model_1_probsContainer"]][["collection"]][["modelContainer_model_1_probsContainer_facGender"]][["data"]]
-  jaspTools::expect_equal_tables(table,
-                                 list(0.5, 0.5, "Class 1"))
+  table <- results[["results"]][["modelContainer"]][["collection"]][["modelContainer_model_1"]][["collection"]][["modelContainer_model_1_probsContainer"]][["collection"]][["modelContainer_model_1_probsContainer_facGender"]]
+  jaspTools::expect_snapshot_table(table, "fac-gender")
 })
 
 test_that("facOutlier table results match", {
-  table <- results[["results"]][["modelContainer"]][["collection"]][["modelContainer_model_1"]][["collection"]][["modelContainer_model_1_probsContainer"]][["collection"]][["modelContainer_model_1_probsContainer_facOutlier"]][["data"]]
-  jaspTools::expect_equal_tables(table,
-                                 list(0.49, 0.49, 0.01, 0.01, "Class 1"))
+  table <- results[["results"]][["modelContainer"]][["collection"]][["modelContainer_model_1"]][["collection"]][["modelContainer_model_1_probsContainer"]][["collection"]][["modelContainer_model_1_probsContainer_facOutlier"]]
+  jaspTools::expect_snapshot_table(table, "fac-outlier")
 })
 
 test_that("Class Prevalences table results match", {
-  table <- results[["results"]][["modelContainer"]][["collection"]][["modelContainer_model_2"]][["collection"]][["modelContainer_model_2_prevalencesTable"]][["data"]]
-  jaspTools::expect_equal_tables(table,
-                                 list("Class 1", 0.5, 0.5, 0.05, "Class 2", 0.5, 0.5, 0.05))
+  table <- results[["results"]][["modelContainer"]][["collection"]][["modelContainer_model_2"]][["collection"]][["modelContainer_model_2_prevalencesTable"]]
+  jaspTools::expect_snapshot_table(table, "class-prevalences-2")
 })
 
 test_that("facExperim table results match", {
-  table <- results[["results"]][["modelContainer"]][["collection"]][["modelContainer_model_2"]][["collection"]][["modelContainer_model_2_probsContainer"]][["collection"]][["modelContainer_model_2_probsContainer_facExperim"]][["data"]]
-  jaspTools::expect_equal_tables(table,
-                                 list(1, 4.12152819805418e-31, "Class 1", 8.51315024548873e-38, 1, "Class 2"
-                                 ))
+  table <- results[["results"]][["modelContainer"]][["collection"]][["modelContainer_model_2"]][["collection"]][["modelContainer_model_2_probsContainer"]][["collection"]][["modelContainer_model_2_probsContainer_facExperim"]]
+  jaspTools::expect_snapshot_table(table, "fac-experim-2")
 })
 
 test_that("facGender table results match", {
-  table <- results[["results"]][["modelContainer"]][["collection"]][["modelContainer_model_2"]][["collection"]][["modelContainer_model_2_probsContainer"]][["collection"]][["modelContainer_model_2_probsContainer_facGender"]][["data"]]
-  jaspTools::expect_equal_tables(table,
-                                 list(0.58, 0.42, "Class 1", 0.42, 0.58, "Class 2"))
+  table <- results[["results"]][["modelContainer"]][["collection"]][["modelContainer_model_2"]][["collection"]][["modelContainer_model_2_probsContainer"]][["collection"]][["modelContainer_model_2_probsContainer_facGender"]]
+  jaspTools::expect_snapshot_table(table, "fac-gender-2")
 })
 
 test_that("facOutlier table results match", {
-  table <- results[["results"]][["modelContainer"]][["collection"]][["modelContainer_model_2"]][["collection"]][["modelContainer_model_2_probsContainer"]][["collection"]][["modelContainer_model_2_probsContainer_facOutlier"]][["data"]]
-  jaspTools::expect_equal_tables(table,
-                                 list(0.98, 2.80225057927339e-31, 0.02, 1.3192776187808e-31, "Class 1",
-                                      2.86323976223379e-38, 0.98, 5.64991048325494e-38, 0.02, "Class 2"
-                                 ))
+  table <- results[["results"]][["modelContainer"]][["collection"]][["modelContainer_model_2"]][["collection"]][["modelContainer_model_2_probsContainer"]][["collection"]][["modelContainer_model_2_probsContainer_facOutlier"]]
+  jaspTools::expect_snapshot_table(table, "fac-outlier-2")
 })
 
 # with plotting
@@ -94,11 +80,8 @@ set.seed(1)
 results <- jaspTools::runAnalysis("latentClassAnalysis", "test.csv", options2, makeTests = FALSE)
 
 test_that("Model Fit table results match", {
-  table <- results[["results"]][["modelContainer"]][["collection"]][["modelContainer_fitTable"]][["data"]]
-  jaspTools::expect_equal_tables(table,
-                                 list(445.496130991918, 458.521981921859, 1, 10, 144.726991957046, -217.748065495959,
-                                      100, 316.295658806363, 344.952530852232, 2, 4, 3.52651977149818,
-                                      -147.147829403181, 100))
+  table <- results[["results"]][["modelContainer"]][["collection"]][["modelContainer_fitTable"]]
+  jaspTools::expect_snapshot_table(table, "model-fit-2")
 })
 
 test_that("Item-Response Probabilities plot matches", {
@@ -108,27 +91,23 @@ test_that("Item-Response Probabilities plot matches", {
 })
 
 test_that("Class Prevalences table results match", {
-  table <- results[["results"]][["modelContainer"]][["collection"]][["modelContainer_model_1"]][["collection"]][["modelContainer_model_1_prevalencesTable"]][["data"]]
-  jaspTools::expect_equal_tables(table,
-                                 list("Class 1", 1, 1, ""))
+  table <- results[["results"]][["modelContainer"]][["collection"]][["modelContainer_model_1"]][["collection"]][["modelContainer_model_1_prevalencesTable"]]
+  jaspTools::expect_snapshot_table(table, "class-prevalences-3")
 })
 
 test_that("facExperim table results match", {
-  table <- results[["results"]][["modelContainer"]][["collection"]][["modelContainer_model_1"]][["collection"]][["modelContainer_model_1_probsContainer"]][["collection"]][["modelContainer_model_1_probsContainer_facExperim"]][["data"]]
-  jaspTools::expect_equal_tables(table,
-                                 list(0.5, 0.5, "Class 1"))
+  table <- results[["results"]][["modelContainer"]][["collection"]][["modelContainer_model_1"]][["collection"]][["modelContainer_model_1_probsContainer"]][["collection"]][["modelContainer_model_1_probsContainer_facExperim"]]
+  jaspTools::expect_snapshot_table(table, "fac-experim-3")
 })
 
 test_that("facGender table results match", {
-  table <- results[["results"]][["modelContainer"]][["collection"]][["modelContainer_model_1"]][["collection"]][["modelContainer_model_1_probsContainer"]][["collection"]][["modelContainer_model_1_probsContainer_facGender"]][["data"]]
-  jaspTools::expect_equal_tables(table,
-                                 list(0.5, 0.5, "Class 1"))
+  table <- results[["results"]][["modelContainer"]][["collection"]][["modelContainer_model_1"]][["collection"]][["modelContainer_model_1_probsContainer"]][["collection"]][["modelContainer_model_1_probsContainer_facGender"]]
+  jaspTools::expect_snapshot_table(table, "fac-gender-3")
 })
 
 test_that("facOutlier table results match", {
-  table <- results[["results"]][["modelContainer"]][["collection"]][["modelContainer_model_1"]][["collection"]][["modelContainer_model_1_probsContainer"]][["collection"]][["modelContainer_model_1_probsContainer_facOutlier"]][["data"]]
-  jaspTools::expect_equal_tables(table,
-                                 list(0.49, 0.49, 0.01, 0.01, "Class 1"))
+  table <- results[["results"]][["modelContainer"]][["collection"]][["modelContainer_model_1"]][["collection"]][["modelContainer_model_1_probsContainer"]][["collection"]][["modelContainer_model_1_probsContainer_facOutlier"]]
+  jaspTools::expect_snapshot_table(table, "fac-outlier-3")
 })
 
 test_that("Item-Response Probabilities plot matches", {
@@ -138,28 +117,21 @@ test_that("Item-Response Probabilities plot matches", {
 })
 
 test_that("Class Prevalences table results match", {
-  table <- results[["results"]][["modelContainer"]][["collection"]][["modelContainer_model_2"]][["collection"]][["modelContainer_model_2_prevalencesTable"]][["data"]]
-  jaspTools::expect_equal_tables(table,
-                                 list("Class 1", 0.5, 0.5, 0.05, "Class 2", 0.5, 0.5, 0.05))
+  table <- results[["results"]][["modelContainer"]][["collection"]][["modelContainer_model_2"]][["collection"]][["modelContainer_model_2_prevalencesTable"]]
+  jaspTools::expect_snapshot_table(table, "class-prevalences-4")
 })
 
 test_that("facExperim table results match", {
-  table <- results[["results"]][["modelContainer"]][["collection"]][["modelContainer_model_2"]][["collection"]][["modelContainer_model_2_probsContainer"]][["collection"]][["modelContainer_model_2_probsContainer_facExperim"]][["data"]]
-  jaspTools::expect_equal_tables(table,
-                                 list(1, 4.12152819805418e-31, "Class 1", 8.51315024548873e-38, 1, "Class 2"
-                                 ))
+  table <- results[["results"]][["modelContainer"]][["collection"]][["modelContainer_model_2"]][["collection"]][["modelContainer_model_2_probsContainer"]][["collection"]][["modelContainer_model_2_probsContainer_facExperim"]]
+  jaspTools::expect_snapshot_table(table, "fac-experim-4")
 })
 
 test_that("facGender table results match", {
-  table <- results[["results"]][["modelContainer"]][["collection"]][["modelContainer_model_2"]][["collection"]][["modelContainer_model_2_probsContainer"]][["collection"]][["modelContainer_model_2_probsContainer_facGender"]][["data"]]
-  jaspTools::expect_equal_tables(table,
-                                 list(0.58, 0.42, "Class 1", 0.42, 0.58, "Class 2"))
+  table <- results[["results"]][["modelContainer"]][["collection"]][["modelContainer_model_2"]][["collection"]][["modelContainer_model_2_probsContainer"]][["collection"]][["modelContainer_model_2_probsContainer_facGender"]]
+  jaspTools::expect_snapshot_table(table, "fac-gender-4")
 })
 
 test_that("facOutlier table results match", {
-  table <- results[["results"]][["modelContainer"]][["collection"]][["modelContainer_model_2"]][["collection"]][["modelContainer_model_2_probsContainer"]][["collection"]][["modelContainer_model_2_probsContainer_facOutlier"]][["data"]]
-  jaspTools::expect_equal_tables(table,
-                                 list(0.98, 2.80225057927339e-31, 0.02, 1.3192776187808e-31, "Class 1",
-                                      2.86323976223379e-38, 0.98, 5.64991048325494e-38, 0.02, "Class 2"
-                                 ))
+  table <- results[["results"]][["modelContainer"]][["collection"]][["modelContainer_model_2"]][["collection"]][["modelContainer_model_2_probsContainer"]][["collection"]][["modelContainer_model_2_probsContainer_facOutlier"]]
+  jaspTools::expect_snapshot_table(table, "fac-outlier-4")
 })

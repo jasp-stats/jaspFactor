@@ -1,0 +1,41 @@
+{
+  "casesAcrossColumns": false,
+  "data": [
+    {
+      "Factor 1": 1,
+      "Factor 2": -0.0736228,
+      "col": "Factor 1"
+    },
+    {
+      "Factor 1": -0.0736228,
+      "Factor 2": 1,
+      "col": "Factor 2"
+    }
+  ],
+  "footnotes": [],
+  "name": "modelContainer_correlationTable",
+  "overTitle": false,
+  "schema": {
+    "fields": [
+      {
+        "name": "col",
+        "title": "",
+        "type": "string"
+      },
+      {
+        "format": "dp:3",
+        "name": "Factor 1",
+        "title": "Factor 1",
+        "type": "number"
+      },
+      {
+        "format": "dp:3",
+        "name": "Factor 2",
+        "title": "Factor 2",
+        "type": "number"
+      }
+    ]
+  },
+  "status": "complete",
+  "title": "Factor Correlations"
+}

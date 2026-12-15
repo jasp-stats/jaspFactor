@@ -1,0 +1,56 @@
+{
+  "casesAcrossColumns": false,
+  "data": [
+    {
+      "alpha": 0.6261171318849806,
+      "factor": "Factor 1",
+      "rel": 0.6120052305452273
+    },
+    {
+      "alpha": 0.8827069128757955,
+      "factor": "Factor 2",
+      "rel": 0.8850608915503341
+    },
+    {
+      "alpha": 0.6884550229850034,
+      "factor": "Factor 3",
+      "rel": 0.685841504108865
+    },
+    {
+      "alpha": 0.760488595824792,
+      "factor": "total",
+      "rel": 0.8596203120567311
+    },
+    {
+      "alpha": "",
+      "factor": "SecondOrder",
+      "rel": 0.5636619849823205
+    }
+  ],
+  "footnotes": [],
+  "name": "resRelTable",
+  "overTitle": false,
+  "schema": {
+    "fields": [
+      {
+        "name": "factor",
+        "title": "",
+        "type": "string"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "rel",
+        "title": "Coefficient ω",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "alpha",
+        "title": "Coefficient α",
+        "type": "number"
+      }
+    ]
+  },
+  "status": "complete",
+  "title": "Reliability"
+}

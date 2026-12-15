@@ -1,0 +1,84 @@
+{
+  "casesAcrossColumns": false,
+  "data": [
+    {
+      "c1": 0.5589504854896519,
+      "uni": 0.6875743547708825,
+      "var": "x1"
+    },
+    {
+      "c1": 0.30045377286727054,
+      "uni": 0.9097275303698226,
+      "var": "x2"
+    },
+    {
+      "c1": 0.3651593828034007,
+      "uni": 0.8666586251506394,
+      "var": "x3"
+    },
+    {
+      "c1": 0.7617461872302083,
+      "uni": 0.41974274624024055,
+      "var": "x4"
+    },
+    {
+      "c1": 0.7238094041286511,
+      "uni": 0.47609994649492693,
+      "var": "x5"
+    },
+    {
+      "c1": 0.7689966896014041,
+      "uni": 0.4086440913820818,
+      "var": "x6"
+    },
+    {
+      "c1": 0.2591033309678504,
+      "uni": 0.9328654638813646,
+      "var": "x7"
+    },
+    {
+      "c1": 0.3391405453755272,
+      "uni": 0.88498369048239,
+      "var": "x8"
+    },
+    {
+      "c1": 0.467453266437416,
+      "uni": 0.7814874436969901,
+      "var": "x9"
+    }
+  ],
+  "footnotes": [
+    {
+      "cols": null,
+      "myOrder": 0,
+      "rows": null,
+      "symbol": "<em>Note.<\/em>",
+      "text": "No rotation method applied."
+    }
+  ],
+  "name": "modelContainer_loadingsTable",
+  "overTitle": false,
+  "schema": {
+    "fields": [
+      {
+        "name": "var",
+        "title": "",
+        "type": "string"
+      },
+      {
+        "format": "dp:3",
+        "name": "c1",
+        "title": "Factor 1",
+        "type": "number"
+      },
+      {
+        "format": "dp:3",
+        "name": "uni",
+        "title": "Uniqueness",
+        "type": "number"
+      }
+    ]
+  },
+  "status": "complete",
+  "title": "Factor Loadings"
+}

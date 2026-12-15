@@ -1,0 +1,109 @@
+{
+  "casesAcrossColumns": false,
+  "data": [
+    {
+      "col1": "contcor1",
+      "value1": 1,
+      "value2": "",
+      "value3": "",
+      "value4": "",
+      "value5": "",
+      "value6": ""
+    },
+    {
+      "col1": "contcor2",
+      "value1": -0.6579848506457371,
+      "value2": 1,
+      "value3": "",
+      "value4": "",
+      "value5": "",
+      "value6": ""
+    },
+    {
+      "col1": "facFifty",
+      "value1": -0.07078977078881687,
+      "value2": 0.19971424893446002,
+      "value3": 1,
+      "value4": "",
+      "value5": "",
+      "value6": ""
+    },
+    {
+      "col1": "facFive",
+      "value1": -0.033388791958181716,
+      "value2": -0.05817605512847573,
+      "value3": -0.12970392153771862,
+      "value4": 1,
+      "value5": "",
+      "value6": ""
+    },
+    {
+      "col1": "contNormal",
+      "value1": -0.22387098718317797,
+      "value2": 0.13933976860563455,
+      "value3": 0.12668369067788385,
+      "value4": -0.13165135448039456,
+      "value5": 1,
+      "value6": ""
+    },
+    {
+      "col1": "debMiss1",
+      "value1": 0.17345946187078015,
+      "value2": -0.0731362735186655,
+      "value3": 0.0056741370405727605,
+      "value4": 0.14279798675417718,
+      "value5": -0.26988982715786014,
+      "value6": 1
+    }
+  ],
+  "footnotes": [],
+  "name": "modelContainer_antiMatrix",
+  "overTitle": false,
+  "schema": {
+    "fields": [
+      {
+        "name": "col1",
+        "title": "",
+        "type": "string"
+      },
+      {
+        "format": "dp:3",
+        "name": "value1",
+        "title": "contcor1",
+        "type": "number"
+      },
+      {
+        "format": "dp:3",
+        "name": "value2",
+        "title": "contcor2",
+        "type": "number"
+      },
+      {
+        "format": "dp:3",
+        "name": "value3",
+        "title": "facFifty",
+        "type": "number"
+      },
+      {
+        "format": "dp:3",
+        "name": "value4",
+        "title": "facFive",
+        "type": "number"
+      },
+      {
+        "format": "dp:3",
+        "name": "value5",
+        "title": "contNormal",
+        "type": "number"
+      },
+      {
+        "format": "dp:3",
+        "name": "value6",
+        "title": "debMiss1",
+        "type": "number"
+      }
+    ]
+  },
+  "status": "complete",
+  "title": "Anti-Image Correlation Matrix"
+}

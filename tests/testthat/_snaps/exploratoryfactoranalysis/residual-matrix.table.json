@@ -1,0 +1,131 @@
+{
+  "casesAcrossColumns": false,
+  "data": [
+    {
+      "col1": "contWide",
+      "value1": 0.9514323343718698,
+      "value2": 0.011237337168064451,
+      "value3": -0.004542958185664164,
+      "value4": -0.01487064491080408,
+      "value5": -0.005194283942172473,
+      "value6": -0.1252574433728733,
+      "value7": 0.020275526281908374
+    },
+    {
+      "col1": "contcor1",
+      "value1": 0.011237337168064479,
+      "value2": 0.5741371093095688,
+      "value3": 0.0047135099046021756,
+      "value4": 0.026333046650499098,
+      "value5": -0.012726335933360203,
+      "value6": 0.0028588059521955575,
+      "value7": 0.03821892725377886
+    },
+    {
+      "col1": "contcor2",
+      "value1": -0.004542958185664164,
+      "value2": 0.0047135099046020645,
+      "value3": -0.002557074701278639,
+      "value4": -0.017820307418403736,
+      "value5": 0.010820052028563065,
+      "value6": 0.017204784572189283,
+      "value7": -0.038754856150815045
+    },
+    {
+      "col1": "facFifty",
+      "value1": -0.01487064491080408,
+      "value2": 0.026333046650499126,
+      "value3": -0.017820307418403708,
+      "value4": 0.9531089052801707,
+      "value5": 0.014124529253955936,
+      "value6": -0.001766311060833704,
+      "value7": -0.06329603130756459
+    },
+    {
+      "col1": "contExpon",
+      "value1": -0.005194283942172473,
+      "value2": -0.012726335933360203,
+      "value3": 0.010820052028563065,
+      "value4": 0.014124529253955909,
+      "value5": 0.0042889203256781805,
+      "value6": 0.020155496032106007,
+      "value7": 0.0034775487619866374
+    },
+    {
+      "col1": "debCollin1",
+      "value1": -0.1252574433728733,
+      "value2": 0.0028588059521955575,
+      "value3": 0.017204784572189283,
+      "value4": -0.001766311060833704,
+      "value5": 0.020155496032106004,
+      "value6": 0.9981353873673946,
+      "value7": 0.008980314636654996
+    },
+    {
+      "col1": "debEqual1",
+      "value1": 0.020275526281908374,
+      "value2": 0.03821892725377885,
+      "value3": -0.038754856150815045,
+      "value4": -0.06329603130756459,
+      "value5": 0.003477548761986665,
+      "value6": 0.008980314636654996,
+      "value7": 0.9587517157016099
+    }
+  ],
+  "footnotes": [],
+  "name": "modelContainer_residualTable",
+  "overTitle": false,
+  "schema": {
+    "fields": [
+      {
+        "name": "col1",
+        "title": "",
+        "type": "string"
+      },
+      {
+        "format": "dp:3",
+        "name": "value1",
+        "title": "contWide",
+        "type": "number"
+      },
+      {
+        "format": "dp:3",
+        "name": "value2",
+        "title": "contcor1",
+        "type": "number"
+      },
+      {
+        "format": "dp:3",
+        "name": "value3",
+        "title": "contcor2",
+        "type": "number"
+      },
+      {
+        "format": "dp:3",
+        "name": "value4",
+        "title": "facFifty",
+        "type": "number"
+      },
+      {
+        "format": "dp:3",
+        "name": "value5",
+        "title": "contExpon",
+        "type": "number"
+      },
+      {
+        "format": "dp:3",
+        "name": "value6",
+        "title": "debCollin1",
+        "type": "number"
+      },
+      {
+        "format": "dp:3",
+        "name": "value7",
+        "title": "debEqual1",
+        "type": "number"
+      }
+    ]
+  },
+  "status": "complete",
+  "title": "Residual Matrix"
+}

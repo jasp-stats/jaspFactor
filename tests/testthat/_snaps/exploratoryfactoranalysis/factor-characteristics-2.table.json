@@ -1,0 +1,55 @@
+{
+  "casesAcrossColumns": false,
+  "data": [
+    {
+      "comp": "Factor 1",
+      "cumpU": 0.3141639988169327,
+      "propU": 0.3141639988169327,
+      "sslU": 2.827475989352394
+    },
+    {
+      "comp": "Factor 2",
+      "cumpU": 0.4491267115061945,
+      "propU": 0.13496271268926183,
+      "sslU": 1.2146644142033565
+    },
+    {
+      "comp": "Factor 3",
+      "cumpU": 0.5397380177274629,
+      "propU": 0.09061130622126838,
+      "sslU": 0.8155017559914154
+    }
+  ],
+  "footnotes": [],
+  "name": "modelContainer_eigenTable",
+  "overTitle": false,
+  "schema": {
+    "fields": [
+      {
+        "name": "comp",
+        "title": "",
+        "type": "string"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "sslU",
+        "title": "SumSq. Loadings",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "propU",
+        "title": "Proportion var.",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "cumpU",
+        "title": "Cumulative",
+        "type": "number"
+      }
+    ]
+  },
+  "status": "complete",
+  "title": "Factor Characteristics"
+}

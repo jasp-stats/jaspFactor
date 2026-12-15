@@ -1,0 +1,85 @@
+{
+  "casesAcrossColumns": false,
+  "data": [
+    {
+      "alpha": 0.527339710939714,
+      "factor": "Factor 1",
+      "group": "1",
+      "rel": 0.5104923805609646
+    },
+    {
+      "alpha": 0.8331853747029341,
+      "factor": "Factor 2",
+      "group": "1",
+      "rel": 0.8371184105613021
+    },
+    {
+      "alpha": 0.6211282866223635,
+      "factor": "Factor 3",
+      "group": "1",
+      "rel": 0.6719156736459486
+    },
+    {
+      "alpha": 0.6752613783122521,
+      "factor": "total",
+      "group": "1",
+      "rel": 0.7951370220374664
+    },
+    {
+      "alpha": 0.5740381758238648,
+      "factor": "Factor 1",
+      "group": "2",
+      "rel": 0.5874198634422421
+    },
+    {
+      "alpha": 0.8741717364381727,
+      "factor": "Factor 2",
+      "group": "2",
+      "rel": 0.8848086613815067
+    },
+    {
+      "alpha": 0.645593775088001,
+      "factor": "Factor 3",
+      "group": "2",
+      "rel": 0.6681169426692731
+    },
+    {
+      "alpha": 0.7721092812298034,
+      "factor": "total",
+      "group": "2",
+      "rel": 0.8540327454607071
+    }
+  ],
+  "footnotes": [],
+  "name": "resRelTable",
+  "overTitle": false,
+  "schema": {
+    "fields": [
+      {
+        "combine": true,
+        "name": "group",
+        "title": "Group",
+        "type": "string"
+      },
+      {
+        "name": "factor",
+        "title": "",
+        "type": "string"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "rel",
+        "title": "Coefficient ω",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "alpha",
+        "title": "Coefficient α",
+        "type": "number"
+      }
+    ]
+  },
+  "status": "complete",
+  "title": "Reliability"
+}

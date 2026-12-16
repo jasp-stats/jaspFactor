@@ -3,18 +3,10 @@ context("Library: Mental Ability")
 # This test file was auto-generated from a JASP example file.
 # The JASP file is stored in inst/examples/.
 
-libraryExamplePath <- function(filename) {
-  path <- testthat::test_path("..", "..", "inst", "examples", filename)
-  if (file.exists(path))
-    return(path)
-
-  system.file("examples", filename, package = "jaspFactor", mustWork = TRUE)
-}
-
 test_that("confirmatoryFactorAnalysis results match", {
 
   # Load from JASP example file
-  jaspFile <- libraryExamplePath("Mental Ability.jasp")
+  jaspFile <- jaspTools::examplePath("Mental Ability.jasp", source = "library")
   opts <- jaspTools::analysisOptions(jaspFile)
   dataset <- jaspTools::extractDatasetFromJASPFile(jaspFile)
 

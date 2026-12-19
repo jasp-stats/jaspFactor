@@ -135,3 +135,30 @@ test_that("facOutlier table results match", {
   table <- results[["results"]][["modelContainer"]][["collection"]][["modelContainer_model_2"]][["collection"]][["modelContainer_model_2_probsContainer"]][["collection"]][["modelContainer_model_2_probsContainer_facOutlier"]]
   jaspTools::expect_snapshot_table(table, "fac-outlier-4")
 })
+
+test_that("Modal proportions sum to 1 with missing data under include and listwise", {
+  set.seed(1)
+  df <- data.frame(
+    a = factor(sample(1:2, 50, replace = TRUE)),
+    b = factor(sample(1:2, 50, replace = TRUE)),
+    c = factor(sample(1:2, 50, replace = TRUE))
+  )
+  df$a[1:10] <- NA
+
+  opts <- defaultOptions
+  opts$indicators <- c("a", "b", "c")
+  opts$numberOfClasses <- 2
+
+  for (action in c("include", "listwise")) {
+    opts$naAction <- action
+    set.seed(1)
+    res <- jaspTools::runAnalysis("latentClassAnalysis", df, opts, makeTests = FALSE)
+    for (k in 1:2) {
+      key <- paste0("modelContainer_model_", k)
+      tab <- res[["results"]][["modelContainer"]][["collection"]][[key]][["collection"]][[paste0(key, "_prevalencesTable")]][["data"]]
+      mp <- vapply(tab, `[[`, numeric(1), "modalProportion")
+      expect_true(all(mp >= 0 & mp <= 1))
+      expect_equal(sum(mp), 1, tolerance = 1e-12)
+    }
+  }
+})

@@ -167,7 +167,8 @@ latentClassAnalysisInternal <- function(jaspResults, dataset, options, ...) {
   t[["class"]]           <- gettextf("Class %d", seq_len(nclass))
   t[["proportion"]]      <- fit$P
   t[["se"]]              <- if (is.null(fit$P.se)) rep(NA_real_, nclass) else fit$P.se
-  t[["modalProportion"]] <- tabulate(fit$predclass, nbins = nclass) / fit$Nobs
+  modalCounts            <- tabulate(fit$predclass, nbins = nclass)
+  t[["modalProportion"]] <- modalCounts / sum(modalCounts)
 }
 
 

@@ -28,6 +28,7 @@
 * EFA, PCA, CFA, LCA: several option names were changed to follow the JASP option naming guide (e.g. `addScoresToData` is now `scoreSavedToData`, `ave` is now `averageVarianceExtracted`). Old JASP files are upgraded automatically; R and syntax-mode scripts need the new names ([PR #382](https://github.com/jasp-stats/jaspFactor/pull/382)).
 
 ## Fixed
+* LCA: with missing values set to Include, modal proportions in the Class Prevalences table were divided by the complete-case count (`fit$Nobs`) instead of the number of classified observations, so proportions could exceed 1 and sum above 1.
 * PCA: components are labelled RC with any rotation (also varimax) and PC without rotation or with a single component, consistently in the loadings and structure tables and the path diagram ([PR #388](https://github.com/jasp-stats/jaspFactor/pull/388)).
 * EFA: the path diagram labels factors F1, F2, … instead of PC/RC, and draws the factor correlations (Phi) shown in the Factor Correlations table, so no correlations with an orthogonal rotation. Previously it drew the correlations of the estimated factor scores, which differ from Phi and are nonzero even for orthogonal rotations ([PR #388](https://github.com/jasp-stats/jaspFactor/pull/388)).
 * EFA, PCA: the residual loops in the path diagram showed the uniqueness of another variable ([PR #388](https://github.com/jasp-stats/jaspFactor/pull/388)).

@@ -1,7 +1,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: jaspFactor 0.15.0\n"
-"POT-Creation-Date: 2026-12-05 03:32\n"
+"POT-Creation-Date: 2026-12-19 03:28\n"
 "PO-Revision-Date: 2026-12-03 04:51+0000\n"
 "Last-Translator: 陳正昌 <chencc99@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Chinese (Traditional Han script) <https://hosted.weblate.org/"
@@ -866,6 +866,12 @@ msgstr "平行分析係以模擬特徵值的 %s 進行比較。"
 
 msgid "Eigenvalue criterion based on %s eigenvalues."
 msgstr "基於 %s 個特徵值的特徵值準則。"
+
+msgid ""
+"Polychoric/tetrachoric correlations require ordinal or nominal variables. No "
+"variable is ordinal or nominal, so all results are based on Pearson "
+"correlations."
+msgstr ""
 
 msgid "Real data component eigenvalues"
 msgstr "實際資料的成分特徵值"

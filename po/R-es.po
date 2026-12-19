@@ -1,7 +1,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: JASP 0.9.2\n"
-"POT-Creation-Date: 2026-12-05 03:32\n"
+"POT-Creation-Date: 2026-12-19 03:28\n"
 "PO-Revision-Date: 2026-08-10 14:03+0000\n"
 "Last-Translator: ecadrian <ecadrian@hotmail.com>\n"
 "Language-Team: Spanish <https://hosted.weblate.org/projects/jasp/jaspfactor-"
@@ -859,6 +859,12 @@ msgid "Parallel analysis compares against the %s of the simulated eigenvalues."
 msgstr ""
 
 msgid "Eigenvalue criterion based on %s eigenvalues."
+msgstr ""
+
+msgid ""
+"Polychoric/tetrachoric correlations require ordinal or nominal variables. No "
+"variable is ordinal or nominal, so all results are based on Pearson "
+"correlations."
 msgstr ""
 
 msgid "Real data component eigenvalues"

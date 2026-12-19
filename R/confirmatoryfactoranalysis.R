@@ -316,7 +316,7 @@ confirmatoryFactorAnalysisInternal <- function(jaspResults, dataset, options, ..
 
   # Quit analysis on error
   if (inherits(cfaResult[["lav"]], "try-error")) {
-    if (!options[["estimator"]] %in% c("default", "ML") && options[["naAction"]] == "fiml") {
+    if (!tolower(options[["estimator"]]) %in% c("default", "ml", "mlr", "mlf") && options[["naAction"]] == "fiml") {
       jaspBase:::.quitAnalysis(gettext("FIML missing data handling only available with ML-type estimators"))
     }
 

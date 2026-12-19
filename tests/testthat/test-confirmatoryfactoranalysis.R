@@ -624,3 +624,35 @@ test_that("Chi-square test table results match", {
   table <- results[["results"]][["maincontainer"]][["collection"]][["maincontainer_cfatab"]]
   jaspTools::expect_snapshot_table(table, cfaSnapshotName("chi-square-test-3"))
 })
+
+test_that("FIML error guard accepts lowercase and uppercase FIML-capable ML estimators", {
+  hs <- read.csv(testthat::test_path("holzingerswineford.csv"))
+  hsMissing <- hs
+  hsMissing$x1[hsMissing$school == "Pasteur"] <- NA_real_
+
+  opts <- jaspTools::analysisOptions("confirmatoryFactorAnalysis")
+  opts$factors <- list(
+    list(indicators = list(value = list("x1", "x2", "x3"), types = rep("scale", 3)), name = "Factor1", title = "Factor 1"),
+    list(indicators = list(value = list("x4", "x5", "x6"), types = rep("scale", 3)), name = "Factor2", title = "Factor 2")
+  )
+  opts$group <- "school"
+  opts$naAction <- "fiml"
+  opts$packageMimiced <- "lavaan"
+
+  for (est in c("default", "ml", "ML", "mlr", "mlf")) {
+    opts$estimator <- est
+    res <- jaspTools::runAnalysis("confirmatoryFactorAnalysis", hsMissing, opts, makeTests = FALSE)
+    expect_equal(res[["status"]], "validationError")
+    err <- res[["results"]][["errorMessage"]]
+    expect_false(grepl("FIML missing data handling only available", err))
+    expect_match(err, "The model could not be estimated")
+  }
+
+  hsSimple <- hs
+  hsSimple$x1[1:10] <- NA_real_
+  opts$group <- ""
+  opts$estimator <- "mlm"
+  resMlm <- jaspTools::runAnalysis("confirmatoryFactorAnalysis", hsSimple, opts, makeTests = FALSE)
+  expect_equal(resMlm[["status"]], "validationError")
+  expect_match(resMlm[["results"]][["errorMessage"]], "FIML missing data handling only available")
+})

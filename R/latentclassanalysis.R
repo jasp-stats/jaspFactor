@@ -41,6 +41,15 @@ latentClassAnalysisInternal <- function(jaspResults, dataset, options, ...) {
 }
 
 
+.lcaIncludedRows <- function(dataset, options) {
+  items <- dataset[, options[["indicators"]], drop = FALSE]
+  if (options[["naAction"]] == "listwise")
+    return(complete.cases(items))
+
+  # A respondent who skipped the entire block cannot be classified.
+  rowSums(!is.na(items)) > 0
+}
+
 .lcaComputeResults <- function(modelContainer, dataset, options, ready) {
   if (!is.null(modelContainer[["model"]])) return()
 
@@ -50,11 +59,17 @@ latentClassAnalysisInternal <- function(jaspResults, dataset, options, ...) {
 
   if (!ready) return()
 
+  included <- .lcaIncludedRows(dataset, options)
+  if (!any(included))
+    .quitAnalysis(gettext("No observations remain. Check the indicators and missing value settings."))
+
   indicators <- options[["indicators"]]
   lcaData    <- as.data.frame(lapply(
     dataset[, indicators, drop = FALSE],
     function(x) as.integer(droplevels(as.factor(x)))
   ))
+
+  lcaData <- lcaData[included, , drop = FALSE]
 
   f <- as.formula(paste0("cbind(", paste(indicators, collapse = ", "), ") ~ 1"))
 
@@ -111,7 +126,7 @@ latentClassAnalysisInternal <- function(jaspResults, dataset, options, ...) {
       llik    = fit$llik,
       gsq     = fit$Gsq,
       df      = fit$resid.df,
-      nobs    = fit$Nobs
+      nobs    = fit$N
     )
   }))
   t$setData(df)
@@ -382,12 +397,8 @@ latentClassAnalysisInternal <- function(jaspResults, dataset, options, ...) {
   fit <- fits[[k]]
   if (jaspBase::isTryError(fit)) return()
 
-  indicators <- options[["indicators"]]
-  n          <- nrow(dataset)
-  complete   <- if (options[["naAction"]] == "listwise")
-    complete.cases(dataset[, indicators, drop = FALSE])
-  else
-    rep(TRUE, n)
+  n        <- nrow(dataset)
+  included <- .lcaIncludedRows(dataset, options)
 
   if (wantProbs) {
     prefix    <- options[["classProbabilitySavedToDataPrefix"]]
@@ -398,7 +409,7 @@ latentClassAnalysisInternal <- function(jaspResults, dataset, options, ...) {
         .quitAnalysis(gettextf("Column '%s' already exists in the dataset.", colName))
       col             <- jaspBase::createJaspColumn(colName)
       vals            <- rep(NA_real_, n)
-      vals[complete]  <- posterior[, j]
+      vals[included]  <- posterior[, j]
       col$setScale(vals)
       container[[colName]] <- col
     }
@@ -410,7 +421,7 @@ latentClassAnalysisInternal <- function(jaspResults, dataset, options, ...) {
       .quitAnalysis(gettextf("Column '%s' already exists in the dataset.", colName))
     col            <- jaspBase::createJaspColumn(colName)
     vals           <- rep(NA_character_, n)
-    vals[complete] <- paste0("Class ", fit$predclass)
+    vals[included] <- paste0("Class ", fit$predclass)
     col$setNominal(vals)
     container[[colName]] <- col
   }

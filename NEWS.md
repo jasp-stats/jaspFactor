@@ -28,6 +28,9 @@
 * EFA, PCA, CFA, LCA: several option names were changed to follow the JASP option naming guide (e.g. `addScoresToData` is now `scoreSavedToData`, `ave` is now `averageVarianceExtracted`). Old JASP files are upgraded automatically; R and syntax-mode scripts need the new names ([PR #382](https://github.com/jasp-stats/jaspFactor/pull/382)).
 
 ## Fixed
+* Multi-group CFA now saves each factor score on the participant's original row. Earlier versions could assign scores to other participants or repeat them across groups. Recompute saved scores before using them in further analyses.
+* Latent Class Analysis now excludes participants who skipped every selected indicator from estimation and leaves their saved probabilities and classifications missing. Previously these rows could distort class proportions and model fit.
+* The Model Fit table in Latent Class Analysis now reports the number of participants used for estimation, including partial responses when missing values are set to Include.
 * LCA: with missing values set to Include, modal proportions in the Class Prevalences table were divided by the complete-case count (`fit$Nobs`) instead of the number of classified observations, so proportions could exceed 1 and sum above 1.
 * CFA: when estimation failed with FIML missing data handling and an explicit lowercase estimator (`ml`, `mlr`, `mlf`), the error handler falsely reported that FIML is only available with ML-type estimators instead of showing the underlying lavaan error.
 * PCA: components are labelled RC with any rotation (also varimax) and PC without rotation or with a single component, consistently in the loadings and structure tables and the path diagram ([PR #388](https://github.com/jasp-stats/jaspFactor/pull/388)).

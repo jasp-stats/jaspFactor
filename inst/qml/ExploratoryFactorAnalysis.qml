@@ -78,6 +78,7 @@ Form
 		pca: false
 		dataRaw: dataType.value == "raw"
 		oblique: analysisOptionsSection.oblique
+		pairwise: analysisOptionsSection.pairwise
 		factorCount: numberOfFactors.value
 		variablesCount: variables.count
 

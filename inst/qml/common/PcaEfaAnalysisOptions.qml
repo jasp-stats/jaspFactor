@@ -27,6 +27,7 @@ Section
 	property bool dataRaw: true
 	property bool nonScale: false
 	property bool oblique: rotationMethod.value === "oblique"
+	property bool pairwise: naAction.value === "pairwise"
 
 	id: analysisoptions
 	title: qsTr("Analysis Options")
@@ -111,6 +112,7 @@ Section
 
 	RadioButtonGroup
 	{
+		id: naAction
 		name: "naAction"
 		title: qsTr("Missing Values")
 		info: qsTr("Select how to handle missing values.")

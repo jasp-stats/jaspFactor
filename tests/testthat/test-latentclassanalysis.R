@@ -135,3 +135,34 @@ test_that("facOutlier table results match", {
   table <- results[["results"]][["modelContainer"]][["collection"]][["modelContainer_model_2"]][["collection"]][["modelContainer_model_2_probsContainer"]][["collection"]][["modelContainer_model_2_probsContainer_facOutlier"]]
   jaspTools::expect_snapshot_table(table, "fac-outlier-4")
 })
+
+test_that("Modal proportions sum to 1 with missing data under include and listwise", {
+  # Two equally common classes with response probabilities 0.2 and 0.8
+  # give 65 of each unanimous pattern and 20 of each mixed pattern.
+  patterns <- expand.grid(a = 1:2, b = 1:2, c = 1:2)
+  df <- patterns[rep(1:8, c(65, rep(20, 6), 65)), ]
+  df[] <- lapply(df, factor)
+  df$a[seq(5, nrow(df), by = 5)] <- NA
+
+  opts <- defaultOptions
+  opts$indicators <- c("a", "b", "c")
+  opts$numberOfClasses <- 2
+  opts$setSeed <- TRUE
+
+  for (action in c("include", "listwise")) {
+    opts$naAction <- action
+    res <- jaspTools::runAnalysis("latentClassAnalysis", df, opts, makeTests = FALSE)
+    expect_equal(res$status, "complete")
+    tables <- res$results$modelContainer$collection
+    expectedN <- if (action == "include") 250 else 200
+    for (k in 1:2) {
+      expect_equal(tables$modelContainer_fitTable$data[[k]]$nobs, expectedN)
+      key <- paste0("modelContainer_model_", k)
+      tab <- tables[[key]]$collection[[paste0(key, "_prevalencesTable")]]$data
+      expect_length(tab, k)
+      mp <- vapply(tab, `[[`, numeric(1), "modalProportion")
+      expect_true(all(mp >= 0 & mp <= 1))
+      expect_equal(sum(mp), 1, tolerance = 1e-12)
+    }
+  }
+})

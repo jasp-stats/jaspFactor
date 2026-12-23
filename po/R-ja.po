@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: R 3.6.1\n"
 "Report-Msgid-Bugs-To: github.com/jasp-stats/jasp-issues/issues\n"
-"POT-Creation-Date: 2026-12-05 03:32\n"
+"POT-Creation-Date: 2026-12-19 03:28\n"
 "PO-Revision-Date: 2026-11-28 18:16+0000\n"
 "Last-Translator: Koji Kosugi <kosugitti@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Japanese <https://hosted.weblate.org/projects/jasp/jaspfactor-"
@@ -899,6 +899,12 @@ msgstr "平行分析では、シミュレーションによる固有値の%sと�
 
 msgid "Eigenvalue criterion based on %s eigenvalues."
 msgstr "%sの固有値に基づく固有値基準です。"
+
+msgid ""
+"Polychoric/tetrachoric correlations require ordinal or nominal variables. No "
+"variable is ordinal or nominal, so all results are based on Pearson "
+"correlations."
+msgstr ""
 
 msgid "Real data component eigenvalues"
 msgstr "実データ成分の固有値"

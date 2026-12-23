@@ -316,7 +316,7 @@ confirmatoryFactorAnalysisInternal <- function(jaspResults, dataset, options, ..
 
   # Quit analysis on error
   if (inherits(cfaResult[["lav"]], "try-error")) {
-    if (!options[["estimator"]] %in% c("default", "ML") && options[["naAction"]] == "fiml") {
+    if (!tolower(options[["estimator"]]) %in% c("default", "ml", "mlr", "mlf") && options[["naAction"]] == "fiml") {
       jaspBase:::.quitAnalysis(gettext("FIML missing data handling only available with ML-type estimators"))
     }
 
@@ -1683,6 +1683,22 @@ confirmatoryFactorAnalysisInternal <- function(jaspResults, dataset, options, ..
   return(list(omega = fill(omega), alpha = fill(alpha)))
 }
 
+.cfaScoreColumns <- function(fit, n) {
+  # lavPredict returns rows in model order within each group, including after case deletion.
+  scores <- lavaan::lavPredict(fit)
+  cases  <- lavaan::lavInspect(fit, "case.idx")
+  if (is.matrix(scores)) {
+    scores <- list(scores)
+    cases  <- list(cases)
+  }
+
+  Map(function(groupScores, rows) {
+    aligned <- matrix(NA_real_, nrow = n, ncol = ncol(groupScores))
+    aligned[rows, ] <- groupScores
+    aligned
+  }, scores, cases)
+}
+
 .cfaAddScoresToData <- function(jaspResults, options, cfaResult, dataset) {
 
   if (!is.null(jaspResults[["addedScoresContainer"]]) ||
@@ -1699,7 +1715,7 @@ confirmatoryFactorAnalysisInternal <- function(jaspResults, dataset, options, ..
                                                                                      "naAction", "factors",
                                                                                      "secondOrder"))
 
-  scores <- lavaan::lavPredict(cfaResult[["lav"]])
+  scores <- .cfaScoreColumns(cfaResult[["lav"]], nrow(dataset))
   facNames <- cfaResult[["spec"]]$latents
   facNames <- .translateFactorNames(facNames, options)
   if (length(options$secondOrder) > 0)
@@ -1710,7 +1726,6 @@ confirmatoryFactorAnalysisInternal <- function(jaspResults, dataset, options, ..
     colNamesR <- paste0(rep(groupLabs, each = ncol(scores[[1]])), "_", options[["factorScoreSavedToDataPrefix"]], "_", facNames)
   } else {
     colNamesR <- paste0(options[["factorScoreSavedToDataPrefix"]], "_", facNames)
-    scores <- list(scores)
   }
 
   z <- 1
@@ -1718,22 +1733,12 @@ confirmatoryFactorAnalysisInternal <- function(jaspResults, dataset, options, ..
     for (ii in seq_len(ncol(scores[[ll]]))) {
 
       colNameR <- colNamesR[z]
-      scoresTmp <- scores[[ll]]
       if (jaspBase:::columnExists(colNameR) && !jaspBase:::columnIsMine(colNameR)) {
         .quitAnalysis(gettextf("Column name %s already exists in the dataset", colNameR))
       }
 
       container[[colNameR]] <- jaspBase::createJaspColumn(colNameR)
-      if (options[["naAction"]] != "listwise") {
-        container[[colNameR]]$setScale(scoresTmp[, ii])
-      } else { # for listwise we need to identify the complete cases
-        # so we need to temporarily load the raw data with the NAs
-        dataTmp <- dataset
-        scoresTmpTmp <- rep(NA, nrow(dataTmp))
-        scoresTmpTmp[complete.cases(dataTmp)] <- scoresTmp[, ii]
-        container[[colNameR]]$setScale(scoresTmpTmp)
-
-      }
+      container[[colNameR]]$setScale(scores[[ll]][, ii])
       z <- z + 1
 
     }
@@ -1743,7 +1748,7 @@ confirmatoryFactorAnalysisInternal <- function(jaspResults, dataset, options, ..
 
   # check if there are previous colNames that are not needed anymore and delete the cols
   oldNames <- jaspResults[["createdColumnNames"]][["object"]]
-  newNames <- colNamesR[1:z]
+  newNames <- colNamesR
   if (!is.null(oldNames)) {
     noMatch <- which(!(oldNames %in% newNames))
     if (length(noMatch) > 0) {

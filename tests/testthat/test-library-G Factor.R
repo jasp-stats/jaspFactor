@@ -3,18 +3,10 @@ context("Library: G Factor")
 # This test file was auto-generated from a JASP example file.
 # The JASP file is stored in inst/examples/.
 
-libraryExamplePath <- function(filename) {
-  path <- testthat::test_path("..", "..", "inst", "examples", filename)
-  if (file.exists(path))
-    return(path)
-
-  system.file("examples", filename, package = "jaspFactor", mustWork = TRUE)
-}
-
 test_that("exploratoryFactorAnalysis (analysis 2) results match", {
 
   # Load from JASP example file
-  jaspFile <- libraryExamplePath("G Factor.jasp")
+  jaspFile <- jaspTools::examplePath("G Factor.jasp", source = "library")
   opts <- jaspTools::analysisOptions(jaspFile)[[2]]
   dataset <- jaspTools::extractDatasetFromJASPFile(jaspFile)
 
@@ -54,7 +46,7 @@ test_that("exploratoryFactorAnalysis (analysis 2) results match", {
 test_that("principalComponentAnalysis (analysis 3) results match", {
 
   # Load from JASP example file
-  jaspFile <- libraryExamplePath("G Factor.jasp")
+  jaspFile <- jaspTools::examplePath("G Factor.jasp", source = "library")
   opts <- jaspTools::analysisOptions(jaspFile)[[3]]
   dataset <- jaspTools::extractDatasetFromJASPFile(jaspFile)
 

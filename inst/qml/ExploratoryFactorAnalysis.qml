@@ -58,6 +58,7 @@ Form
 
 	IntegerField
 	{
+		id:				numberOfFactors
 		name:			"manualNumberOfFactors"
 		label:			qsTr("Number of factors")
 		defaultValue:	1
@@ -77,6 +78,7 @@ Form
 		pca: false
 		dataRaw: dataType.value == "raw"
 		oblique: analysisOptionsSection.oblique
+		factorCount: numberOfFactors.value
 		variablesCount: variables.count
 
 	}

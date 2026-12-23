@@ -588,13 +588,18 @@ test_that("The Schmid-Leiman tables are filled", {
   expect_null(container[["modelContainer_schmidLeimanTable"]][["error"]])
 })
 
-test_that("The Schmid-Leiman transformation gives a clear error with fewer than three factors", {
-  options$manualNumberOfFactors <- 2
-  set.seed(1)
-  results <- runAnalysis("exploratoryFactorAnalysis", "holzingerswineford.csv", options, view = FALSE, makeTests = FALSE)
-  expect_identical(results[["status"]], "complete")
-  tableError <- results[["results"]][["modelContainer"]][["collection"]][["modelContainer_schmidLeimanTable"]][["error"]][["errorMessage"]]
-  expect_match(tableError, "at least three factors")
+test_that("The Schmid-Leiman tables are not made with fewer than three factors or an orthogonal rotation", {
+  # the checkbox is disabled in these cases, but the option may still be TRUE
+  notApplicable <- list(list(manualNumberOfFactors = 2), list(rotationMethod = "orthogonal"))
+  for (change in notApplicable) {
+    set.seed(1)
+    results <- runAnalysis("exploratoryFactorAnalysis", "holzingerswineford.csv", utils::modifyList(options, change), view = FALSE, makeTests = FALSE)
+    expect_identical(results[["status"]], "complete", label = names(change))
+    container <- results[["results"]][["modelContainer"]][["collection"]]
+    expect_false(is.null(container[["modelContainer_loadingsTable"]]), label = names(change))
+    expect_null(container[["modelContainer_schmidLeimanTable"]], label = names(change))
+    expect_null(container[["modelContainer_schmidLeimanGeneralTable"]], label = names(change))
+  }
 })
 
 # Mahalanobis outliers (jasp-issues#4621)

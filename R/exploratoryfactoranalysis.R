@@ -596,6 +596,8 @@ exploratoryFactorAnalysisInternal <- function(jaspResults, dataset, options, ...
 
 .efaSchmidLeimanTables <- function(modelContainer, dataset, options, ready) {
   if (!isTRUE(options[["schmidLeimanTransformation"]]) || !is.null(modelContainer[["schmidLeimanTable"]])) return()
+  # only for oblique rotations with at least three factors (the checkbox is disabled otherwise, but may still be TRUE)
+  if (options[["rotationMethod"]] != "oblique" || options[["manualNumberOfFactors"]] < 3) return()
 
   schmidTable <- createJaspTable(gettext("Schmid-Leiman Solution"))
   schmidTable$dependOn("schmidLeimanTransformation")

@@ -1,7 +1,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: jaspFactor 0.15.0\n"
-"POT-Creation-Date: 2026-12-19 03:28\n"
+"POT-Creation-Date: 2026-12-26 03:30\n"
 "PO-Revision-Date: 2026-12-20 09:08+0000\n"
 "Last-Translator: 陳正昌 <chencc99@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Chinese (Traditional Han script) <https://hosted.weblate.org/"
@@ -635,6 +635,52 @@ msgid ""
 "statistic for kurtosis standard normal."
 msgstr "偏態統計量被假定為卡方分配，而峰度統計量則被假定為標準常態分配。"
 
+msgid "The Mahalanobis distances need raw data."
+msgstr ""
+
+msgid ""
+"There are not enough cases without missing values to compute the Mahalanobis "
+"distances."
+msgstr ""
+
+msgid ""
+"The Mahalanobis distances could not be computed, probably because the "
+"variables are linearly dependent. Internal error message: %s"
+msgstr ""
+
+msgid "Multivariate Outliers (Mahalanobis Distance)"
+msgstr ""
+
+msgid ""
+"Cases that are multivariate outliers: the Mahalanobis distance (D²) of the "
+"case to the centre of the variables, and its p-value from a chi-square "
+"distribution with as many degrees of freedom as there are variables."
+msgstr ""
+
+msgid "Case"
+msgstr ""
+
+msgid ""
+"The Mahalanobis distances are based on the %1$i cases without missing values "
+"(of %2$i cases)."
+msgstr ""
+
+msgid "There are no multivariate outliers."
+msgstr ""
+
+msgid "Mahalanobis Distance Q-Q Plot"
+msgstr ""
+
+#, fuzzy
+msgid "The plot could not be made. Internal error message: %s"
+msgstr ""
+"無法繪製陡坡圖. \n"
+"內部錯誤訊息: %s"
+
+#, fuzzy
+msgid "Chi-square quantiles"
+msgstr "卡方檢定"
+
 msgid "Anti-Image Correlation Matrix"
 msgstr "反映像相關矩陣"
 
@@ -656,6 +702,9 @@ msgstr "因素負荷量"
 msgid "Factor %i"
 msgstr "因素 %i"
 
+msgid "Communality"
+msgstr ""
+
 msgid "Uniqueness"
 msgstr "獨特性"
 
@@ -668,11 +717,69 @@ msgstr "未套用旋轉，因為只有一個因素。"
 msgid "Applied rotation method is %1$s."
 msgstr "轉軸法為 %1$s。"
 
+#, fuzzy
+msgid ""
+"The analysis is based on the covariance matrix, so the loadings are in the "
+"units of the variables, and the communalities and uniquenesses in squared "
+"units."
+msgstr "基於共變數矩陣：這些數值是變數與成分之間的共變數，而非相關係數。"
+
 msgid "Factor Loadings (Structure Matrix)"
 msgstr "因素負荷量(結構矩陣)"
 
+msgid "The Schmid-Leiman transformation needs at least three factors."
+msgstr ""
+
+msgid "The Schmid-Leiman transformation needs an oblique rotation."
+msgstr ""
+
+#, fuzzy
+msgid "The Schmid-Leiman transformation failed. Internal error message: %s"
+msgstr "無法估計. 內部錯誤訊息: %s"
+
+msgid "Schmid-Leiman Solution"
+msgstr ""
+
+msgid ""
+"Loadings of the variables on the general factor and on the group factors "
+"that are orthogonal to it (residualized), with the communalities (h²), the "
+"uniquenesses (u²) and the proportion of the common variance that is due to "
+"the general factor (p²)."
+msgstr ""
+
+#, fuzzy
+msgid "Schmid-Leiman General Factor Loadings"
+msgstr "二階因素負荷量"
+
+#, fuzzy
+msgid ""
+"Loadings of the first-order factors of the oblique solution on the general "
+"factor."
+msgstr "一階因子在二階因子上的負荷量。"
+
+#, fuzzy
+msgid "General factor"
+msgstr "因素"
+
+msgid "Residualized Group Factors"
+msgstr ""
+
+msgid ""
+"The Schmid-Leiman transformation is based on the oblique factor solution "
+"(rotation method %s)."
+msgstr ""
+
+msgid ""
+"The loading of at least one factor on the general factor is (almost) 1, so "
+"that factor has (almost) no variance of its own. This can indicate a Heywood "
+"case."
+msgstr ""
+
 msgid "Factor Characteristics"
 msgstr "因素特徵"
+
+msgid "Eigenvalue"
+msgstr "特徵值"
 
 msgid "Unrotated solution"
 msgstr "未轉軸解"
@@ -680,8 +787,8 @@ msgstr "未轉軸解"
 msgid "Rotated solution"
 msgstr "轉軸解"
 
-msgid "Eigenvalue"
-msgstr "特徵值"
+msgid "SumSq. Loadings"
+msgstr "負荷量平方和(特徵值)"
 
 msgid "Proportion var."
 msgstr "可解釋變異量之百分比"
@@ -689,8 +796,27 @@ msgstr "可解釋變異量之百分比"
 msgid "Cumulative"
 msgstr "累積"
 
-msgid "SumSq. Loadings"
-msgstr "負荷量平方和(特徵值)"
+#, fuzzy
+msgid ""
+"The unrotated solution could not be computed. Internal error message: %s"
+msgstr ""
+"模型無法估計。錯誤訊息: : \n"
+"\n"
+" %s"
+
+#, fuzzy
+msgid "correlation matrix"
+msgstr "反映像相關矩陣"
+
+#, fuzzy
+msgid "covariance matrix"
+msgstr "隱含共變數矩陣"
+
+msgid "polychoric/tetrachoric correlation matrix"
+msgstr ""
+
+msgid "The eigenvalues are those of the %s."
+msgstr ""
 
 msgid ""
 "With an oblique rotation, the sums of squared loadings take the factor "
@@ -731,6 +857,10 @@ msgstr "殘差變異數矩陣"
 
 msgid "Path Diagram"
 msgstr "路徑圖"
+
+msgid ""
+"No observations remain. Check the indicators and missing value settings."
+msgstr ""
 
 msgid "Model Fit"
 msgstr "模型配適"
@@ -938,6 +1068,26 @@ msgid "Data"
 msgstr "資料集"
 
 msgid ""
+"The polychoric/tetrachoric correlation matrix cannot be computed because the "
+"nominal variable(s) %s have more than two categories. Please change the type "
+"of these variables to ordinal."
+msgstr ""
+
+msgid ""
+"The polychoric/tetrachoric correlation matrix cannot be computed because the "
+"ordinal variable(s) %1$s have more than %2$i categories. Please base the "
+"analysis on the correlation matrix instead, or change the type of these "
+"variables to scale."
+msgstr ""
+
+msgid ""
+"The polychoric/tetrachoric correlation matrix cannot be computed because the "
+"category codes of the ordinal variable(s) %1$s together span more than %2$i "
+"values. Please recode the variables so that they use the same codes, or base "
+"the analysis on the correlation matrix instead."
+msgstr ""
+
+msgid ""
 "Input data does not seem to be a square matrix! Please check the format of "
 "the input data."
 msgstr "輸入的資料並非方陣！請確認資料。"
@@ -962,6 +1112,14 @@ msgstr "資料無效: %s 變數的遺漏值過多。"
 
 msgid "Data not valid: all variables are collinear"
 msgstr "資料無效: 所有變數互為共線性"
+
+#, fuzzy
+msgid ""
+"Unfortunately, the estimation of the polychoric/tetrachoric correlation "
+"matrix failed. Internal error message: %s"
+msgstr ""
+"不幸地，多類別/二元類別相關矩陣（polychoric/tetrachoric）估計失敗。這很可能是"
+"由於樣本量過小所致。內部錯誤訊息：%s"
 
 msgid "Component Loadings (Pattern Matrix)"
 msgstr "成分負荷量 (樣式矩陣)"
@@ -1004,6 +1162,13 @@ msgstr ""
 msgid "Component Correlations"
 msgstr "成分相關性"
 
+#, fuzzy
+msgid "The scores could not be computed. Internal error message: %s"
+msgstr ""
+"模型無法估計。錯誤訊息: : \n"
+"\n"
+" %s"
+
 #~ msgid "Simulated data from parallel analysis"
 #~ msgstr "平行分析的模擬資料"
 
@@ -1019,13 +1184,6 @@ msgstr "成分相關性"
 #~ msgid ""
 #~ "'*' = %s should be retained. Results from FA-based parallel analysis."
 #~ msgstr "'*'=%s 應保留。該結果基於共同因素(FA)的平行分析。"
-
-#~ msgid ""
-#~ "Screeplot not available. \n"
-#~ "Internal error message: %s"
-#~ msgstr ""
-#~ "無法繪製陡坡圖. \n"
-#~ "內部錯誤訊息: %s"
 
 #~ msgid ""
 #~ "No components with an eigenvalue > %1$s. Maximum observed eigenvalue "

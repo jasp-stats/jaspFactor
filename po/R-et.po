@@ -1,7 +1,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: jaspFactor 0.95.0\n"
-"POT-Creation-Date: 2026-12-19 03:28\n"
+"POT-Creation-Date: 2026-12-26 03:30\n"
 "PO-Revision-Date: 2026-12-22 14:51+0000\n"
 "Last-Translator: Rauno Salupere <rauno.salupere@gmail.com>\n"
 "Language-Team: Estonian <https://hosted.weblate.org/projects/jasp/jaspfactor-"
@@ -132,7 +132,8 @@ msgid "Factor model"
 msgstr "Faktormudel"
 
 msgid "%s You may consider changing the standard error method to 'robust'."
-msgstr "%s Võiksite kaaluda standardvea meetodi muutmist väärtusele 'robustne'."
+msgstr ""
+"%s Võiksite kaaluda standardvea meetodi muutmist väärtusele 'robustne'."
 
 msgid ""
 "%1$s The estimator is %2$s. The test statistic is %3$s. The standard error "
@@ -693,6 +694,53 @@ msgstr ""
 "Eeldatakse, et asümmeetriakordaja statistik on Hii^2-jaotusega ja "
 "järsakuskordaja statistik standardse normaaljaotusega."
 
+msgid "The Mahalanobis distances need raw data."
+msgstr ""
+
+msgid ""
+"There are not enough cases without missing values to compute the Mahalanobis "
+"distances."
+msgstr ""
+
+msgid ""
+"The Mahalanobis distances could not be computed, probably because the "
+"variables are linearly dependent. Internal error message: %s"
+msgstr ""
+
+msgid "Multivariate Outliers (Mahalanobis Distance)"
+msgstr ""
+
+msgid ""
+"Cases that are multivariate outliers: the Mahalanobis distance (D²) of the "
+"case to the centre of the variables, and its p-value from a chi-square "
+"distribution with as many degrees of freedom as there are variables."
+msgstr ""
+
+msgid "Case"
+msgstr ""
+
+msgid ""
+"The Mahalanobis distances are based on the %1$i cases without missing values "
+"(of %2$i cases)."
+msgstr ""
+
+msgid "There are no multivariate outliers."
+msgstr ""
+
+msgid "Mahalanobis Distance Q-Q Plot"
+msgstr ""
+
+#, fuzzy
+msgid "The plot could not be made. Internal error message: %s"
+msgstr ""
+"Mudelit ei õnnestunud hinnata. Veateade: \n"
+"\n"
+" %s"
+
+#, fuzzy
+msgid "Chi-square quantiles"
+msgstr "Hii-ruut-test"
+
 msgid "Anti-Image Correlation Matrix"
 msgstr "Anti-image-korrelatsioonimaatriks"
 
@@ -714,6 +762,9 @@ msgstr "Faktorlaadungid"
 msgid "Factor %i"
 msgstr "Faktor %i"
 
+msgid "Communality"
+msgstr ""
+
 msgid "Uniqueness"
 msgstr "Unikaalsus"
 
@@ -726,11 +777,71 @@ msgstr "Pööramist ei rakendatud, sest faktoreid on ainult üks."
 msgid "Applied rotation method is %1$s."
 msgstr "Rakendatud pööramismeetod on %1$s."
 
+#, fuzzy
+msgid ""
+"The analysis is based on the covariance matrix, so the loadings are in the "
+"units of the variables, and the communalities and uniquenesses in squared "
+"units."
+msgstr ""
+"Põhineb kovariatsioonimaatriksil: väärtused on tunnuste ja komponentide "
+"vahelised kovariatsioonid, mitte korrelatsioonid."
+
 msgid "Factor Loadings (Structure Matrix)"
 msgstr "Faktorlaadungid (struktuurimaatriks)"
 
+msgid "The Schmid-Leiman transformation needs at least three factors."
+msgstr ""
+
+msgid "The Schmid-Leiman transformation needs an oblique rotation."
+msgstr ""
+
+#, fuzzy
+msgid "The Schmid-Leiman transformation failed. Internal error message: %s"
+msgstr "Hindamine ebaõnnestus. Sisemine veateade: %s"
+
+msgid "Schmid-Leiman Solution"
+msgstr ""
+
+msgid ""
+"Loadings of the variables on the general factor and on the group factors "
+"that are orthogonal to it (residualized), with the communalities (h²), the "
+"uniquenesses (u²) and the proportion of the common variance that is due to "
+"the general factor (p²)."
+msgstr ""
+
+#, fuzzy
+msgid "Schmid-Leiman General Factor Loadings"
+msgstr "Teist järku faktorlaadungid"
+
+#, fuzzy
+msgid ""
+"Loadings of the first-order factors of the oblique solution on the general "
+"factor."
+msgstr "Esimest järku faktorite laadungid teist järku faktoril."
+
+#, fuzzy
+msgid "General factor"
+msgstr "faktor"
+
+msgid "Residualized Group Factors"
+msgstr ""
+
+msgid ""
+"The Schmid-Leiman transformation is based on the oblique factor solution "
+"(rotation method %s)."
+msgstr ""
+
+msgid ""
+"The loading of at least one factor on the general factor is (almost) 1, so "
+"that factor has (almost) no variance of its own. This can indicate a Heywood "
+"case."
+msgstr ""
+
 msgid "Factor Characteristics"
 msgstr "Faktorite karakteristikud"
+
+msgid "Eigenvalue"
+msgstr "Omaväärtus"
 
 msgid "Unrotated solution"
 msgstr "Pööramata lahend"
@@ -738,8 +849,8 @@ msgstr "Pööramata lahend"
 msgid "Rotated solution"
 msgstr "Pööratud lahend"
 
-msgid "Eigenvalue"
-msgstr "Omaväärtus"
+msgid "SumSq. Loadings"
+msgstr "Laadungite ruutude summa"
 
 msgid "Proportion var."
 msgstr "Disp. osakaal"
@@ -747,8 +858,27 @@ msgstr "Disp. osakaal"
 msgid "Cumulative"
 msgstr "Kumulatiivne"
 
-msgid "SumSq. Loadings"
-msgstr "Laadungite ruutude summa"
+#, fuzzy
+msgid ""
+"The unrotated solution could not be computed. Internal error message: %s"
+msgstr ""
+"Mudelit ei õnnestunud hinnata. Veateade: \n"
+"\n"
+" %s"
+
+#, fuzzy
+msgid "correlation matrix"
+msgstr "Anti-image-korrelatsioonimaatriks"
+
+#, fuzzy
+msgid "covariance matrix"
+msgstr "Mudelist tulenev kovariatsioonimaatriks"
+
+msgid "polychoric/tetrachoric correlation matrix"
+msgstr ""
+
+msgid "The eigenvalues are those of the %s."
+msgstr ""
 
 msgid ""
 "With an oblique rotation, the sums of squared loadings take the factor "
@@ -790,6 +920,10 @@ msgstr "Jääkmaatriks"
 
 msgid "Path Diagram"
 msgstr "Radade diagramm"
+
+msgid ""
+"No observations remain. Check the indicators and missing value settings."
+msgstr ""
 
 msgid "Model Fit"
 msgstr "Mudeli sobitusaste"
@@ -927,7 +1061,8 @@ msgid "Velicer's MAP"
 msgstr "Veliceri MAP"
 
 msgid "Parallel analysis compares against the %s of the simulated eigenvalues."
-msgstr "Paralleelanalüüs võrdleb simuleeritud omaväärtustega (võrdlusalus: %s)."
+msgstr ""
+"Paralleelanalüüs võrdleb simuleeritud omaväärtustega (võrdlusalus: %s)."
 
 msgid "Eigenvalue criterion based on %s eigenvalues."
 msgstr "Omaväärtuse kriteerium põhineb %s omaväärtustel."
@@ -1007,6 +1142,26 @@ msgid "Data"
 msgstr "Andmed"
 
 msgid ""
+"The polychoric/tetrachoric correlation matrix cannot be computed because the "
+"nominal variable(s) %s have more than two categories. Please change the type "
+"of these variables to ordinal."
+msgstr ""
+
+msgid ""
+"The polychoric/tetrachoric correlation matrix cannot be computed because the "
+"ordinal variable(s) %1$s have more than %2$i categories. Please base the "
+"analysis on the correlation matrix instead, or change the type of these "
+"variables to scale."
+msgstr ""
+
+msgid ""
+"The polychoric/tetrachoric correlation matrix cannot be computed because the "
+"category codes of the ordinal variable(s) %1$s together span more than %2$i "
+"values. Please recode the variables so that they use the same codes, or base "
+"the analysis on the correlation matrix instead."
+msgstr ""
+
+msgid ""
 "Input data does not seem to be a square matrix! Please check the format of "
 "the input data."
 msgstr ""
@@ -1034,6 +1189,15 @@ msgstr ""
 
 msgid "Data not valid: all variables are collinear"
 msgstr "Andmed ei ole kehtivad: kõik tunnused on kollineaarsed"
+
+#, fuzzy
+msgid ""
+"Unfortunately, the estimation of the polychoric/tetrachoric correlation "
+"matrix failed. Internal error message: %s"
+msgstr ""
+"Kahjuks ebaõnnestus polükoorse/tetrakoorse korrelatsioonimaatriksi "
+"hindamine. Tõenäoliselt on selle põhjuseks väike valimi maht. Sisemine "
+"veateade: %s"
 
 msgid "Component Loadings (Pattern Matrix)"
 msgstr "Komponentide laadungid (mustrimaatriks)"
@@ -1081,3 +1245,10 @@ msgstr ""
 
 msgid "Component Correlations"
 msgstr "Komponentide korrelatsioonid"
+
+#, fuzzy
+msgid "The scores could not be computed. Internal error message: %s"
+msgstr ""
+"Mudelit ei õnnestunud hinnata. Veateade: \n"
+"\n"
+" %s"

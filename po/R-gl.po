@@ -6,7 +6,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: \n"
-"POT-Creation-Date: 2026-12-19 03:28\n"
+"POT-Creation-Date: 2026-12-26 03:30\n"
 "PO-Revision-Date: 2026-08-10 14:03+0000\n"
 "Last-Translator: ecadrian <ecadrian@hotmail.com>\n"
 "Language-Team: Galician <https://hosted.weblate.org/projects/jasp/jaspfactor-"
@@ -627,6 +627,52 @@ msgstr ""
 "Asúmese que a distribución do estatístico de asimetría é Khi^2, e a do "
 "estatístico de curtose é Normal estándar."
 
+msgid "The Mahalanobis distances need raw data."
+msgstr ""
+
+msgid ""
+"There are not enough cases without missing values to compute the Mahalanobis "
+"distances."
+msgstr ""
+
+msgid ""
+"The Mahalanobis distances could not be computed, probably because the "
+"variables are linearly dependent. Internal error message: %s"
+msgstr ""
+
+msgid "Multivariate Outliers (Mahalanobis Distance)"
+msgstr ""
+
+msgid ""
+"Cases that are multivariate outliers: the Mahalanobis distance (D²) of the "
+"case to the centre of the variables, and its p-value from a chi-square "
+"distribution with as many degrees of freedom as there are variables."
+msgstr ""
+
+msgid "Case"
+msgstr ""
+
+msgid ""
+"The Mahalanobis distances are based on the %1$i cases without missing values "
+"(of %2$i cases)."
+msgstr ""
+
+msgid "There are no multivariate outliers."
+msgstr ""
+
+msgid "Mahalanobis Distance Q-Q Plot"
+msgstr ""
+
+#, fuzzy
+msgid "The plot could not be made. Internal error message: %s"
+msgstr ""
+"Gráfica de sedimentación non dispoñible. \n"
+"Mensaxe de fallo interno: %s"
+
+#, fuzzy
+msgid "Chi-square quantiles"
+msgstr "Proba Khi-cadrado"
+
 msgid "Anti-Image Correlation Matrix"
 msgstr "Matriz de correlacións da anti-imaxe"
 
@@ -649,6 +695,9 @@ msgstr "Cargas dos Factores"
 msgid "Factor %i"
 msgstr "Factor %i"
 
+msgid "Communality"
+msgstr ""
+
 msgid "Uniqueness"
 msgstr "Unicidade"
 
@@ -661,11 +710,67 @@ msgstr ""
 msgid "Applied rotation method is %1$s."
 msgstr "O método de rotación que se aplicou é %1$s."
 
+msgid ""
+"The analysis is based on the covariance matrix, so the loadings are in the "
+"units of the variables, and the communalities and uniquenesses in squared "
+"units."
+msgstr ""
+
 msgid "Factor Loadings (Structure Matrix)"
 msgstr "Cargas de Factores (Matriz de Estrutura)"
 
+msgid "The Schmid-Leiman transformation needs at least three factors."
+msgstr ""
+
+msgid "The Schmid-Leiman transformation needs an oblique rotation."
+msgstr ""
+
+#, fuzzy
+msgid "The Schmid-Leiman transformation failed. Internal error message: %s"
+msgstr "Fallou a estimación. Mensaxe de fallo interno: %s"
+
+msgid "Schmid-Leiman Solution"
+msgstr ""
+
+msgid ""
+"Loadings of the variables on the general factor and on the group factors "
+"that are orthogonal to it (residualized), with the communalities (h²), the "
+"uniquenesses (u²) and the proportion of the common variance that is due to "
+"the general factor (p²)."
+msgstr ""
+
+#, fuzzy
+msgid "Schmid-Leiman General Factor Loadings"
+msgstr "Cargas dos factores de segunda orde"
+
+msgid ""
+"Loadings of the first-order factors of the oblique solution on the general "
+"factor."
+msgstr ""
+
+#, fuzzy
+msgid "General factor"
+msgstr "Factor"
+
+msgid "Residualized Group Factors"
+msgstr ""
+
+msgid ""
+"The Schmid-Leiman transformation is based on the oblique factor solution "
+"(rotation method %s)."
+msgstr ""
+
+msgid ""
+"The loading of at least one factor on the general factor is (almost) 1, so "
+"that factor has (almost) no variance of its own. This can indicate a Heywood "
+"case."
+msgstr ""
+
 msgid "Factor Characteristics"
 msgstr "Características dos Factores"
+
+msgid "Eigenvalue"
+msgstr "Autovalor"
 
 msgid "Unrotated solution"
 msgstr "Solución non virada"
@@ -673,8 +778,8 @@ msgstr "Solución non virada"
 msgid "Rotated solution"
 msgstr "Solución virada"
 
-msgid "Eigenvalue"
-msgstr "Autovalor"
+msgid "SumSq. Loadings"
+msgstr "Suma de Cargas Cadradas"
 
 msgid "Proportion var."
 msgstr "Proporción de var."
@@ -682,8 +787,27 @@ msgstr "Proporción de var."
 msgid "Cumulative"
 msgstr "Acumulada"
 
-msgid "SumSq. Loadings"
-msgstr "Suma de Cargas Cadradas"
+#, fuzzy
+msgid ""
+"The unrotated solution could not be computed. Internal error message: %s"
+msgstr ""
+"Non se puido estimar o modelo. Mensaxe de fallo: \n"
+"\n"
+" %s"
+
+#, fuzzy
+msgid "correlation matrix"
+msgstr "Matriz de correlacións da anti-imaxe"
+
+#, fuzzy
+msgid "covariance matrix"
+msgstr "Matriz de covarianzas implícitas"
+
+msgid "polychoric/tetrachoric correlation matrix"
+msgstr ""
+
+msgid "The eigenvalues are those of the %s."
+msgstr ""
 
 msgid ""
 "With an oblique rotation, the sums of squared loadings take the factor "
@@ -721,6 +845,10 @@ msgstr "Matriz dos Erros"
 
 msgid "Path Diagram"
 msgstr "Diagrama de ruta"
+
+msgid ""
+"No observations remain. Check the indicators and missing value settings."
+msgstr ""
 
 msgid "Model Fit"
 msgstr "Axuste do modelo"
@@ -936,6 +1064,26 @@ msgid "Data"
 msgstr "Datos"
 
 msgid ""
+"The polychoric/tetrachoric correlation matrix cannot be computed because the "
+"nominal variable(s) %s have more than two categories. Please change the type "
+"of these variables to ordinal."
+msgstr ""
+
+msgid ""
+"The polychoric/tetrachoric correlation matrix cannot be computed because the "
+"ordinal variable(s) %1$s have more than %2$i categories. Please base the "
+"analysis on the correlation matrix instead, or change the type of these "
+"variables to scale."
+msgstr ""
+
+msgid ""
+"The polychoric/tetrachoric correlation matrix cannot be computed because the "
+"category codes of the ordinal variable(s) %1$s together span more than %2$i "
+"values. Please recode the variables so that they use the same codes, or base "
+"the analysis on the correlation matrix instead."
+msgstr ""
+
+msgid ""
 "Input data does not seem to be a square matrix! Please check the format of "
 "the input data."
 msgstr ""
@@ -964,6 +1112,15 @@ msgstr "Datos incorrectos: demasiados valores ausentes na(s) variable(s) %s."
 
 msgid "Data not valid: all variables are collinear"
 msgstr "Datos incorrectos: todas as variables son colineares"
+
+#, fuzzy
+msgid ""
+"Unfortunately, the estimation of the polychoric/tetrachoric correlation "
+"matrix failed. Internal error message: %s"
+msgstr ""
+"Por desgraza, fallou a estimación da matriz de correlacións policórica/"
+"tetracórica. Isto é probable que se deba a un tamaño pequeno da mostra. "
+"Mensaxe de fallo interno: %s"
 
 #, fuzzy
 msgid "Component Loadings (Pattern Matrix)"
@@ -1005,6 +1162,13 @@ msgstr ""
 msgid "Component Correlations"
 msgstr "Correlacións das Compoñentes"
 
+#, fuzzy
+msgid "The scores could not be computed. Internal error message: %s"
+msgstr ""
+"Non se puido estimar o modelo. Mensaxe de fallo: \n"
+"\n"
+" %s"
+
 #~ msgid "Simulated data from parallel analysis"
 #~ msgstr "Datos simulados de análises paralelas"
 
@@ -1025,13 +1189,6 @@ msgstr "Correlacións das Compoñentes"
 #~ "'*' = %s should be retained. Results from FA-based parallel analysis."
 #~ msgstr ""
 #~ "'*' = Debera manterse %s. Resultados dunha análise paralela baseada na AF."
-
-#~ msgid ""
-#~ "Screeplot not available. \n"
-#~ "Internal error message: %s"
-#~ msgstr ""
-#~ "Gráfica de sedimentación non dispoñible. \n"
-#~ "Mensaxe de fallo interno: %s"
 
 #~ msgid ""
 #~ "No components with an eigenvalue > %1$s. Maximum observed eigenvalue "

@@ -1,7 +1,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: jaspFactor 0.97.1\n"
-"POT-Creation-Date: 2026-12-19 03:28\n"
+"POT-Creation-Date: 2026-12-26 03:30\n"
 "PO-Revision-Date: 2026-11-12 10:20+0000\n"
 "Last-Translator: Fahad Mahfouz Al-Subhi "
 "<fahadalsubhi@users.noreply.hosted.weblate.org>\n"
@@ -598,6 +598,52 @@ msgstr ""
 "يُفترض أن إحصاء الالتواء يتبع توزيع Chi^2، وأن إحصاء التفرطح يتبع التوزيع "
 "الطبيعي المعياري."
 
+msgid "The Mahalanobis distances need raw data."
+msgstr ""
+
+msgid ""
+"There are not enough cases without missing values to compute the Mahalanobis "
+"distances."
+msgstr ""
+
+msgid ""
+"The Mahalanobis distances could not be computed, probably because the "
+"variables are linearly dependent. Internal error message: %s"
+msgstr ""
+
+msgid "Multivariate Outliers (Mahalanobis Distance)"
+msgstr ""
+
+msgid ""
+"Cases that are multivariate outliers: the Mahalanobis distance (D²) of the "
+"case to the centre of the variables, and its p-value from a chi-square "
+"distribution with as many degrees of freedom as there are variables."
+msgstr ""
+
+msgid "Case"
+msgstr ""
+
+msgid ""
+"The Mahalanobis distances are based on the %1$i cases without missing values "
+"(of %2$i cases)."
+msgstr ""
+
+msgid "There are no multivariate outliers."
+msgstr ""
+
+msgid "Mahalanobis Distance Q-Q Plot"
+msgstr ""
+
+#, fuzzy
+msgid "The plot could not be made. Internal error message: %s"
+msgstr ""
+"مخطط الركام غير متاح. \n"
+"رسالة الخطأ الداخلية: %s"
+
+#, fuzzy
+msgid "Chi-square quantiles"
+msgstr "اختبار كاي تربيع"
+
 msgid "Anti-Image Correlation Matrix"
 msgstr "مصفوفة الارتباط المضادة للصورة"
 
@@ -620,6 +666,9 @@ msgstr "التشبعات العاملية"
 msgid "Factor %i"
 msgstr "عامل %i"
 
+msgid "Communality"
+msgstr ""
+
 msgid "Uniqueness"
 msgstr "التفرد"
 
@@ -632,11 +681,67 @@ msgstr ""
 msgid "Applied rotation method is %1$s."
 msgstr "طريقة التدوير المستخدمة هي %1$s."
 
+msgid ""
+"The analysis is based on the covariance matrix, so the loadings are in the "
+"units of the variables, and the communalities and uniquenesses in squared "
+"units."
+msgstr ""
+
 msgid "Factor Loadings (Structure Matrix)"
 msgstr "تشبعات العوامل (مصفوفة البنية)"
 
+msgid "The Schmid-Leiman transformation needs at least three factors."
+msgstr ""
+
+msgid "The Schmid-Leiman transformation needs an oblique rotation."
+msgstr ""
+
+#, fuzzy
+msgid "The Schmid-Leiman transformation failed. Internal error message: %s"
+msgstr "فشل التقدير. رسالة الخطأ الداخلية: %s"
+
+msgid "Schmid-Leiman Solution"
+msgstr ""
+
+msgid ""
+"Loadings of the variables on the general factor and on the group factors "
+"that are orthogonal to it (residualized), with the communalities (h²), the "
+"uniquenesses (u²) and the proportion of the common variance that is due to "
+"the general factor (p²)."
+msgstr ""
+
+#, fuzzy
+msgid "Schmid-Leiman General Factor Loadings"
+msgstr "تشبعات العوامل من الرتبة الثانية"
+
+msgid ""
+"Loadings of the first-order factors of the oblique solution on the general "
+"factor."
+msgstr ""
+
+#, fuzzy
+msgid "General factor"
+msgstr "العامل"
+
+msgid "Residualized Group Factors"
+msgstr ""
+
+msgid ""
+"The Schmid-Leiman transformation is based on the oblique factor solution "
+"(rotation method %s)."
+msgstr ""
+
+msgid ""
+"The loading of at least one factor on the general factor is (almost) 1, so "
+"that factor has (almost) no variance of its own. This can indicate a Heywood "
+"case."
+msgstr ""
+
 msgid "Factor Characteristics"
 msgstr "خصائص العوامل"
+
+msgid "Eigenvalue"
+msgstr "القيمة الذاتية"
 
 msgid "Unrotated solution"
 msgstr "الحل غير المدوّر"
@@ -644,8 +749,8 @@ msgstr "الحل غير المدوّر"
 msgid "Rotated solution"
 msgstr "الحل المدوّر"
 
-msgid "Eigenvalue"
-msgstr "القيمة الذاتية"
+msgid "SumSq. Loadings"
+msgstr "مجموع مربعات التشبعات"
 
 msgid "Proportion var."
 msgstr "نسبة التباين"
@@ -653,8 +758,27 @@ msgstr "نسبة التباين"
 msgid "Cumulative"
 msgstr "تراكمي"
 
-msgid "SumSq. Loadings"
-msgstr "مجموع مربعات التشبعات"
+#, fuzzy
+msgid ""
+"The unrotated solution could not be computed. Internal error message: %s"
+msgstr ""
+"تعذر تقدير النموذج. رسالة الخطأ: \n"
+"\n"
+" %s"
+
+#, fuzzy
+msgid "correlation matrix"
+msgstr "مصفوفة الارتباط المضادة للصورة"
+
+#, fuzzy
+msgid "covariance matrix"
+msgstr "مصفوفة التغاير الضمنية"
+
+msgid "polychoric/tetrachoric correlation matrix"
+msgstr ""
+
+msgid "The eigenvalues are those of the %s."
+msgstr ""
 
 msgid ""
 "With an oblique rotation, the sums of squared loadings take the factor "
@@ -692,6 +816,10 @@ msgstr "مصفوفة البواقي"
 
 msgid "Path Diagram"
 msgstr "مخطط المسار"
+
+msgid ""
+"No observations remain. Check the indicators and missing value settings."
+msgstr ""
 
 msgid "Model Fit"
 msgstr "مطابقة النموذج"
@@ -900,6 +1028,26 @@ msgid "Data"
 msgstr "البيانات"
 
 msgid ""
+"The polychoric/tetrachoric correlation matrix cannot be computed because the "
+"nominal variable(s) %s have more than two categories. Please change the type "
+"of these variables to ordinal."
+msgstr ""
+
+msgid ""
+"The polychoric/tetrachoric correlation matrix cannot be computed because the "
+"ordinal variable(s) %1$s have more than %2$i categories. Please base the "
+"analysis on the correlation matrix instead, or change the type of these "
+"variables to scale."
+msgstr ""
+
+msgid ""
+"The polychoric/tetrachoric correlation matrix cannot be computed because the "
+"category codes of the ordinal variable(s) %1$s together span more than %2$i "
+"values. Please recode the variables so that they use the same codes, or base "
+"the analysis on the correlation matrix instead."
+msgstr ""
+
+msgid ""
 "Input data does not seem to be a square matrix! Please check the format of "
 "the input data."
 msgstr ""
@@ -927,6 +1075,14 @@ msgstr "البيانات غير صالحة: قيم مفقودة كثيرة جد�
 
 msgid "Data not valid: all variables are collinear"
 msgstr "البيانات غير صالحة: جميع المتغيرات مرتبطة خطيًا"
+
+#, fuzzy
+msgid ""
+"Unfortunately, the estimation of the polychoric/tetrachoric correlation "
+"matrix failed. Internal error message: %s"
+msgstr ""
+"تعذّر تقدير مصفوفة الارتباط البوليكوريك/التيتراكوريك. يُرجَّح أن ذلك ناتج عن صغر "
+"حجم العينة. رسالة الخطأ الداخلية: %s"
 
 #, fuzzy
 msgid "Component Loadings (Pattern Matrix)"
@@ -968,6 +1124,13 @@ msgstr ""
 msgid "Component Correlations"
 msgstr "ارتباطات المكونات"
 
+#, fuzzy
+msgid "The scores could not be computed. Internal error message: %s"
+msgstr ""
+"تعذر تقدير النموذج. رسالة الخطأ: \n"
+"\n"
+" %s"
+
 #~ msgid "Simulated data from parallel analysis"
 #~ msgstr "بيانات مُحاكاة من التحليل الموازي"
 
@@ -987,13 +1150,6 @@ msgstr "ارتباطات المكونات"
 #~ "'*' = %s should be retained. Results from FA-based parallel analysis."
 #~ msgstr ""
 #~ "'*' = ينبغي الاحتفاظ بـ%s. نتائج التحليل الموازي القائم على تحليل العوامل."
-
-#~ msgid ""
-#~ "Screeplot not available. \n"
-#~ "Internal error message: %s"
-#~ msgstr ""
-#~ "مخطط الركام غير متاح. \n"
-#~ "رسالة الخطأ الداخلية: %s"
 
 #~ msgid ""
 #~ "No components with an eigenvalue > %1$s. Maximum observed eigenvalue "

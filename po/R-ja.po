@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: R 3.6.1\n"
 "Report-Msgid-Bugs-To: github.com/jasp-stats/jasp-issues/issues\n"
-"POT-Creation-Date: 2026-12-19 03:28\n"
+"POT-Creation-Date: 2026-12-26 03:30\n"
 "PO-Revision-Date: 2026-11-28 18:16+0000\n"
 "Last-Translator: Koji Kosugi <kosugitti@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Japanese <https://hosted.weblate.org/projects/jasp/jaspfactor-"
@@ -665,6 +665,52 @@ msgid ""
 "statistic for kurtosis standard normal."
 msgstr "歪度の統計量はχ2分布、尖度の統計量は標準正規分布と仮定している。"
 
+msgid "The Mahalanobis distances need raw data."
+msgstr ""
+
+msgid ""
+"There are not enough cases without missing values to compute the Mahalanobis "
+"distances."
+msgstr ""
+
+msgid ""
+"The Mahalanobis distances could not be computed, probably because the "
+"variables are linearly dependent. Internal error message: %s"
+msgstr ""
+
+msgid "Multivariate Outliers (Mahalanobis Distance)"
+msgstr ""
+
+msgid ""
+"Cases that are multivariate outliers: the Mahalanobis distance (D²) of the "
+"case to the centre of the variables, and its p-value from a chi-square "
+"distribution with as many degrees of freedom as there are variables."
+msgstr ""
+
+msgid "Case"
+msgstr ""
+
+msgid ""
+"The Mahalanobis distances are based on the %1$i cases without missing values "
+"(of %2$i cases)."
+msgstr ""
+
+msgid "There are no multivariate outliers."
+msgstr ""
+
+msgid "Mahalanobis Distance Q-Q Plot"
+msgstr ""
+
+#, fuzzy
+msgid "The plot could not be made. Internal error message: %s"
+msgstr ""
+"スクリープロットは利用できません。\n"
+"内部エラー メッセージ : %s"
+
+#, fuzzy
+msgid "Chi-square quantiles"
+msgstr "カイ二乗検定"
+
 msgid "Anti-Image Correlation Matrix"
 msgstr "反イメージ相関行列"
 
@@ -686,6 +732,9 @@ msgstr "因子負荷量"
 msgid "Factor %i"
 msgstr "因子 %i"
 
+msgid "Communality"
+msgstr ""
+
 msgid "Uniqueness"
 msgstr "独自性"
 
@@ -698,11 +747,69 @@ msgstr "因子が1つだけのため、回転は適用していません。"
 msgid "Applied rotation method is %1$s."
 msgstr "適用された回転法は %1$s です。"
 
+#, fuzzy
+msgid ""
+"The analysis is based on the covariance matrix, so the loadings are in the "
+"units of the variables, and the communalities and uniquenesses in squared "
+"units."
+msgstr "共分散行列に基づいています: 値は変数と成分の相関ではなく共分散です。"
+
 msgid "Factor Loadings (Structure Matrix)"
 msgstr "因子負荷(構造行列)"
 
+msgid "The Schmid-Leiman transformation needs at least three factors."
+msgstr ""
+
+msgid "The Schmid-Leiman transformation needs an oblique rotation."
+msgstr ""
+
+#, fuzzy
+msgid "The Schmid-Leiman transformation failed. Internal error message: %s"
+msgstr "推定に失敗しました. 内部エラー メッセージ: %s"
+
+msgid "Schmid-Leiman Solution"
+msgstr ""
+
+msgid ""
+"Loadings of the variables on the general factor and on the group factors "
+"that are orthogonal to it (residualized), with the communalities (h²), the "
+"uniquenesses (u²) and the proportion of the common variance that is due to "
+"the general factor (p²)."
+msgstr ""
+
+#, fuzzy
+msgid "Schmid-Leiman General Factor Loadings"
+msgstr "2次因子負荷量"
+
+#, fuzzy
+msgid ""
+"Loadings of the first-order factors of the oblique solution on the general "
+"factor."
+msgstr "1次因子の2次因子への負荷量です。"
+
+#, fuzzy
+msgid "General factor"
+msgstr "因子"
+
+msgid "Residualized Group Factors"
+msgstr ""
+
+msgid ""
+"The Schmid-Leiman transformation is based on the oblique factor solution "
+"(rotation method %s)."
+msgstr ""
+
+msgid ""
+"The loading of at least one factor on the general factor is (almost) 1, so "
+"that factor has (almost) no variance of its own. This can indicate a Heywood "
+"case."
+msgstr ""
+
 msgid "Factor Characteristics"
 msgstr "因子特性"
+
+msgid "Eigenvalue"
+msgstr "固有値"
 
 msgid "Unrotated solution"
 msgstr "非回転解"
@@ -710,8 +817,8 @@ msgstr "非回転解"
 msgid "Rotated solution"
 msgstr "回転解"
 
-msgid "Eigenvalue"
-msgstr "固有値"
+msgid "SumSq. Loadings"
+msgstr "負荷量の平方和"
 
 msgid "Proportion var."
 msgstr "分散説明率"
@@ -719,8 +826,27 @@ msgstr "分散説明率"
 msgid "Cumulative"
 msgstr "累積"
 
-msgid "SumSq. Loadings"
-msgstr "負荷量の平方和"
+#, fuzzy
+msgid ""
+"The unrotated solution could not be computed. Internal error message: %s"
+msgstr ""
+"モデルを推定できませんでした。エラーメッセージ：\n"
+"\n"
+"%s"
+
+#, fuzzy
+msgid "correlation matrix"
+msgstr "反イメージ相関行列"
+
+#, fuzzy
+msgid "covariance matrix"
+msgstr "モデル共分散行列"
+
+msgid "polychoric/tetrachoric correlation matrix"
+msgstr ""
+
+msgid "The eigenvalues are those of the %s."
+msgstr ""
 
 msgid ""
 "With an oblique rotation, the sums of squared loadings take the factor "
@@ -761,6 +887,10 @@ msgstr "残差行列"
 
 msgid "Path Diagram"
 msgstr "パス図"
+
+msgid ""
+"No observations remain. Check the indicators and missing value settings."
+msgstr ""
 
 msgid "Model Fit"
 msgstr "モデルのあてはまり"
@@ -972,6 +1102,26 @@ msgid "Data"
 msgstr "データ"
 
 msgid ""
+"The polychoric/tetrachoric correlation matrix cannot be computed because the "
+"nominal variable(s) %s have more than two categories. Please change the type "
+"of these variables to ordinal."
+msgstr ""
+
+msgid ""
+"The polychoric/tetrachoric correlation matrix cannot be computed because the "
+"ordinal variable(s) %1$s have more than %2$i categories. Please base the "
+"analysis on the correlation matrix instead, or change the type of these "
+"variables to scale."
+msgstr ""
+
+msgid ""
+"The polychoric/tetrachoric correlation matrix cannot be computed because the "
+"category codes of the ordinal variable(s) %1$s together span more than %2$i "
+"values. Please recode the variables so that they use the same codes, or base "
+"the analysis on the correlation matrix instead."
+msgstr ""
+
+msgid ""
 "Input data does not seem to be a square matrix! Please check the format of "
 "the input data."
 msgstr ""
@@ -999,6 +1149,14 @@ msgstr "データが無効です: 変数 %s の欠損値が多すぎます。"
 
 msgid "Data not valid: all variables are collinear"
 msgstr "データが無効: すべての変数が共線関係にあります"
+
+#, fuzzy
+msgid ""
+"Unfortunately, the estimation of the polychoric/tetrachoric correlation "
+"matrix failed. Internal error message: %s"
+msgstr ""
+"ポリコリック/テトラコリック相関行列の推定に失敗しました。サンプルサイズが小さ"
+"いことが原因と考えられます。内部エラーメッセージ: %s"
 
 msgid "Component Loadings (Pattern Matrix)"
 msgstr "成分負荷量(パターン行列)"
@@ -1043,6 +1201,13 @@ msgstr ""
 msgid "Component Correlations"
 msgstr "成分間相関"
 
+#, fuzzy
+msgid "The scores could not be computed. Internal error message: %s"
+msgstr ""
+"モデルを推定できませんでした。エラーメッセージ：\n"
+"\n"
+"%s"
+
 #~ msgid "Simulated data from parallel analysis"
 #~ msgstr "平行解析によるシミュレーションデータ"
 
@@ -1059,13 +1224,6 @@ msgstr "成分間相関"
 #~ msgid ""
 #~ "'*' = %s should be retained. Results from FA-based parallel analysis."
 #~ msgstr "'*' = %s を保持すべきである. FAに基づく平行分析の結果。"
-
-#~ msgid ""
-#~ "Screeplot not available. \n"
-#~ "Internal error message: %s"
-#~ msgstr ""
-#~ "スクリープロットは利用できません。\n"
-#~ "内部エラー メッセージ : %s"
 
 #~ msgid ""
 #~ "No components with an eigenvalue > %1$s. Maximum observed eigenvalue "

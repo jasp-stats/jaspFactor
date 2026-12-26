@@ -1,10 +1,10 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: jaspFactor 0.95.0\n"
-"POT-Creation-Date: 2026-12-19 03:28\n"
+"POT-Creation-Date: 2026-12-26 03:30\n"
 "PO-Revision-Date: 2026-12-22 14:51+0000\n"
-"Last-Translator: Jose Ramon Rueda <joserra@users.noreply.hosted.weblate.org>"
-"\n"
+"Last-Translator: Jose Ramon Rueda "
+"<joserra@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Basque <https://hosted.weblate.org/projects/jasp/jaspfactor-r/"
 "eu/>\n"
 "Language: eu\n"
@@ -339,7 +339,8 @@ msgstr ""
 "RMSEA emaitzak eskalatu egiten dira datuetako aldagai kategorikoengatik."
 
 msgid "The RMSEA results are scaled because a robust estimator was used."
-msgstr "RMSEA emaitzak eskalatuta daude, estimatzaile sendo bat erabili delako."
+msgstr ""
+"RMSEA emaitzak eskalatuta daude, estimatzaile sendo bat erabili delako."
 
 msgid "Parameter estimates"
 msgstr "Parametroen estimazioak"
@@ -712,6 +713,52 @@ msgstr ""
 "Asimetriaren estatistikoa Chi^2 banatuta dagoela suposatzen da eta "
 "kurtosiaren estatistikoa normal estandarra."
 
+msgid "The Mahalanobis distances need raw data."
+msgstr ""
+
+msgid ""
+"There are not enough cases without missing values to compute the Mahalanobis "
+"distances."
+msgstr ""
+
+msgid ""
+"The Mahalanobis distances could not be computed, probably because the "
+"variables are linearly dependent. Internal error message: %s"
+msgstr ""
+
+msgid "Multivariate Outliers (Mahalanobis Distance)"
+msgstr ""
+
+msgid ""
+"Cases that are multivariate outliers: the Mahalanobis distance (D²) of the "
+"case to the centre of the variables, and its p-value from a chi-square "
+"distribution with as many degrees of freedom as there are variables."
+msgstr ""
+
+msgid "Case"
+msgstr ""
+
+msgid ""
+"The Mahalanobis distances are based on the %1$i cases without missing values "
+"(of %2$i cases)."
+msgstr ""
+
+msgid "There are no multivariate outliers."
+msgstr ""
+
+msgid "Mahalanobis Distance Q-Q Plot"
+msgstr ""
+
+#, fuzzy
+msgid "The plot could not be made. Internal error message: %s"
+msgstr ""
+"Screeplot ez dago eskuragarri  \n"
+"Barne errore mezua: %s"
+
+#, fuzzy
+msgid "Chi-square quantiles"
+msgstr "Khi-karratu proba"
+
 msgid "Anti-Image Correlation Matrix"
 msgstr "Irudiaren Aurkako Korrelazio Matrizea"
 
@@ -733,6 +780,9 @@ msgstr "Faktoreen Kargak"
 msgid "Factor %i"
 msgstr "%i faktorea"
 
+msgid "Communality"
+msgstr ""
+
 msgid "Uniqueness"
 msgstr "Bakarra izatea"
 
@@ -745,11 +795,71 @@ msgstr "Ez da errotaziorik aplikatu, faktore bakarra dagoelako."
 msgid "Applied rotation method is %1$s."
 msgstr "Aplikatutako errotazio metodoa %1$s da."
 
+#, fuzzy
+msgid ""
+"The analysis is based on the covariance matrix, so the loadings are in the "
+"units of the variables, and the communalities and uniquenesses in squared "
+"units."
+msgstr ""
+"Kobariantza-matrizean oinarrituta: balioak aldagaien eta osagaien arteko "
+"kobariantzak dira, ez korrelazioak."
+
 msgid "Factor Loadings (Structure Matrix)"
 msgstr "Faktoreen Kargak (Egitura Matrizea)"
 
+msgid "The Schmid-Leiman transformation needs at least three factors."
+msgstr ""
+
+msgid "The Schmid-Leiman transformation needs an oblique rotation."
+msgstr ""
+
+#, fuzzy
+msgid "The Schmid-Leiman transformation failed. Internal error message: %s"
+msgstr "Estimazioa huts egin du. Barne-errore-mezua: %s"
+
+msgid "Schmid-Leiman Solution"
+msgstr ""
+
+msgid ""
+"Loadings of the variables on the general factor and on the group factors "
+"that are orthogonal to it (residualized), with the communalities (h²), the "
+"uniquenesses (u²) and the proportion of the common variance that is due to "
+"the general factor (p²)."
+msgstr ""
+
+#, fuzzy
+msgid "Schmid-Leiman General Factor Loadings"
+msgstr "Bigarren mailako faktoreen kargak"
+
+#, fuzzy
+msgid ""
+"Loadings of the first-order factors of the oblique solution on the general "
+"factor."
+msgstr "Lehen ordenako faktoreen kargak bigarren ordenako faktorean."
+
+#, fuzzy
+msgid "General factor"
+msgstr "faktorea"
+
+msgid "Residualized Group Factors"
+msgstr ""
+
+msgid ""
+"The Schmid-Leiman transformation is based on the oblique factor solution "
+"(rotation method %s)."
+msgstr ""
+
+msgid ""
+"The loading of at least one factor on the general factor is (almost) 1, so "
+"that factor has (almost) no variance of its own. This can indicate a Heywood "
+"case."
+msgstr ""
+
 msgid "Factor Characteristics"
 msgstr "Faktoreen Ezaugarriak"
+
+msgid "Eigenvalue"
+msgstr "Eigenbalioa"
 
 msgid "Unrotated solution"
 msgstr "Biratu gabeko soluzioa"
@@ -757,8 +867,8 @@ msgstr "Biratu gabeko soluzioa"
 msgid "Rotated solution"
 msgstr "Biratutako soluzioa"
 
-msgid "Eigenvalue"
-msgstr "Eigenbalioa"
+msgid "SumSq. Loadings"
+msgstr "Kargen Karratuen baturak"
 
 msgid "Proportion var."
 msgstr "Proportzio bariantza"
@@ -766,8 +876,27 @@ msgstr "Proportzio bariantza"
 msgid "Cumulative"
 msgstr "Metagarria"
 
-msgid "SumSq. Loadings"
-msgstr "Kargen Karratuen baturak"
+#, fuzzy
+msgid ""
+"The unrotated solution could not be computed. Internal error message: %s"
+msgstr ""
+"Eredua ezin izan da kalkulatu. Errore mezua:\n"
+"\n"
+" %s"
+
+#, fuzzy
+msgid "correlation matrix"
+msgstr "Irudiaren Aurkako Korrelazio Matrizea"
+
+#, fuzzy
+msgid "covariance matrix"
+msgstr "Kobariantza matrize inplizitua"
+
+msgid "polychoric/tetrachoric correlation matrix"
+msgstr ""
+
+msgid "The eigenvalues are those of the %s."
+msgstr ""
 
 msgid ""
 "With an oblique rotation, the sums of squared loadings take the factor "
@@ -776,10 +905,10 @@ msgid ""
 "the total variance (the number of variables for a correlation matrix)."
 msgstr ""
 "Biraketa zeiharraren kasuan, karga karratuen baturak faktoreen arteko "
-"korrelazioak hartzen ditu kontuan (patroi-baturaa egitura-kargen biderkatuta)"
-", horrenbestez, batura horrek azaldutako bariantza osoa ematen du. Bariantza-"
-"proportzioa batura hori bariantza osoarekin (korrelazio-matrize baterako, "
-"aldagai-kopuruarekin) zatitzearen emaitza da."
+"korrelazioak hartzen ditu kontuan (patroi-baturaa egitura-kargen "
+"biderkatuta), horrenbestez, batura horrek azaldutako bariantza osoa ematen "
+"du. Bariantza-proportzioa batura hori bariantza osoarekin (korrelazio-"
+"matrize baterako, aldagai-kopuruarekin) zatitzearen emaitza da."
 
 msgid "Factor Correlations"
 msgstr "Faktoreen Korrelazioak"
@@ -810,6 +939,10 @@ msgstr "Hondar Matrizea"
 
 msgid "Path Diagram"
 msgstr "Bide-diagrama"
+
+msgid ""
+"No observations remain. Check the indicators and missing value settings."
+msgstr ""
 
 msgid "Model Fit"
 msgstr "Ereduaren Doikuntza"
@@ -1037,6 +1170,26 @@ msgid "Data"
 msgstr "Datuak"
 
 msgid ""
+"The polychoric/tetrachoric correlation matrix cannot be computed because the "
+"nominal variable(s) %s have more than two categories. Please change the type "
+"of these variables to ordinal."
+msgstr ""
+
+msgid ""
+"The polychoric/tetrachoric correlation matrix cannot be computed because the "
+"ordinal variable(s) %1$s have more than %2$i categories. Please base the "
+"analysis on the correlation matrix instead, or change the type of these "
+"variables to scale."
+msgstr ""
+
+msgid ""
+"The polychoric/tetrachoric correlation matrix cannot be computed because the "
+"category codes of the ordinal variable(s) %1$s together span more than %2$i "
+"values. Please recode the variables so that they use the same codes, or base "
+"the analysis on the correlation matrix instead."
+msgstr ""
+
+msgid ""
 "Input data does not seem to be a square matrix! Please check the format of "
 "the input data."
 msgstr ""
@@ -1064,6 +1217,15 @@ msgstr "Datuak ez dira baliozkoak: balio falta gehiegi %s aldagai(etan)."
 
 msgid "Data not valid: all variables are collinear"
 msgstr "Datuak ez dira baliozkoak: aldagai guztiak kolinearrak dira"
+
+#, fuzzy
+msgid ""
+"Unfortunately, the estimation of the polychoric/tetrachoric correlation "
+"matrix failed. Internal error message: %s"
+msgstr ""
+"Zoritxarrez, polikoriko/tetrakoriko korrelazio-matrizearen estimazioak huts "
+"egin du. Seguruenik lagin-tamaina txikia delako izan daiteke. Barne-errore-"
+"mezua: %s"
 
 msgid "Component Loadings (Pattern Matrix)"
 msgstr "Osagai-kargak (Eredu-matrizea)"
@@ -1112,6 +1274,13 @@ msgstr ""
 msgid "Component Correlations"
 msgstr "Osagaien Korrelazioak"
 
+#, fuzzy
+msgid "The scores could not be computed. Internal error message: %s"
+msgstr ""
+"Eredua ezin izan da kalkulatu. Errore mezua:\n"
+"\n"
+" %s"
+
 #~ msgid "Simulated data from parallel analysis"
 #~ msgstr "Analisi paraleloaren datu simulatuak"
 
@@ -1131,13 +1300,6 @@ msgstr "Osagaien Korrelazioak"
 #~ "'*' = %s should be retained. Results from FA-based parallel analysis."
 #~ msgstr ""
 #~ "'*' = %s gorde behar dira. FA bidezko analisi paraleloaren emaitzak."
-
-#~ msgid ""
-#~ "Screeplot not available. \n"
-#~ "Internal error message: %s"
-#~ msgstr ""
-#~ "Screeplot ez dago eskuragarri  \n"
-#~ "Barne errore mezua: %s"
 
 #~ msgid ""
 #~ "No components with an eigenvalue > %1$s. Maximum observed eigenvalue "

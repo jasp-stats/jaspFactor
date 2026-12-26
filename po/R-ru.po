@@ -1,7 +1,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: jaspFactor 0.15.0\n"
-"POT-Creation-Date: 2026-12-19 03:28\n"
+"POT-Creation-Date: 2026-12-26 03:30\n"
 "PO-Revision-Date: 2025-04-14 14:03+0000\n"
 "Last-Translator: MikeWinny <winny63@gmail.com>\n"
 "Language-Team: Russian <https://hosted.weblate.org/projects/jasp/jaspfactor-"
@@ -627,6 +627,52 @@ msgstr ""
 "Предполагается, что асимметрия соответствует с Chi ^ 2-распределению, а "
 "эксцесс - нормальному распределению."
 
+msgid "The Mahalanobis distances need raw data."
+msgstr ""
+
+msgid ""
+"There are not enough cases without missing values to compute the Mahalanobis "
+"distances."
+msgstr ""
+
+msgid ""
+"The Mahalanobis distances could not be computed, probably because the "
+"variables are linearly dependent. Internal error message: %s"
+msgstr ""
+
+msgid "Multivariate Outliers (Mahalanobis Distance)"
+msgstr ""
+
+msgid ""
+"Cases that are multivariate outliers: the Mahalanobis distance (D²) of the "
+"case to the centre of the variables, and its p-value from a chi-square "
+"distribution with as many degrees of freedom as there are variables."
+msgstr ""
+
+msgid "Case"
+msgstr ""
+
+msgid ""
+"The Mahalanobis distances are based on the %1$i cases without missing values "
+"(of %2$i cases)."
+msgstr ""
+
+msgid "There are no multivariate outliers."
+msgstr ""
+
+msgid "Mahalanobis Distance Q-Q Plot"
+msgstr ""
+
+#, fuzzy
+msgid "The plot could not be made. Internal error message: %s"
+msgstr ""
+"График каменистой осыпи недоступен. \n"
+"Внутреннее сообщение об ошибке: %s"
+
+#, fuzzy
+msgid "Chi-square quantiles"
+msgstr "Критерий X^2"
+
 msgid "Anti-Image Correlation Matrix"
 msgstr ""
 
@@ -650,6 +696,9 @@ msgstr "Факторные нагрузки"
 msgid "Factor %i"
 msgstr "Фактор %i"
 
+msgid "Communality"
+msgstr ""
+
 msgid "Uniqueness"
 msgstr "Уникальность"
 
@@ -663,11 +712,67 @@ msgstr ""
 msgid "Applied rotation method is %1$s."
 msgstr "Применяемый метод вращения равен %s."
 
+msgid ""
+"The analysis is based on the covariance matrix, so the loadings are in the "
+"units of the variables, and the communalities and uniquenesses in squared "
+"units."
+msgstr ""
+
 msgid "Factor Loadings (Structure Matrix)"
 msgstr "Факторные нагрузки (Структурная Матрица)"
 
+msgid "The Schmid-Leiman transformation needs at least three factors."
+msgstr ""
+
+msgid "The Schmid-Leiman transformation needs an oblique rotation."
+msgstr ""
+
+#, fuzzy
+msgid "The Schmid-Leiman transformation failed. Internal error message: %s"
+msgstr "Не удалось выполнить оценку. Внутреннее сообщение об ошибке: %s"
+
+msgid "Schmid-Leiman Solution"
+msgstr ""
+
+msgid ""
+"Loadings of the variables on the general factor and on the group factors "
+"that are orthogonal to it (residualized), with the communalities (h²), the "
+"uniquenesses (u²) and the proportion of the common variance that is due to "
+"the general factor (p²)."
+msgstr ""
+
+#, fuzzy
+msgid "Schmid-Leiman General Factor Loadings"
+msgstr "Факторные нагрузки второго порядка"
+
+msgid ""
+"Loadings of the first-order factors of the oblique solution on the general "
+"factor."
+msgstr ""
+
+#, fuzzy
+msgid "General factor"
+msgstr "Фактор"
+
+msgid "Residualized Group Factors"
+msgstr ""
+
+msgid ""
+"The Schmid-Leiman transformation is based on the oblique factor solution "
+"(rotation method %s)."
+msgstr ""
+
+msgid ""
+"The loading of at least one factor on the general factor is (almost) 1, so "
+"that factor has (almost) no variance of its own. This can indicate a Heywood "
+"case."
+msgstr ""
+
 msgid "Factor Characteristics"
 msgstr "Характеристики факторов"
+
+msgid "Eigenvalue"
+msgstr "Собственное значение"
 
 #, fuzzy
 msgid "Unrotated solution"
@@ -676,8 +781,8 @@ msgstr "Решение без вращения"
 msgid "Rotated solution"
 msgstr "Решение с вращением"
 
-msgid "Eigenvalue"
-msgstr "Собственное значение"
+msgid "SumSq. Loadings"
+msgstr "Сумма квадратов нагрузок"
 
 msgid "Proportion var."
 msgstr "Доля дисп."
@@ -686,8 +791,23 @@ msgstr "Доля дисп."
 msgid "Cumulative"
 msgstr "Кумулятивная доля дисп."
 
-msgid "SumSq. Loadings"
-msgstr "Сумма квадратов нагрузок"
+#, fuzzy
+msgid ""
+"The unrotated solution could not be computed. Internal error message: %s"
+msgstr "Не удалось построить модель. Сообщение об ошибке: %s"
+
+msgid "correlation matrix"
+msgstr ""
+
+#, fuzzy
+msgid "covariance matrix"
+msgstr "Ковариационная матрица"
+
+msgid "polychoric/tetrachoric correlation matrix"
+msgstr ""
+
+msgid "The eigenvalues are those of the %s."
+msgstr ""
 
 msgid ""
 "With an oblique rotation, the sums of squared loadings take the factor "
@@ -726,6 +846,10 @@ msgstr "Матрица остатков"
 #, fuzzy
 msgid "Path Diagram"
 msgstr "Диаграмма путей"
+
+msgid ""
+"No observations remain. Check the indicators and missing value settings."
+msgstr ""
 
 #, fuzzy
 msgid "Model Fit"
@@ -925,6 +1049,26 @@ msgid "Data"
 msgstr "Данные"
 
 msgid ""
+"The polychoric/tetrachoric correlation matrix cannot be computed because the "
+"nominal variable(s) %s have more than two categories. Please change the type "
+"of these variables to ordinal."
+msgstr ""
+
+msgid ""
+"The polychoric/tetrachoric correlation matrix cannot be computed because the "
+"ordinal variable(s) %1$s have more than %2$i categories. Please base the "
+"analysis on the correlation matrix instead, or change the type of these "
+"variables to scale."
+msgstr ""
+
+msgid ""
+"The polychoric/tetrachoric correlation matrix cannot be computed because the "
+"category codes of the ordinal variable(s) %1$s together span more than %2$i "
+"values. Please recode the variables so that they use the same codes, or base "
+"the analysis on the correlation matrix instead."
+msgstr ""
+
+msgid ""
 "Input data does not seem to be a square matrix! Please check the format of "
 "the input data."
 msgstr ""
@@ -950,6 +1094,17 @@ msgstr ""
 
 msgid "Data not valid: all variables are collinear"
 msgstr "Недопустимые данные: все переменные коллинеарны"
+
+#, fuzzy
+msgid ""
+"Unfortunately, the estimation of the polychoric/tetrachoric correlation "
+"matrix failed. Internal error message: %s"
+msgstr ""
+"К сожалению, расчет полихорической/тетрахорической корреляционной матрицы не "
+"удался.\n"
+"Это может быть связано с небольшим размером выборки или наличием переменных "
+"с пропущенными значениями.\n"
+"Сообщение об ошибке: %s"
 
 #, fuzzy
 msgid "Component Loadings (Pattern Matrix)"
@@ -991,6 +1146,10 @@ msgstr ""
 msgid "Component Correlations"
 msgstr "Корреляции компонентов"
 
+#, fuzzy
+msgid "The scores could not be computed. Internal error message: %s"
+msgstr "Не удалось построить модель. Сообщение об ошибке: %s"
+
 #~ msgid "Simulated data from parallel analysis"
 #~ msgstr "Смоделированные данные из параллельного анализа"
 
@@ -1011,13 +1170,6 @@ msgstr "Корреляции компонентов"
 #~ msgstr ""
 #~ "'*' = %s следует сохранить. Результаты параллельного анализа на основе "
 #~ "факторного анализа."
-
-#~ msgid ""
-#~ "Screeplot not available. \n"
-#~ "Internal error message: %s"
-#~ msgstr ""
-#~ "График каменистой осыпи недоступен. \n"
-#~ "Внутреннее сообщение об ошибке: %s"
 
 #, fuzzy
 #~ msgid ""

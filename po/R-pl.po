@@ -1,7 +1,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: jaspFactor 0.17.0\n"
-"POT-Creation-Date: 2026-12-19 03:28\n"
+"POT-Creation-Date: 2026-12-26 03:30\n"
 "PO-Revision-Date: 2025-07-02 08:01+0000\n"
 "Last-Translator: Tomasz Misiuro <tomaszmisiuro@gmail.com>\n"
 "Language-Team: Polish <https://hosted.weblate.org/projects/jasp/jaspfactor-r/"
@@ -623,6 +623,52 @@ msgstr ""
 "Przyjęto, że skośność ma rozkład Chi-kwadrat, a kurtoza standardowy rozkład "
 "normalny."
 
+msgid "The Mahalanobis distances need raw data."
+msgstr ""
+
+msgid ""
+"There are not enough cases without missing values to compute the Mahalanobis "
+"distances."
+msgstr ""
+
+msgid ""
+"The Mahalanobis distances could not be computed, probably because the "
+"variables are linearly dependent. Internal error message: %s"
+msgstr ""
+
+msgid "Multivariate Outliers (Mahalanobis Distance)"
+msgstr ""
+
+msgid ""
+"Cases that are multivariate outliers: the Mahalanobis distance (D²) of the "
+"case to the centre of the variables, and its p-value from a chi-square "
+"distribution with as many degrees of freedom as there are variables."
+msgstr ""
+
+msgid "Case"
+msgstr ""
+
+msgid ""
+"The Mahalanobis distances are based on the %1$i cases without missing values "
+"(of %2$i cases)."
+msgstr ""
+
+msgid "There are no multivariate outliers."
+msgstr ""
+
+msgid "Mahalanobis Distance Q-Q Plot"
+msgstr ""
+
+#, fuzzy
+msgid "The plot could not be made. Internal error message: %s"
+msgstr ""
+"Wykres rozrzutu jest niedostępny. \n"
+"Komunikat o błędzie: %s"
+
+#, fuzzy
+msgid "Chi-square quantiles"
+msgstr "Test chi kwadrat"
+
 msgid "Anti-Image Correlation Matrix"
 msgstr "Macierz przeciwobrazów korelacji"
 
@@ -645,6 +691,9 @@ msgstr "Ładunki czynnikowe"
 msgid "Factor %i"
 msgstr "Czynnik %i"
 
+msgid "Communality"
+msgstr ""
+
 msgid "Uniqueness"
 msgstr "Swoistość"
 
@@ -657,11 +706,67 @@ msgstr ""
 msgid "Applied rotation method is %1$s."
 msgstr "Zastosowano metodę rotacji %s."
 
+msgid ""
+"The analysis is based on the covariance matrix, so the loadings are in the "
+"units of the variables, and the communalities and uniquenesses in squared "
+"units."
+msgstr ""
+
 msgid "Factor Loadings (Structure Matrix)"
 msgstr "Ładunki czynnikowe (macierz struktury)"
 
+msgid "The Schmid-Leiman transformation needs at least three factors."
+msgstr ""
+
+msgid "The Schmid-Leiman transformation needs an oblique rotation."
+msgstr ""
+
+#, fuzzy
+msgid "The Schmid-Leiman transformation failed. Internal error message: %s"
+msgstr "Operacja nie udała się. Wiadomość błędu: %s"
+
+msgid "Schmid-Leiman Solution"
+msgstr ""
+
+msgid ""
+"Loadings of the variables on the general factor and on the group factors "
+"that are orthogonal to it (residualized), with the communalities (h²), the "
+"uniquenesses (u²) and the proportion of the common variance that is due to "
+"the general factor (p²)."
+msgstr ""
+
+#, fuzzy
+msgid "Schmid-Leiman General Factor Loadings"
+msgstr "Ładunki czynnikowe drugiego rzędu"
+
+msgid ""
+"Loadings of the first-order factors of the oblique solution on the general "
+"factor."
+msgstr ""
+
+#, fuzzy
+msgid "General factor"
+msgstr "Czynnik"
+
+msgid "Residualized Group Factors"
+msgstr ""
+
+msgid ""
+"The Schmid-Leiman transformation is based on the oblique factor solution "
+"(rotation method %s)."
+msgstr ""
+
+msgid ""
+"The loading of at least one factor on the general factor is (almost) 1, so "
+"that factor has (almost) no variance of its own. This can indicate a Heywood "
+"case."
+msgstr ""
+
 msgid "Factor Characteristics"
 msgstr "Charakterystyka czynników"
+
+msgid "Eigenvalue"
+msgstr "Wartość własna"
 
 msgid "Unrotated solution"
 msgstr "Rozwiązanie nierotowane"
@@ -669,8 +774,8 @@ msgstr "Rozwiązanie nierotowane"
 msgid "Rotated solution"
 msgstr "Rozwiązanie rotowane"
 
-msgid "Eigenvalue"
-msgstr "Wartość własna"
+msgid "SumSq. Loadings"
+msgstr "Ładunki sumy kwadratów"
 
 msgid "Proportion var."
 msgstr "Zmienna proporcji"
@@ -678,8 +783,27 @@ msgstr "Zmienna proporcji"
 msgid "Cumulative"
 msgstr "Skumulowane"
 
-msgid "SumSq. Loadings"
-msgstr "Ładunki sumy kwadratów"
+#, fuzzy
+msgid ""
+"The unrotated solution could not be computed. Internal error message: %s"
+msgstr ""
+"Nie można oszacować modelu. Komunikat błędu: \n"
+"\n"
+" %s"
+
+#, fuzzy
+msgid "correlation matrix"
+msgstr "Macierz przeciwobrazów korelacji"
+
+#, fuzzy
+msgid "covariance matrix"
+msgstr "Implikowana macierz kowariancji"
+
+msgid "polychoric/tetrachoric correlation matrix"
+msgstr ""
+
+msgid "The eigenvalues are those of the %s."
+msgstr ""
 
 msgid ""
 "With an oblique rotation, the sums of squared loadings take the factor "
@@ -717,6 +841,10 @@ msgstr "Macierz reszt"
 
 msgid "Path Diagram"
 msgstr "Diagram ścieżkowy"
+
+msgid ""
+"No observations remain. Check the indicators and missing value settings."
+msgstr ""
 
 #, fuzzy
 msgid "Model Fit"
@@ -915,6 +1043,26 @@ msgid "Data"
 msgstr "Dane"
 
 msgid ""
+"The polychoric/tetrachoric correlation matrix cannot be computed because the "
+"nominal variable(s) %s have more than two categories. Please change the type "
+"of these variables to ordinal."
+msgstr ""
+
+msgid ""
+"The polychoric/tetrachoric correlation matrix cannot be computed because the "
+"ordinal variable(s) %1$s have more than %2$i categories. Please base the "
+"analysis on the correlation matrix instead, or change the type of these "
+"variables to scale."
+msgstr ""
+
+msgid ""
+"The polychoric/tetrachoric correlation matrix cannot be computed because the "
+"category codes of the ordinal variable(s) %1$s together span more than %2$i "
+"values. Please recode the variables so that they use the same codes, or base "
+"the analysis on the correlation matrix instead."
+msgstr ""
+
+msgid ""
 "Input data does not seem to be a square matrix! Please check the format of "
 "the input data."
 msgstr ""
@@ -944,6 +1092,14 @@ msgstr "Dane są niepoprawne: zbyt wiele braków danych w %s."
 
 msgid "Data not valid: all variables are collinear"
 msgstr "Nieprawidłowe dane: wszystkie zmienne są współliniowe"
+
+#, fuzzy
+msgid ""
+"Unfortunately, the estimation of the polychoric/tetrachoric correlation "
+"matrix failed. Internal error message: %s"
+msgstr ""
+"Estymacja macierzy korelacji poli-/tetrachoricznych nie powiodła się. "
+"Prawdopodobną przyczyną jest zbyt mała liczebność próby. Komunikat błędu: %s"
 
 #, fuzzy
 msgid "Component Loadings (Pattern Matrix)"
@@ -985,6 +1141,13 @@ msgstr ""
 msgid "Component Correlations"
 msgstr "Korelacje składowych"
 
+#, fuzzy
+msgid "The scores could not be computed. Internal error message: %s"
+msgstr ""
+"Nie można oszacować modelu. Komunikat błędu: \n"
+"\n"
+" %s"
+
 #~ msgid "Simulated data from parallel analysis"
 #~ msgstr "Symulacja na podstawie analiz równoległych"
 
@@ -1006,13 +1169,6 @@ msgstr "Korelacje składowych"
 #~ msgstr ""
 #~ "'*' = %s powinno być zachowane. Wyniki z analizy równoległej opartej na "
 #~ "Analizie Czynnikowej."
-
-#~ msgid ""
-#~ "Screeplot not available. \n"
-#~ "Internal error message: %s"
-#~ msgstr ""
-#~ "Wykres rozrzutu jest niedostępny. \n"
-#~ "Komunikat o błędzie: %s"
 
 #~ msgid ""
 #~ "No components with an eigenvalue > %1$s. Maximum observed eigenvalue "

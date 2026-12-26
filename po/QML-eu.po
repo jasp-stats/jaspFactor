@@ -1,7 +1,8 @@
 msgid ""
 msgstr ""
-"PO-Revision-Date: 2025-09-23 14:14+0000\n"
-"Last-Translator: Jose Ramon Rueda <joseramon.rueda@ehu.eus>\n"
+"PO-Revision-Date: 2026-12-22 13:51+0000\n"
+"Last-Translator: Jose Ramon Rueda <joserra@users.noreply.hosted.weblate.org>"
+"\n"
 "Language-Team: Basque <https://hosted.weblate.org/projects/jasp/jaspfactor-"
 "qml/eu/>\n"
 "Language: eu\n"
@@ -9,7 +10,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 5.14-dev\n"
+"X-Generator: Weblate 2027.1.0.dev0\n"
 "X-Qt-Contexts: true\n"
 
 msgctxt "Description|"
@@ -48,10 +49,9 @@ msgctxt "ConfirmatoryFactorAnalysis|"
 msgid "Assume factors uncorrelated"
 msgstr "Faktoreak korrelaziorik gabe daudela suposatu"
 
-#, fuzzy
 msgctxt "ConfirmatoryFactorAnalysis|"
 msgid "Fix exogenous covariates"
-msgstr "Kobariante exogenoak konpondu??"
+msgstr "Koaldagai exogenoak finkatu"
 
 msgctxt "ConfirmatoryFactorAnalysis|"
 msgid "Factor variances"
@@ -73,10 +73,9 @@ msgctxt "ConfirmatoryFactorAnalysis|"
 msgid "Additional Output"
 msgstr "Emaitza Gehigarria"
 
-#, fuzzy
 msgctxt "ConfirmatoryFactorAnalysis|"
 msgid "Additional fit measures"
-msgstr "Egokitzapen neurri gehigarriak??"
+msgstr "Doikuntza-neurri gehigarriak"
 
 msgctxt "ConfirmatoryFactorAnalysis|"
 msgid "R-Squared"
@@ -94,10 +93,9 @@ msgctxt "ConfirmatoryFactorAnalysis|"
 msgid "Modification indices"
 msgstr "Aldaketa indizeak"
 
-#, fuzzy
 msgctxt "ConfirmatoryFactorAnalysis|"
 msgid "Cutoff"
-msgstr "Ebakidura??"
+msgstr "Interzeptoa"
 
 msgctxt "ConfirmatoryFactorAnalysis|"
 msgid "Show lavaan syntax"
@@ -111,15 +109,13 @@ msgctxt "ConfirmatoryFactorAnalysis|"
 msgid "Grouping variable"
 msgstr "Taldekatze aldagaia"
 
-#, fuzzy
 msgctxt "ConfirmatoryFactorAnalysis|"
 msgid "Invariance testing"
-msgstr "Aldaezintasun-probak?"
+msgstr "Inbariantza-probak"
 
-#, fuzzy
 msgctxt "ConfirmatoryFactorAnalysis|"
 msgid "Configural"
-msgstr "Konfiguragarria?"
+msgstr "Konfigurazionala"
 
 msgctxt "ConfirmatoryFactorAnalysis|"
 msgid "Metric"
@@ -139,7 +135,7 @@ msgstr "Grafikoak"
 
 msgctxt "ConfirmatoryFactorAnalysis|"
 msgid "Misfit plot"
-msgstr "Desegokitze grafikoa?"
+msgstr "Doikuntza-akatsaren grafikoa"
 
 msgctxt "ConfirmatoryFactorAnalysis|"
 msgid "Model plot"
@@ -213,20 +209,17 @@ msgctxt "ConfirmatoryFactorAnalysis|"
 msgid "Options"
 msgstr "Aukerak"
 
-#, fuzzy
 msgctxt "ConfirmatoryFactorAnalysis|"
 msgid "Fix manifest intercepts to zero"
-msgstr "Manifestuaren ebakidurak?? zerora finkatu"
+msgstr "Ezarri manifestu-interzeptuak zerora"
 
-#, fuzzy
 msgctxt "ConfirmatoryFactorAnalysis|"
 msgid "Fix latent intercepts to zero"
-msgstr "Latentearen ebakidurak??? zerora finkatu"
+msgstr "Interzeptu latenteak zerora finkatu"
 
-#, fuzzy
 msgctxt "ConfirmatoryFactorAnalysis|"
 msgid "Omit residual single indicator"
-msgstr "Hondar-adierazle bakarra ezabatzen"
+msgstr "Hondar-adierazle bakarra baztertu"
 
 msgctxt "ConfirmatoryFactorAnalysis|"
 msgid "Residual variances"
@@ -356,10 +349,9 @@ msgctxt "ConfirmatoryFactorAnalysis|"
 msgid "Sample size"
 msgstr "Laginaren tamaina"
 
-#, fuzzy
 msgctxt "ConfirmatoryFactorAnalysis|"
 msgid "Mimic"
-msgstr "Mimika?"
+msgstr "Imitatu"
 
 msgctxt "ConfirmatoryFactorAnalysis|"
 msgid "Default"
@@ -601,7 +593,7 @@ msgstr ""
 
 msgctxt "PcaEfaAnalysisOptions|"
 msgid "Base Decomposition on"
-msgstr "Deskonposizioa oinarritzat hartu???"
+msgstr "Oinarritu Deskonposizioa honetan:"
 
 msgctxt "PcaEfaAnalysisOptions|"
 msgid "What to base the decomposition of the data into components/factors on."
@@ -660,15 +652,13 @@ msgid ""
 msgstr ""
 "Egin hondar minimoaren faktore-analisi bat (minres) lehen deribatua erabiliz."
 
-#, fuzzy
 msgctxt "PcaEfaAnalysisOptions|"
 msgid "Maximum likelihood"
-msgstr "Probabilitate?? maximoa"
+msgstr "Gehienezko egiantzekotasuna"
 
-#, fuzzy
 msgctxt "PcaEfaAnalysisOptions|"
 msgid "Perform a maximum likelihood factor analysis (ml)."
-msgstr "Egin probabilitate maximoaren faktore-analisi bat (ml)."
+msgstr "Egin egiantzekotasun maximoaren faktore-analisi bat (ml)."
 
 msgctxt "PcaEfaAnalysisOptions|"
 msgid "Principal axis factoring"
@@ -678,10 +668,9 @@ msgctxt "PcaEfaAnalysisOptions|"
 msgid "Perform a principal factor solution (pa)."
 msgstr "Egin faktore nagusiaren soluzio bat (pa)."
 
-#, fuzzy
 msgctxt "PcaEfaAnalysisOptions|"
 msgid "Ordinary least squares"
-msgstr "Karratu minimo arruntak???"
+msgstr "Karratu txikien metodo arrunta"
 
 msgctxt "PcaEfaAnalysisOptions|"
 msgid ""
@@ -703,7 +692,6 @@ msgctxt "PcaEfaAnalysisOptions|"
 msgid "Generalized least squares"
 msgstr "Karratu txikienen orokortuak"
 
-#, fuzzy
 msgctxt "PcaEfaAnalysisOptions|"
 msgid "Perform a generalized least squares (GLS) solution."
 msgstr "Karratu txikienen orokortuen (GLS) soluzio bat egin."
@@ -723,10 +711,9 @@ msgctxt "PcaEfaAnalysisOptions|"
 msgid "Minimum rank"
 msgstr "Maila?? minimoa"
 
-#, fuzzy
 msgctxt "PcaEfaAnalysisOptions|"
 msgid "Perform a minimum rank factor analysis (minrank)."
-msgstr "Maila minimoaren faktore-analisi bat egin (minirank)"
+msgstr "Hein minimoaren faktore-analisi bat egin (minirank)."
 
 msgctxt "PcaEfaNumberFactors|"
 msgid "Number of Components"
@@ -744,10 +731,9 @@ msgstr ""
 "Hemen, analisian erabiltzen diren osagai/faktore kopurua zehazten da. "
 "Zenbaki hau zehazteko hainbat metodo aukera daitezke:"
 
-#, fuzzy
 msgctxt "PcaEfaNumberFactors|"
 msgid "Based on"
-msgstr "Honen arabera"
+msgstr "Honen oinarrituta"
 
 msgctxt "PcaEfaNumberFactors|"
 msgid "Parallel analysis"
@@ -793,7 +779,6 @@ msgctxt "PcaEfaNumberFactors|"
 msgid "Eigenvalues above"
 msgstr "Eigenbalioak goian"
 
-#, fuzzy
 msgctxt "PcaEfaNumberFactors|"
 msgid "Manual"
 msgstr "Eskuzkoa"
@@ -816,10 +801,9 @@ msgctxt "PcaEfaOutputOptions|"
 msgid "Output Options"
 msgstr "Emaitza Aukerak"
 
-#, fuzzy
 msgctxt "PcaEfaOutputOptions|"
 msgid "Additional output options for the PCA/EFA analysis."
-msgstr "PCA/EFA analisirako irteera aukera gehigarriak."
+msgstr "PCA/EFA analisirako emaitza aukera gehigarriak."
 
 msgctxt "PcaEfaOutputOptions|"
 msgid "Display loadings above"
@@ -889,7 +873,6 @@ msgctxt "PcaEfaOutputOptions|"
 msgid "Additional fit indices"
 msgstr "Egokitzapen indize gehigarriak"
 
-#, fuzzy
 msgctxt "PcaEfaOutputOptions|"
 msgid ""
 "This option displays the Root Mean Squared Error of Approximation (RMSEA) "
@@ -897,7 +880,7 @@ msgid ""
 "Information Criterion (BIC) to test the fit of the model."
 msgstr ""
 "Aukera honek % 90eko konfiantza-tartearekin Hurbilketaren Erro Batez Besteko "
-"Karratu Errorea (RMSEA), Tucker Lewis Indizea (TLI) eta Bayesiar Informazio "
+"Karratu Errorea (RMSEA), Tucker Lewis Indizea (TLI) eta Bayestar Informazio "
 "Irizpidea (BIC) erakusten ditu ereduaren doikuntza probatzeko."
 
 msgctxt "PcaEfaOutputOptions|"
@@ -912,7 +895,6 @@ msgctxt "PcaEfaOutputOptions|"
 msgid "Parallel analysis"
 msgstr "Analisi paraleloa"
 
-#, fuzzy
 msgctxt "PcaEfaOutputOptions|"
 msgid ""
 "If this option is selected, a table will be generated exhibiting a detailed "
@@ -920,10 +902,11 @@ msgid ""
 "eigenvalues (PC) or factor eigenvalues (FA). The seed is taken from the "
 "parallel analysis for determining the number of components/factors above."
 msgstr ""
-"Aukera hau hautatzen bada, analisi paraleloaren irteera zehatza erakusten "
-"duen taula bat sortuko da. Osagai nagusien balio propioetan (PC) edo "
-"faktoreen balio propioetan (FA) oinarritu daiteke. Goiko osagai/faktore "
-"kopurua zehazteko hazia analisi paralelotik hartzen da."
+"A aukera hau hautatzen bada, analisi paraleloaren emaitza zehatzak erakusten "
+"dituen taula bat sortuko da. Taula hori osagai nagusien (PC) edo faktoreen "
+"(FA) berezko balioetan oinarri daiteke. Goian aipatutako osagai/faktore "
+"kopurua zehazteko erabili den analisi paraleloaren hazia hartzen da "
+"oinarritzat."
 
 msgctxt "PcaEfaOutputOptions|"
 msgid "Based on PC"
@@ -957,7 +940,6 @@ msgctxt "PcaEfaOutputOptions|"
 msgid "Scree plot"
 msgstr "¿Pantaila?-diagrama"
 
-#, fuzzy
 msgctxt "PcaEfaOutputOptions|"
 msgid ""
 "When selecting this option, a scree plot will be displayed. The scree plot "
@@ -965,10 +947,10 @@ msgid ""
 "eigenvalue, is explained by each factor. A scree plot can be used to decide "
 "how many factors should be selected."
 msgstr ""
-"Aukera hau hautatzean, harri grafiko??(scree plot) ??? bat bistaratuko da. "
-"Grafikoak faktore bakoitzak datuetan zenbat aldakuntza azaltzen duen "
-"informazioa ematen du, Eigen balioak adierazita. Grafiko bat erabil daiteke "
-"zenbat faktore hautatu behar diren erabakitzeko."
+"Aukera hau hautatzean, \"scree\" grafiko bat bistaratuko da. Grafiko horrek "
+"informazioa ematen du datuetako bariantzatik —balio propioaren bidez "
+"adierazita— zenbat azaltzen duen faktore bakoitzak. \"Scree\" grafikoa "
+"erabil daiteke zenbat faktore hautatu behar diren erabakitzeko."
 
 msgctxt "PcaEfaOutputOptions|"
 msgid "Parallel analysis results"
@@ -1040,7 +1022,6 @@ msgstr ""
 "du, asimetria multibariablearen eta kurtosiaren arabera. Mardiaren probak "
 "beti zerrenda osoko kasuak barne hartuko ditu."
 
-#, fuzzy
 msgctxt "PcaEfaOutputOptions|"
 msgid "Anti-image correlation matrix"
 msgstr "Irudiaren aurkako korrelazio-matrizea"
@@ -1058,7 +1039,6 @@ msgstr ""
 "daitekeela edo beste aldagaiekin bariantza partekatu handiegia izan "
 "dezakeela adierazten dute."
 
-#, fuzzy
 msgctxt "PcaEfaOutputOptions|"
 msgid "Missing Values"
 msgstr "Balio Faltak"
@@ -1103,7 +1083,6 @@ msgctxt "PcaEfaOutputOptions|"
 msgid "Add PC scores to data"
 msgstr "Gehitu PC puntuazioak datuetara"
 
-#, fuzzy
 msgctxt "PcaEfaOutputOptions|"
 msgid "Add FA scores to data"
 msgstr "Gehitu PC puntuazioak datuetara"

@@ -113,6 +113,8 @@
 #'   \item \code{"all"}: Standardize based on the variances of both the observed and the latent variables.
 #'   \item \code{"noExogenousCovariates"}: Standardize based on the variances of the observed and the latent variables, excluding exogenous covariates.
 #' }
+#' @param warnings, Display the warnings that lavaan produced while fitting the model. When this option is off, a note in Model fit indicates whether there were warnings.
+#'    Defaults to \code{FALSE}.
 #' @param ... options that are not an argument of this function: the options of an older version of the
 #'   analysis, to be used together with `version`. They are upgraded to the options of this version.
 #' @export
@@ -170,6 +172,7 @@ confirmatoryFactorAnalysis <- function(
           secondOrder = list(types = list(), value = list()),
           standardized = "none",
           thresholds = TRUE,
+          warnings = FALSE,
           ...) {
 
    options <- mget(setdiff(names(formals(sys.function())), "..."), envir = environment(), inherits = FALSE)

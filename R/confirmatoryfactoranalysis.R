@@ -42,6 +42,7 @@ confirmatoryFactorAnalysisInternal <- function(jaspResults, dataset, options, ..
   # Output tables
   .cfaContainerMain(   jaspResults, options, cfaResult          ) # Main table container
   .cfaTableMain(       jaspResults, options, cfaResult          ) # Main table with fit info
+  .cfaWarningsHtml(    jaspResults, options, cfaResult          ) # lavaan warnings
   .cfaTableFitMeasures(jaspResults, options, cfaResult          ) # Additional fit indices
   .cfaTableKMO(        jaspResults, options, cfaResult          ) # Kaiser-Meyer-Olkin test.
   .cfaTableBartlett(   jaspResults, options, cfaResult          ) # Bartlett's test of sphericity
@@ -284,7 +285,7 @@ confirmatoryFactorAnalysisInternal <- function(jaspResults, dataset, options, ..
     sampCovN <- options[["sampleSize"]]
   }
 
-  cfaResult[["lav"]] <- try(lavaan::lavaan(
+  fit <- try(.withWarnings(lavaan::lavaan(
     model           = mod,
     data            = dt,
     sample.cov      = sampCov,
@@ -309,7 +310,14 @@ confirmatoryFactorAnalysisInternal <- function(jaspResults, dataset, options, ..
     mimic           = options$packageMimiced,
     estimator       = estimator,
     missing         = naAction
-  ))
+  )))
+
+  if (inherits(fit, "try-error")) {
+    cfaResult[["lav"]] <- fit
+  } else {
+    cfaResult[["lav"]]      <- fit$value
+    cfaResult[["warnings"]] <- .cfaCleanWarnings(fit$warnings)
+  }
 
   # are there ordered variables in the data?
   cfaResult[["orderedVariables"]] <- orderedVariables
@@ -352,6 +360,7 @@ confirmatoryFactorAnalysisInternal <- function(jaspResults, dataset, options, ..
     jaspBase:::.quitAnalysis(gettext("The model could not be estimated: No degrees of freedom left."))
   }
 
+  cfaResult[["possiblyNotIdentified"]] <- .cfaPossiblyNotIdentified(cfaResult[["lav"]])
 
   # Bootstrapping with interruptible progress bar
   if (cfaResult[["spec"]]$bootstrap) {
@@ -364,8 +373,10 @@ confirmatoryFactorAnalysisInternal <- function(jaspResults, dataset, options, ..
       .quitAnalysis(gettext("Bootstrapping is not available for variance-covariance matrix input."))
     }
 
-    cfaResult[["lav"]] <- jaspSem::lavBootstrap(cfaResult[["lav"]], options$bootstrapSamples,
-                                                standard = options[["standardized"]] != "none", typeStd = type)
+    boot <- .withWarnings(jaspSem::lavBootstrap(cfaResult[["lav"]], options$bootstrapSamples,
+                                                standard = options[["standardized"]] != "none", typeStd = type))
+    cfaResult[["lav"]]      <- boot$value
+    cfaResult[["warnings"]] <- unique(c(cfaResult[["warnings"]], .cfaCleanWarnings(boot$warnings)))
 
   }
 
@@ -388,6 +399,87 @@ confirmatoryFactorAnalysisInternal <- function(jaspResults, dataset, options, ..
   }
   val <- withCallingHandlers(expr, warning = wHandler)
   list(value = val, warnings = myWarnings)
+}
+
+.cfaCleanWarnings <- function(warnings) {
+  if (length(warnings) == 0) return(character(0))
+  msgs <- vapply(warnings, conditionMessage, character(1))
+  msgs <- sub("^lavaan->[^:]*: ?", "", msgs) # drop the "lavaan->function():" prefix
+  msgs <- trimws(gsub("\\s+", " ", msgs))
+  unique(msgs)
+}
+
+# A rank deficiency at the estimates can persist even when the optimizer converges.
+# Test only free directions, since effects coding and invariance can impose equalities.
+.cfaPossiblyNotIdentified <- function(fit) {
+  info <- try(lavaan::lavInspect(fit, "information.expected"), silent = TRUE)
+  if (!is.matrix(info) || !all(is.finite(info))) {
+    # PML, for example, has no expected information matrix.
+    info <- .cfaMomentJacobianCrossprod(fit)
+  }
+  if (!is.matrix(info) || !nrow(info) || !all(is.finite(info))) return(FALSE)
+
+  model <- fit@Model
+  if (isTRUE(model@ceq.simple.only)) {
+    K <- model@ceq.simple.K
+    if (!is.matrix(K) || nrow(K) != ncol(info)) return(FALSE)
+    info <- crossprod(K, info %*% K)
+  }
+
+  # Rescale in parameter units before projecting onto the null space of the
+  # constraint Jacobian. A zero diagonal may be resolved by a constraint.
+  scale <- sqrt(abs(diag(info)))
+  scale[scale == 0] <- 1
+  info <- info / outer(scale, scale)
+
+  ceqJac <- model@ceq.JAC
+  if (is.matrix(ceqJac) && nrow(ceqJac) > 0) {
+    if (ncol(ceqJac) != ncol(info)) return(FALSE)
+    qrJac <- qr(t(ceqJac) / scale)
+    if (qrJac$rank == ncol(info)) return(FALSE)
+    free <- qr.Q(qrJac, complete = TRUE)[, seq.int(qrJac$rank + 1L, ncol(info)), drop = FALSE]
+    info <- crossprod(free, info %*% free)
+  }
+
+  # Use a relative numerical rank tolerance to avoid flagging merely weak loadings.
+  values <- eigen(info, symmetric = TRUE, only.values = TRUE)$values
+  return(min(values) <= length(values) * .Machine$double.eps * max(abs(values)))
+}
+
+# Crossproduct of the jacobian of the model-implied moments (same rank as the information matrix). Each row
+# (moment) is divided by its units, based on the model-implied variances, so the result does not depend on
+# the scale of the variables.
+.cfaMomentJacobianCrossprod <- function(fit) {
+  delta   <- try(lavaan::lavInspect(fit, "delta",   drop.list.single.group = FALSE), silent = TRUE)
+  implied <- try(lavaan::lavInspect(fit, "implied", drop.list.single.group = FALSE), silent = TRUE)
+  if (inherits(delta, "try-error") || inherits(implied, "try-error") || length(delta) == 0 ||
+      length(delta) != length(implied) || !all(vapply(delta, is.matrix, logical(1))))
+    return(NULL)
+
+  out <- 0
+  for (g in seq_along(delta)) {
+    variances <- diag(implied[[g]][["cov"]])
+    if (is.null(rownames(delta[[g]]))) return(NULL)
+    rowScale  <- vapply(rownames(delta[[g]]), .cfaMomentScale, numeric(1), variances = variances)
+    out       <- out + crossprod(delta[[g]] / rowScale)
+  }
+
+  return(out)
+}
+
+# units of a moment, from its lavaan name ("x1~~x2", "x1~1", "x1|t1", ...)
+.cfaMomentScale <- function(momentName, variances) {
+  vars <- if (grepl("~~", momentName, fixed = TRUE)) {
+    strsplit(momentName, "~~", fixed = TRUE)[[1]]
+  } else if (endsWith(momentName, "~1")) {
+    sub("~1$", "", momentName)
+  } else {
+    return(1) # thresholds and other moments are already standardized
+  }
+  if (!all(vars %in% names(variances))) return(1)
+  momentScale <- sqrt(prod(variances[vars])) # sqrt(v1 * v2) for a covariance, sqrt(v) for a mean
+  if (!is.finite(momentScale) || momentScale <= 0) return(1)
+  return(momentScale)
 }
 
 .cfaCalcSpecs <- function(dataset, options) {
@@ -512,19 +604,19 @@ confirmatoryFactorAnalysisInternal <- function(jaspResults, dataset, options, ..
 
 # Output functions ----
 .cfaContainerMain <- function(jaspResults, options, cfaResult) {
-  # Create main container
+  if (!is.null(jaspResults[["maincontainer"]])) return()
   jaspResults[["maincontainer"]] <- createJaspContainer(gettext("Model fit"), position = 1)
   jaspResults[["maincontainer"]]$info <- gettext("Tests and measures of how well the factor model reproduces the observed data.")
   jaspResults[["maincontainer"]]$dependOn(c(
     "factors", "secondOrder", "residualsCovarying", "meanStructure", "modelIdentification",
     "factorsUncorrelated", "packageMimiced", "estimator", "naAction", "seType", "bootstrapSamples",
-    "group", "invarianceTesting", "meanStructureInterceptFixedToZero", "dataType", "sampleSize"
+    "group", "invarianceTesting", "meanStructureInterceptFixedToZero", "standardized", "dataType", "sampleSize"
   ))
 }
 
 .cfaTableMain <- function(jaspResults, options, cfaResult) {
-  # Main table
-  # prepare table
+  if (!is.null(jaspResults[["maincontainer"]][["cfatab"]])) return()
+
   jaspResults[["maincontainer"]][["cfatab"]] <- maintab <- createJaspTable(gettext("Chi-square test"))
   maintab$dependOn(optionsFromObject = jaspResults[["maincontainer"]])
   maintab$info <- gettext("Chi-square test of the baseline model (the independence model) and of the factor model. A non-significant p-value for the factor model indicates that the model fits the data exactly, though this test is sensitive to sample size. The footnote reports the estimator, the test statistic and the standard error method that were used.")
@@ -586,8 +678,34 @@ confirmatoryFactorAnalysisInternal <- function(jaspResults, dataset, options, ..
 
     maintab$addFootnote(footnote)
 
+    if (isTRUE(cfaResult[["possiblyNotIdentified"]])) {
+      maintab$addFootnote(gettext("The model may not be identified. Some estimates and standard errors may be unreliable, and the degrees of freedom, p-value and fit measures may be incorrect. Check the indicators and constraints for each factor."),
+                          symbol = gettext("<em>Warning:</em>"))
+    }
   }
   return()
+}
+
+.cfaWarningsHtml <- function(jaspResults, options, cfaResult) {
+  messages <- cfaResult[["warnings"]]
+  if (!length(messages) || !is.null(jaspResults[["maincontainer"]][["warnings"]])) return()
+
+  if (options[["warnings"]]) {
+    items <- paste0("<li>", .cfaEscapeHtml(messages), "</li>", collapse = "")
+    text <- paste0("<ul>", items, "</ul>")
+  } else {
+    text <- gettext("Select 'Show warnings' under 'Additional Output' to see the warnings from model estimation.")
+  }
+
+  warningsHtml <- createJaspHtml(text = text, title = gettext("Warnings from lavaan"))
+  warningsHtml$dependOn("warnings")
+  jaspResults[["maincontainer"]][["warnings"]] <- warningsHtml
+}
+
+.cfaEscapeHtml <- function(x) {
+  x <- gsub("&", "&amp;", x, fixed = TRUE)
+  x <- gsub("<", "&lt;",  x, fixed = TRUE)
+  gsub(">", "&gt;", x, fixed = TRUE)
 }
 
 .cfaTableKMO <- function(jaspResults, options, cfaResult) {

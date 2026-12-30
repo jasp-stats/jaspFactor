@@ -45,3 +45,79 @@ test_that("Single-group CFA leaves gaps for omitted observations", {
   expect_true(is.na(scores[5, 1]))
   expect_equal(as.numeric(scores[-5, 1]), as.numeric(lavaan::lavPredict(fit)))
 })
+
+# The third orthogonal specific factor has just two indicators. Only the product
+# of their loadings is identified when the residual variances are free.
+.cfaBifactorData <- function() {
+  loadings <- cbind(
+    c(.48, .53, .44, .60, .47, .51, .45, .56),
+    c(.52, .46, .54, rep(0, 5)),
+    c(0, 0, 0, .41, .58, .53, 0, 0),
+    c(rep(0, 6), .5, .5)
+  )
+  sigma <- tcrossprod(loadings)
+  diag(sigma) <- 1
+  set.seed(4735)
+  data <- as.data.frame(matrix(rnorm(8000), ncol = 8) %*% chol(sigma))
+  names(data) <- paste0("x", 1:8)
+  data
+}
+
+.cfaBifactorOptions <- function() {
+  options <- jaspTools::analysisOptions("confirmatoryFactorAnalysis")
+  options$factors <- lapply(1:4, function(i) {
+    columns <- paste0("x", list(1:8, 1:3, 4:6, 7:8)[[i]])
+    list(indicators = list(value = as.list(columns), types = rep("scale", length(columns))),
+         name = paste0("Factor", i), title = paste("Factor", i))
+  })
+  options$factorsUncorrelated <- TRUE
+  options$modelIdentification <- "factorVariance"
+  options$packageMimiced <- "mplus"
+  options$standardized <- "all"
+  options
+}
+
+.cfaFootnotes <- function(output) {
+  vapply(output[["maincontainer_cfatab"]][["footnotes"]], function(note) note[["text"]], character(1))
+}
+
+test_that("CFA warns about an unidentified bifactor model with Mplus mimicry (jasp-issues#4735)", {
+  result <- jaspTools::runAnalysis("confirmatoryFactorAnalysis", .cfaBifactorData(), .cfaBifactorOptions())
+  expect_identical(result[["status"]], "complete")
+  output <- result[["results"]][["maincontainer"]][["collection"]]
+  expect_equal(output[["maincontainer_cfatab"]][["data"]][[2]][["df"]], 12)
+  expect_true(any(grepl("may not be identified", .cfaFootnotes(output))))
+})
+
+test_that("CFA offers the original estimation warnings on request (jasp-issues#4735)", {
+  options <- .cfaBifactorOptions()
+  options$packageMimiced <- "lavaan"
+  data <- .cfaBifactorData()
+  result <- jaspTools::runAnalysis("confirmatoryFactorAnalysis", data, options)
+  output <- result[["results"]][["maincontainer"]][["collection"]]
+  expect_match(output[["maincontainer_warnings"]][["text"]], "Show warnings")
+  expect_false(grepl("information matrix", output[["maincontainer_warnings"]][["text"]]))
+
+  options$warnings <- TRUE
+  result <- jaspTools::runAnalysis("confirmatoryFactorAnalysis", data, options)
+  output <- result[["results"]][["maincontainer"]][["collection"]]
+  expect_false(grepl("Show warnings", output[["maincontainer_warnings"]][["text"]]))
+  expect_true(any(grepl("may not be identified", .cfaFootnotes(output))))
+  expect_match(output[["maincontainer_warnings"]][["text"]], "information matrix")
+})
+
+test_that("CFA accounts for equality constraints when checking identification (jasp-issues#4735)", {
+  model <- "G =~ x1 + x2 + x3 + x4 + x5 + x6 + x7 + x8
+            A =~ x1 + x2 + x3
+            B =~ x4 + x5 + x6
+            C =~ a*x7 + a*x8"
+  fit <- lavaan::cfa(model, data = .cfaBifactorData(), orthogonal = TRUE, std.lv = TRUE)
+  expect_false(jaspFactor:::.cfaPossiblyNotIdentified(fit))
+
+  model <- "A =~ x1 + x2 + x3
+            B =~ x4 + x5 + x6
+            C =~ x7 + x8 + x9"
+  fit <- lavaan::cfa(model, data = lavaan::HolzingerSwineford1939, group = "school",
+                     group.equal = c("loadings", "intercepts"), effect.coding = "loadings")
+  expect_false(jaspFactor:::.cfaPossiblyNotIdentified(fit))
+})

@@ -210,6 +210,7 @@ Form
 				}
 			}
 			CheckBox { label: qsTr("Show lavaan syntax")         ; name: "lavaanSyntax"; info: qsTr("Display the lavaan model syntax that would be needed to run the model in R.") }
+			CheckBox { label: qsTr("Show warnings")              ; name: "warnings"; info: qsTr("Display the warnings that lavaan produced while fitting the model. When this option is off, a note in Model fit indicates whether there were warnings.") }
 		}
 	}
 

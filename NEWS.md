@@ -15,6 +15,11 @@
 
 # jaspFactor (development version)
 
+## Fixed
+
+- Localize factor and component names in the too-many-dimensions error message.
+
+
 ## Added
 * Latent Class Analysis ([PR #346](https://github.com/jasp-stats/jaspFactor/pull/346)).
 * EFA, PCA: the saved component/factor scores can be computed with the missing values replaced by the mean or median of the variable (like the impute option of psych), so that cases with missing values also get a score. This is only used with pairwise deletion and, in contrast to psych, does not change the scores of the other cases ([jasp-issues#4621](https://github.com/jasp-stats/jasp-issues/issues/4621)).

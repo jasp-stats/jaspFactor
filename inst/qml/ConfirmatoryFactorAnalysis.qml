@@ -191,7 +191,7 @@ Form
 			CheckBox { label: qsTr("R-Squared")                 ; name: "rSquared"; info: qsTr("Display the proportion of variance in each indicator that is explained by all predictors (the factors).") }
 			CheckBox { name: "averageVarianceExtracted"; label: qsTr("Average variance extracted (AVE)"); info: qsTr("Display the average variance extracted: the amount of variance that is captured by a construct in relation to the amount of variance due to measurement error. Used to evaluate convergent validity.") }
 			CheckBox { name: "heterotraitMonotraitRatio"; label: qsTr("Heterotrait-monotrait ratio (HTMT)"); info: qsTr("Display the heterotrait-monotrait ratio, a measure of the similarity between latent variables, to assess discriminant validity (Henseler et al., 2015). If the HTMT is clearly smaller than one, discriminant validity can be regarded as established.") }
-			CheckBox { name: "reliability";		label: qsTr("Reliability"); info: qsTr("Display the reliability: the relative amount of test score variance that is explained by the factor(s). Contains coefficient omega (McDonald's) for each indicator group and in total and, if a second-order factor is specified, the omega of the second-order factor. Also provides coefficient alpha (Cronbach's). Note that the total test score variance in the denominator of the reliability equation is the observed test score variance, that is, the summed observed covariance matrix.") }
+			CheckBox { name: "reliability";		label: qsTr("Reliability"); info: qsTr("Show alpha and omega for observed item sums. For the second-order score, compare omega total and omega hierarchical for the same items. A separate all-items score appears if the second-order score excludes any items.") }
 		}
 		Group
 		{

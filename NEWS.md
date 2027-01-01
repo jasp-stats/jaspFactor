@@ -16,6 +16,7 @@
 # jaspFactor (development version)
 
 ## Added
+* Confirmatory Factor Analysis now shows omega total and omega hierarchical side by side for the same second-order score. When that score covers only some of the items, the Reliability table also shows the score for all items ([jasp-issues#4777](https://github.com/jasp-stats/jasp-issues/issues/4777)).
 * Latent Class Analysis ([PR #346](https://github.com/jasp-stats/jaspFactor/pull/346)).
 * EFA, PCA: the saved component/factor scores can be computed with the missing values replaced by the mean or median of the variable (like the impute option of psych), so that cases with missing values also get a score. This is only used with pairwise deletion and, in contrast to psych, does not change the scores of the other cases ([jasp-issues#4621](https://github.com/jasp-stats/jasp-issues/issues/4621)).
 * EFA: Schmid-Leiman transformation of an oblique solution with at least three factors, with the loadings on the general factor and on the residualized group factors ([jasp-issues#4621](https://github.com/jasp-stats/jasp-issues/issues/4621)).

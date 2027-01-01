@@ -1700,12 +1700,18 @@ confirmatoryFactorAnalysisInternal <- function(jaspResults, dataset, options, ..
   if (is.null(cfaResult) || !options[["reliability"]] || !is.null(jaspResults[["resRelTable"]])) return()
 
   relTable <- createJaspTable(gettext("Reliability"), position = 4.3)
-  relTable$info <- gettext("Reliability of each factor and in total. Coefficient \u03C9 (omega) allows for congeneric indicators (unequal loadings) and, with a second-order factor, is also given for the second-order factor. Coefficient \u03B1 (alpha) assumes tau-equivalence (equal loadings). The total test score variance in the denominator is the observed test score variance, i.e., the summed observed covariance matrix. Values above .7 are commonly considered acceptable.")
+  secondOrder <- length(cfaResult[["spec"]][["soIndics"]]) > 0L
+  relTable$info <- gettext("Reliability of observed item sums. Omega allows unequal loadings. Alpha assumes equal loadings. The denominator is the observed variance of the item sum.")
   if (options[["group"]] != "") {
     relTable$addColumnInfo(name = "group", title = gettext("Group"), type = "string", combine = TRUE)
   }
   relTable$addColumnInfo(name = "factor", title = "", type = "string")
-  relTable$addColumnInfo(name = "rel", title = gettextf("Coefficient %s", "\u03C9"), type = "number")
+  # With cross-loadings, each subscale's omega counts only its own factor's contribution.
+  total <- secondOrder && !anyDuplicated(cfaResult[["spec"]][["variables"]])
+  omegaTitle <- if (total) gettextf("%s total", "\u03C9") else gettextf("Coefficient %s", "\u03C9")
+  relTable$addColumnInfo(name = "rel", title = omegaTitle, type = "number")
+  if (secondOrder)
+    relTable$addColumnInfo(name = "omegaH", title = gettextf("%s hierarchical", "\u03C9"), type = "number")
   relTable$addColumnInfo(name = "alpha", title = gettextf("Coefficient %s", "\u03B1"), type = "number")
   relTable$dependOn(c("factors", "secondOrder", "residualsCovarying", "meanStructure", "modelIdentification", "factorsUncorrelated",
                       "packageMimiced", "estimator", "naAction", "group", "invarianceTesting", "reliability", "meanStructureInterceptFixedToZero"))
@@ -1720,7 +1726,12 @@ confirmatoryFactorAnalysisInternal <- function(jaspResults, dataset, options, ..
 
   nfac <- length(cfaResult[["spec"]][["latents"]])
   ncomp <- ncol(rel[["omega"]])
-  labels <- c(vapply(options[["factors"]], function(x) x[["title"]], ""), colnames(rel[["omega"]])[-seq_len(nfac)])
+  extra <- colnames(rel[["omega"]])[-seq_len(nfac)]
+  if (secondOrder) {
+    extra <- c(if (length(extra) == 2L) gettext("All items"), gettext("Second-order"))
+    relTable$addFootnote(gettext("For the second-order score, the first omega column includes all common variance in the sum of the selected items. Omega hierarchical includes only the variance explained by the second-order factor."))
+  }
+  labels <- c(vapply(options[["factors"]], function(x) x[["title"]], ""), extra)
 
   if (options$group != "") {
     groups <- cfaResult[["lav"]]@Data@group.label
@@ -1728,14 +1739,14 @@ confirmatoryFactorAnalysisInternal <- function(jaspResults, dataset, options, ..
   }
   relTable[["factor"]] <- rep(labels, nrow(rel[["omega"]]))
   relTable[["rel"]]    <- c(t(rel[["omega"]]))
+  if (secondOrder)
+    relTable[["omegaH"]] <- c(t(rel[["omegaH"]]))
   relTable[["alpha"]]  <- c(t(rel[["alpha"]]))
 
 }
 
-# Reliability coefficients of the first-order factors, of all items ("total", multi-factor models) and of the
-# second-order factor ("SecondOrder"), as matrices with one row per group and one column per composite.
-# Omega takes the composite's own factor(s) as true score; the "SecondOrder" omega is the share of its items'
-# composite variance due to the second-order factor. Alpha is not defined for the second-order factor (NA).
+# One row per group and one column per item sum. When the second-order score
+# includes all items, the two omega coefficients share the same total score row.
 # A factor with a single indicator gets NA, like semTools' default dropSingle.
 .cfaReliabilityCoefficients <- function(fit, latents) {
 
@@ -1744,7 +1755,12 @@ confirmatoryFactorAnalysisInternal <- function(jaspResults, dataset, options, ..
   indics   <- lapply(setNames(latents, latents), function(f) loadings$rhs[loadings$lhs == f])
   soFacs   <- loadings$rhs[loadings$lhs == "SecondOrder"]
 
-  comps    <- c(latents, if (length(latents) > 1L) "total", if (length(soFacs) > 0L) "SecondOrder")
+  allItems <- unique(unlist(indics, use.names = FALSE))
+  soItems  <- unique(unlist(indics[soFacs], use.names = FALSE))
+  separate <- length(soFacs) > 0L && !setequal(allItems, soItems)
+  hasTotal <- length(latents) > 1L || length(soFacs) > 0L
+  comps    <- c(latents, if (hasTotal) "total", if (separate) "SecondOrder")
+  soScore  <- if (separate) "SecondOrder" else "total"
   ngroups  <- lavaan::lavInspect(fit, "ngroups")
   emptyRel <- matrix(NA_real_, nrow = ngroups, ncol = length(comps), dimnames = list(NULL, comps))
   fill     <- function(values) { # values: a named list (or vector) of per-group coefficients
@@ -1755,17 +1771,30 @@ confirmatoryFactorAnalysisInternal <- function(jaspResults, dataset, options, ..
   }
 
   multi <- latents[lengths(indics) > 1L]
+  # semTools cannot compute observed-scale omega for a mix of continuous and ordinal items.
+  ordinal <- soItems %in% lavaan::lavNames(fit, "ov.ord")
+  canComputeHigher <- length(soFacs) > 0L && (all(ordinal) || !any(ordinal))
 
   if (utils::packageVersion("semTools") < "0.5.8") {
     # dropSingle = FALSE keeps the items of single-indicator factors in "total", as semTools >= 0.5-8 does
-    asList <- function(res) {
-      res <- if (is.data.frame(res)) as.list(res[setdiff(names(res), "group")]) else as.list(res)
-      res[setdiff(names(res), setdiff(latents, multi))]
+    coefficients <- function(tau.eq) {
+      res <- semTools::compRelSEM(fit, return.total = TRUE, tau.eq = tau.eq, dropSingle = FALSE)
+      res <- as.list(res[setdiff(names(res), c("group", setdiff(latents, multi)))])
+      if (separate && canComputeHigher) {
+        selected <- semTools::compRelSEM(fit, return.total = -1, tau.eq = tau.eq, dropSingle = FALSE,
+                                         omit.indicators = setdiff(allItems, soItems))
+        res[["SecondOrder"]] <- selected[["total"]]
+      }
+      fill(res)
     }
-    alpha  <- semTools::compRelSEM(fit, return.total = TRUE, tau.eq = TRUE, dropSingle = FALSE)
-    omega  <- if (length(soFacs) == 0L) semTools::compRelSEM(fit, return.total = TRUE, dropSingle = FALSE)
-              else                      semTools::compRelSEM(fit, return.total = TRUE, dropSingle = FALSE, higher = "SecondOrder")
-    return(list(omega = fill(asList(omega)), alpha = fill(asList(alpha))))
+    omegaH <- emptyRel
+    if (canComputeHigher) {
+      # For ordinal items, 0.5-7 skips higher-order omega when also computing the total.
+      higher <- semTools::compRelSEM(fit, higher = "SecondOrder", dropSingle = FALSE,
+                                     omit.indicators = setdiff(allItems, soItems))
+      omegaH[, soScore] <- higher[["SecondOrder"]]
+    }
+    return(list(omega = coefficients(FALSE), omegaH = omegaH, alpha = coefficients(TRUE)))
   }
 
   # semTools >= 0.5-8 rewrote compRelSEM: by default a higher-order factor is the only source of true-score
@@ -1773,32 +1802,37 @@ confirmatoryFactorAnalysisInternal <- function(jaspResults, dataset, options, ..
   # Explicit composites (W) and true-score factors (true) give the coefficients described above.
   compIndics <- indics[multi]
   true       <- setNames(as.list(multi), multi)
-  if (length(latents) > 1L) {
-    compIndics[["total"]] <- unique(unlist(indics))
+  if (hasTotal) {
+    compIndics[["total"]] <- allItems
     true[["total"]]       <- latents
   }
-  W <- function(cs) paste0(cs, " <~ ", vapply(compIndics[cs], paste, "", collapse = " + "), collapse = "\n")
-  alphaComps <- names(compIndics)
-  if (length(soFacs) > 0L) {
-    compIndics[["SecondOrder"]] <- unique(unlist(indics[soFacs]))
-    true[["SecondOrder"]]       <- "SecondOrder"
+  if (separate) {
+    compIndics[["SecondOrder"]] <- soItems
+    # Include any other factors that cross-load on the selected items.
+    true[["SecondOrder"]] <- names(Filter(function(items) any(items %in% soItems), indics))
   }
-
-  omega <- semTools::compRelSEM(fit, W = W(names(compIndics)), true = true)
-  if (length(alphaComps) == 0L) {
+  W <- function(cs) paste0(cs, " <~ ", vapply(compIndics[cs], paste, "", collapse = " + "), collapse = "\n")
+  scores <- names(compIndics)
+  omega <- semTools::compRelSEM(fit, W = W(scores), true = true)
+  omegaH <- emptyRel
+  if (canComputeHigher) {
+    higher <- semTools::compRelSEM(fit, W = W(soScore), true = setNames(list("SecondOrder"), soScore))
+    omegaH[, soScore] <- as.numeric(higher[[soScore]])
+  }
+  if (length(scores) == 0L) {
     alpha <- NULL
   } else if (lavaan::lavInspect(fit, "categorical")) {
     # semTools >= 0.5-8 refuses alpha of ordinal items on their observed scale; 0.5-7 took it from the raw data
     rawData <- lavaan::lavInspect(fit, "data", drop.list.single.group = FALSE)
-    alpha   <- lapply(compIndics[alphaComps], function(items) vapply(rawData, function(x) {
+    alpha   <- lapply(compIndics, function(items) vapply(rawData, function(x) {
       # the data keep their missing values under pairwise deletion
       S <- stats::cov(x[, items, drop = FALSE], use = "pairwise.complete.obs")
       length(items) / (length(items) - 1) * (1 - sum(diag(S)) / sum(S))
     }, numeric(1)))
   } else {
-    alpha <- semTools::compRelSEM(fit, W = W(alphaComps), tau.eq = TRUE)
+    alpha <- semTools::compRelSEM(fit, W = W(scores), tau.eq = TRUE)
   }
-  return(list(omega = fill(omega), alpha = fill(alpha)))
+  return(list(omega = fill(omega), omegaH = omegaH, alpha = fill(alpha)))
 }
 
 .cfaScoreColumns <- function(fit, n) {

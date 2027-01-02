@@ -10,7 +10,7 @@ msgstr ""
 "Language-Team: Swedish <https://hosted.weblate.org/projects/jasp/jaspfactor-"
 "qml/sv/>\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"PO-Revision-Date: 2027-01-02 09:15+0000\n"
+"PO-Revision-Date: 2027-01-02 09:18+0000\n"
 "X-Generator: Weblate 2027.1.0.dev0\n"
 
 msgctxt "Description|"
@@ -151,7 +151,7 @@ msgstr "Visa medelvärden"
 
 msgctxt "ConfirmatoryFactorAnalysis|"
 msgid "Advanced"
-msgstr ""
+msgstr "Avancerat"
 
 msgctxt "ConfirmatoryFactorAnalysis|"
 msgid "None"
@@ -287,7 +287,7 @@ msgstr "Lavaan"
 
 msgctxt "ConfirmatoryFactorAnalysis|"
 msgid "Bootstrap"
-msgstr ""
+msgstr "Bootstrap"
 
 msgctxt "ConfirmatoryFactorAnalysis|"
 msgid "Missing data handling"
@@ -347,7 +347,7 @@ msgstr ""
 
 msgctxt "ConfirmatoryFactorAnalysis|"
 msgid "Sample size"
-msgstr ""
+msgstr "Stickprovsstorlek"
 
 msgctxt "ConfirmatoryFactorAnalysis|"
 msgid "Mimic"
@@ -431,11 +431,11 @@ msgstr ""
 
 msgctxt "ExploratoryFactorAnalysis|"
 msgid "Sample size"
-msgstr ""
+msgstr "Stickprovsstorlek"
 
 msgctxt "PrincipalComponentAnalysis|"
 msgid "Data"
-msgstr ""
+msgstr "Data"
 
 msgctxt "PrincipalComponentAnalysis|"
 msgid "Raw"
@@ -447,7 +447,7 @@ msgstr ""
 
 msgctxt "PrincipalComponentAnalysis|"
 msgid "Sample size"
-msgstr ""
+msgstr "Stickprovsstorlek"
 
 msgctxt "PcaEfaAnalysisOptions|"
 msgid "Analysis Options"
@@ -881,7 +881,7 @@ msgstr "Visar en tabell med residualvarianser och residualkorrelationer."
 
 msgctxt "PcaEfaOutputOptions|"
 msgid "Parallel analysis"
-msgstr ""
+msgstr "Parallellanalys"
 
 msgctxt "PcaEfaOutputOptions|"
 msgid ""
@@ -897,11 +897,11 @@ msgstr ""
 
 msgctxt "PcaEfaOutputOptions|"
 msgid "Based on PC"
-msgstr ""
+msgstr "Baserat på PC"
 
 msgctxt "PcaEfaOutputOptions|"
 msgid "Based on FA"
-msgstr ""
+msgstr "Baserat på FA"
 
 msgctxt "PcaEfaOutputOptions|"
 msgid "Plots"
@@ -1100,7 +1100,7 @@ msgstr "Här väljer du de variabler som ska ingå i analysen"
 
 msgctxt "PcaEfaVariables|"
 msgid "Data Type"
-msgstr ""
+msgstr "Datatyp"
 
 msgctxt "PcaEfaVariables|"
 msgid ""
@@ -1122,11 +1122,11 @@ msgstr ""
 
 msgctxt "PcaEfaVariables|"
 msgid "Sample size"
-msgstr ""
+msgstr "Stickprovsstorlek"
 
 msgctxt "ConfirmatoryFactorAnalysis|"
 msgid "Data Type"
-msgstr ""
+msgstr "Datatyp"
 
 msgctxt "ConfirmatoryFactorAnalysis|"
 msgid "Estimator\t             "
@@ -1142,7 +1142,7 @@ msgstr "Lägger till skattade faktorpoäng som nya kolumner i datamängden"
 
 msgctxt "ConfirmatoryFactorAnalysis|"
 msgid "Prefix"
-msgstr ""
+msgstr "Prefix"
 
 msgctxt "ConfirmatoryFactorAnalysis|"
 msgid "FS"
@@ -1150,7 +1150,7 @@ msgstr "FS"
 
 msgctxt "ExploratoryFactorAnalysis|"
 msgid "In this box, the variables to perform the analysis on are selected"
-msgstr ""
+msgstr "Här väljer du de variabler som ska ingå i analysen"
 
 msgctxt "ExploratoryFactorAnalysis|"
 msgid ""
@@ -1158,10 +1158,13 @@ msgid ""
 "variables in columns, or whether the data is a variance-covariance matrix. "
 "For the latter, the sample size is required."
 msgstr ""
+"Anger om indata är rådata, med observationer i rader och variabler i "
+"kolumner, eller en varians–kovariansmatris. För en matris måste "
+"stickprovsstorleken anges."
 
 msgctxt "PrincipalComponentAnalysis|"
 msgid "In this box, the variables to perform the analysis on are selected"
-msgstr ""
+msgstr "Här väljer du de variabler som ska ingå i analysen"
 
 msgctxt "PrincipalComponentAnalysis|"
 msgid ""
@@ -1169,6 +1172,9 @@ msgid ""
 "variables in columns, or whether the data is a variance-covariance matrix. "
 "For the latter, the sample size is required."
 msgstr ""
+"Anger om indata är rådata, med observationer i rader och variabler i "
+"kolumner, eller en varians–kovariansmatris. För en matris måste "
+"stickprovsstorleken anges."
 
 msgctxt "Description|"
 msgid "Latent Class Analysis"

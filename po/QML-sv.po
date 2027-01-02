@@ -10,7 +10,7 @@ msgstr ""
 "Language-Team: Swedish <https://hosted.weblate.org/projects/jasp/jaspfactor-"
 "qml/sv/>\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"PO-Revision-Date: 2027-01-02 09:09+0000\n"
+"PO-Revision-Date: 2027-01-02 09:15+0000\n"
 "X-Generator: Weblate 2027.1.0.dev0\n"
 
 msgctxt "Description|"
@@ -35,11 +35,11 @@ msgstr "Andra ordningens faktor"
 
 msgctxt "ConfirmatoryFactorAnalysis|"
 msgid "Second-Order"
-msgstr ""
+msgstr "Andra ordningen"
 
 msgctxt "ConfirmatoryFactorAnalysis|"
 msgid "Model Options"
-msgstr ""
+msgstr "Modellalternativ"
 
 msgctxt "ConfirmatoryFactorAnalysis|"
 msgid "Include mean structure"
@@ -47,7 +47,7 @@ msgstr "Inkludera medelvärdesstruktur"
 
 msgctxt "ConfirmatoryFactorAnalysis|"
 msgid "Assume factors uncorrelated"
-msgstr ""
+msgstr "Anta okorrelerade faktorer"
 
 msgctxt "ConfirmatoryFactorAnalysis|"
 msgid "Fix exogenous covariates"
@@ -55,7 +55,7 @@ msgstr "Fixera exogena kovariater"
 
 msgctxt "ConfirmatoryFactorAnalysis|"
 msgid "Factor variances"
-msgstr ""
+msgstr "Faktorvarianser"
 
 msgctxt "ConfirmatoryFactorAnalysis|"
 msgid "Marker variable"
@@ -63,11 +63,11 @@ msgstr "Markörvariabel"
 
 msgctxt "ConfirmatoryFactorAnalysis|"
 msgid "Effects coding"
-msgstr ""
+msgstr "Effektkodning"
 
 msgctxt "ConfirmatoryFactorAnalysis|"
 msgid "Residual Covariances"
-msgstr ""
+msgstr "Residualkovarianser"
 
 msgctxt "ConfirmatoryFactorAnalysis|"
 msgid "Additional Output"
@@ -75,7 +75,7 @@ msgstr ""
 
 msgctxt "ConfirmatoryFactorAnalysis|"
 msgid "Additional fit measures"
-msgstr ""
+msgstr "Ytterligare anpassningsmått"
 
 msgctxt "ConfirmatoryFactorAnalysis|"
 msgid "R-Squared"
@@ -83,11 +83,11 @@ msgstr ""
 
 msgctxt "ConfirmatoryFactorAnalysis|"
 msgid "Implied covariance matrix"
-msgstr ""
+msgstr "Modellimplicerad kovariansmatris"
 
 msgctxt "ConfirmatoryFactorAnalysis|"
 msgid "Residual covariance matrix"
-msgstr ""
+msgstr "Residualkovariansmatris"
 
 msgctxt "ConfirmatoryFactorAnalysis|"
 msgid "Modification indices"
@@ -99,7 +99,7 @@ msgstr "Gränsvärde"
 
 msgctxt "ConfirmatoryFactorAnalysis|"
 msgid "Show lavaan syntax"
-msgstr ""
+msgstr "Visa lavaan-syntax"
 
 msgctxt "ConfirmatoryFactorAnalysis|"
 msgid "Multigroup CFA"
@@ -115,7 +115,7 @@ msgstr "Invariansprövning"
 
 msgctxt "ConfirmatoryFactorAnalysis|"
 msgid "Configural"
-msgstr ""
+msgstr "Konfigural"
 
 msgctxt "ConfirmatoryFactorAnalysis|"
 msgid "Metric"
@@ -123,11 +123,11 @@ msgstr ""
 
 msgctxt "ConfirmatoryFactorAnalysis|"
 msgid "Scalar"
-msgstr ""
+msgstr "Skalär"
 
 msgctxt "ConfirmatoryFactorAnalysis|"
 msgid "Strict"
-msgstr ""
+msgstr "Strikt"
 
 msgctxt "ConfirmatoryFactorAnalysis|"
 msgid "Plots"
@@ -135,11 +135,11 @@ msgstr ""
 
 msgctxt "ConfirmatoryFactorAnalysis|"
 msgid "Misfit plot"
-msgstr ""
+msgstr "Diagram över bristande anpassning"
 
 msgctxt "ConfirmatoryFactorAnalysis|"
 msgid "Model plot"
-msgstr ""
+msgstr "Modelldiagram"
 
 msgctxt "ConfirmatoryFactorAnalysis|"
 msgid "Standardized"
@@ -147,7 +147,7 @@ msgstr ""
 
 msgctxt "ConfirmatoryFactorAnalysis|"
 msgid "Show means"
-msgstr ""
+msgstr "Visa medelvärden"
 
 msgctxt "ConfirmatoryFactorAnalysis|"
 msgid "Advanced"
@@ -159,11 +159,11 @@ msgstr ""
 
 msgctxt "ConfirmatoryFactorAnalysis|"
 msgid "Mplus"
-msgstr ""
+msgstr "Mplus"
 
 msgctxt "ConfirmatoryFactorAnalysis|"
 msgid "EQS"
-msgstr ""
+msgstr "EQS"
 
 msgctxt "ConfirmatoryFactorAnalysis|"
 msgid "Standard"
@@ -171,27 +171,27 @@ msgstr ""
 
 msgctxt "ConfirmatoryFactorAnalysis|"
 msgid "Robust"
-msgstr ""
+msgstr "Robust"
 
 msgctxt "ConfirmatoryFactorAnalysis|"
 msgid "ML"
-msgstr ""
+msgstr "ML"
 
 msgctxt "ConfirmatoryFactorAnalysis|"
 msgid "GLS"
-msgstr ""
+msgstr "GLS"
 
 msgctxt "ConfirmatoryFactorAnalysis|"
 msgid "WLS"
-msgstr ""
+msgstr "WLS"
 
 msgctxt "ConfirmatoryFactorAnalysis|"
 msgid "ULS"
-msgstr ""
+msgstr "ULS"
 
 msgctxt "ConfirmatoryFactorAnalysis|"
 msgid "DWLS"
-msgstr ""
+msgstr "DWLS"
 
 msgctxt "ConfirmatoryFactorAnalysis|"
 msgid "Standardization"
@@ -199,7 +199,7 @@ msgstr "Standardisering"
 
 msgctxt "ConfirmatoryFactorAnalysis|"
 msgid "Latents"
-msgstr ""
+msgstr "Latenta variabler"
 
 msgctxt "ConfirmatoryFactorAnalysis|"
 msgid "All"
@@ -207,7 +207,7 @@ msgstr ""
 
 msgctxt "ConfirmatoryFactorAnalysis|"
 msgid "Options"
-msgstr ""
+msgstr "Alternativ"
 
 msgctxt "ConfirmatoryFactorAnalysis|"
 msgid "Fix manifest intercepts to zero"
@@ -223,15 +223,15 @@ msgstr ""
 
 msgctxt "ConfirmatoryFactorAnalysis|"
 msgid "Residual variances"
-msgstr ""
+msgstr "Residualvarianser"
 
 msgctxt "ConfirmatoryFactorAnalysis|"
 msgid "Correlate exogenous latents"
-msgstr ""
+msgstr "Korrelera exogena latenta variabler"
 
 msgctxt "ConfirmatoryFactorAnalysis|"
 msgid "Add thresholds"
-msgstr ""
+msgstr "Lägg till tröskelvärden"
 
 msgctxt "ConfirmatoryFactorAnalysis|"
 msgid "Add scalings parameters"
@@ -239,7 +239,7 @@ msgstr "Lägg till skalningsparametrar"
 
 msgctxt "ConfirmatoryFactorAnalysis|"
 msgid "Correlate dependent variables"
-msgstr ""
+msgstr "Korrelera beroende variabler"
 
 msgctxt "ExploratoryFactorAnalysis|"
 msgid "Variables"
@@ -255,7 +255,7 @@ msgstr "Utforska dolda strukturer i data"
 
 msgctxt "ConfirmatoryFactorAnalysis|"
 msgid "Font size"
-msgstr ""
+msgstr "Teckenstorlek"
 
 msgctxt "ConfirmatoryFactorAnalysis|"
 msgid "Show variances"
@@ -267,7 +267,7 @@ msgstr "Rotera diagram"
 
 msgctxt "ConfirmatoryFactorAnalysis|"
 msgid "Show parameter estimates"
-msgstr ""
+msgstr "Visa parameterskattningar"
 
 msgctxt "ConfirmatoryFactorAnalysis|"
 msgid "Model identification"
@@ -275,15 +275,15 @@ msgstr "Modellidentifiering"
 
 msgctxt "ConfirmatoryFactorAnalysis|"
 msgid "Kaiser-Meyer-Olkin (KMO) test"
-msgstr ""
+msgstr "Kaiser–Meyer–Olkins test (KMO)"
 
 msgctxt "ConfirmatoryFactorAnalysis|"
 msgid "Bartlett's test of sphericity"
-msgstr ""
+msgstr "Bartletts sfäricitetstest"
 
 msgctxt "ConfirmatoryFactorAnalysis|"
 msgid "Lavaan"
-msgstr ""
+msgstr "Lavaan"
 
 msgctxt "ConfirmatoryFactorAnalysis|"
 msgid "Bootstrap"
@@ -291,7 +291,7 @@ msgstr ""
 
 msgctxt "ConfirmatoryFactorAnalysis|"
 msgid "Missing data handling"
-msgstr ""
+msgstr "Hantering av saknade data"
 
 msgctxt "ConfirmatoryFactorAnalysis|"
 msgid "FIML"
@@ -303,7 +303,7 @@ msgstr ""
 
 msgctxt "ConfirmatoryFactorAnalysis|"
 msgid "Pairwise"
-msgstr ""
+msgstr "Parvis"
 
 msgctxt "ConfirmatoryFactorAnalysis|"
 msgid "Two-stage"
@@ -319,7 +319,7 @@ msgstr "Utan exogena kovariater"
 
 msgctxt "ConfirmatoryFactorAnalysis|"
 msgid "Average variance extracted (AVE)"
-msgstr ""
+msgstr "Genomsnittlig extraherad varians (AVE)"
 
 msgctxt "ConfirmatoryFactorAnalysis|"
 msgid "Heterotrait-monotrait ratio (HTMT)"
@@ -327,7 +327,7 @@ msgstr ""
 
 msgctxt "ConfirmatoryFactorAnalysis|"
 msgid "Reliability"
-msgstr ""
+msgstr "Reliabilitet"
 
 msgctxt "ConfirmatoryFactorAnalysis|"
 msgid "Fix mean of manifest intercepts to zero"
@@ -351,7 +351,7 @@ msgstr ""
 
 msgctxt "ConfirmatoryFactorAnalysis|"
 msgid "Mimic"
-msgstr ""
+msgstr "Efterlikna"
 
 msgctxt "ConfirmatoryFactorAnalysis|"
 msgid "Default"
@@ -359,51 +359,51 @@ msgstr ""
 
 msgctxt "ConfirmatoryFactorAnalysis|"
 msgid "DLS"
-msgstr ""
+msgstr "DLS"
 
 msgctxt "ConfirmatoryFactorAnalysis|"
 msgid "PML"
-msgstr ""
+msgstr "PML"
 
 msgctxt "ConfirmatoryFactorAnalysis|"
 msgid "MLM"
-msgstr ""
+msgstr "MLM"
 
 msgctxt "ConfirmatoryFactorAnalysis|"
 msgid "MLMV"
-msgstr ""
+msgstr "MLMV"
 
 msgctxt "ConfirmatoryFactorAnalysis|"
 msgid "MLMVS"
-msgstr ""
+msgstr "MLMVS"
 
 msgctxt "ConfirmatoryFactorAnalysis|"
 msgid "MLF"
-msgstr ""
+msgstr "MLF"
 
 msgctxt "ConfirmatoryFactorAnalysis|"
 msgid "MLR"
-msgstr ""
+msgstr "MLR"
 
 msgctxt "ConfirmatoryFactorAnalysis|"
 msgid "WLSM"
-msgstr ""
+msgstr "WLSM"
 
 msgctxt "ConfirmatoryFactorAnalysis|"
 msgid "WLSMV"
-msgstr ""
+msgstr "WLSMV"
 
 msgctxt "ConfirmatoryFactorAnalysis|"
 msgid "ULSM"
-msgstr ""
+msgstr "ULSM"
 
 msgctxt "ConfirmatoryFactorAnalysis|"
 msgid "ULSMV"
-msgstr ""
+msgstr "ULSMV"
 
 msgctxt "ConfirmatoryFactorAnalysis|"
 msgid "Click for more information"
-msgstr ""
+msgstr "Klicka för mer information"
 
 msgctxt "ConfirmatoryFactorAnalysis|"
 msgid "Standard errors"
@@ -419,7 +419,7 @@ msgstr "     Konfidensnivå"
 
 msgctxt "ExploratoryFactorAnalysis|"
 msgid "Data"
-msgstr ""
+msgstr "Data"
 
 msgctxt "ExploratoryFactorAnalysis|"
 msgid "Raw"
@@ -483,7 +483,7 @@ msgstr ""
 
 msgctxt "PcaEfaAnalysisOptions|"
 msgid "none"
-msgstr ""
+msgstr "ingen"
 
 msgctxt "PcaEfaAnalysisOptions|"
 msgid "No rotation method is selected."
@@ -592,7 +592,7 @@ msgstr "Underlag för att dela upp data i komponenter eller faktorer."
 
 msgctxt "PcaEfaAnalysisOptions|"
 msgid "Correlation matrix"
-msgstr ""
+msgstr "Korrelationsmatris"
 
 msgctxt "PcaEfaAnalysisOptions|"
 msgid ""
@@ -646,7 +646,7 @@ msgstr ""
 
 msgctxt "PcaEfaAnalysisOptions|"
 msgid "Maximum likelihood"
-msgstr ""
+msgstr "Maximum likelihood"
 
 msgctxt "PcaEfaAnalysisOptions|"
 msgid "Perform a maximum likelihood factor analysis (ml)."
@@ -729,7 +729,7 @@ msgstr ""
 
 msgctxt "PcaEfaNumberFactors|"
 msgid "Parallel analysis"
-msgstr ""
+msgstr "Parallellanalys"
 
 msgctxt "PcaEfaNumberFactors|"
 msgid ""
@@ -747,11 +747,11 @@ msgstr ""
 
 msgctxt "PcaEfaNumberFactors|"
 msgid "Based on PC"
-msgstr ""
+msgstr "Baserat på PC"
 
 msgctxt "PcaEfaNumberFactors|"
 msgid "Based on FA"
-msgstr ""
+msgstr "Baserat på FA"
 
 msgctxt "PcaEfaNumberFactors|"
 msgid "Eigenvalues"
@@ -850,7 +850,7 @@ msgstr "Komponentkorrelationer"
 
 msgctxt "PcaEfaOutputOptions|"
 msgid "Factor correlations"
-msgstr ""
+msgstr "Faktorkorrelationer"
 
 msgctxt "PcaEfaOutputOptions|"
 msgid ""
@@ -860,7 +860,7 @@ msgstr "Visar en tabell med komponenternas eller faktorernas korrelationer."
 
 msgctxt "PcaEfaOutputOptions|"
 msgid "Additional fit indices"
-msgstr ""
+msgstr "Ytterligare anpassningsindex"
 
 msgctxt "PcaEfaOutputOptions|"
 msgid ""
@@ -913,7 +913,7 @@ msgstr "Visa diagram."
 
 msgctxt "PcaEfaOutputOptions|"
 msgid "Path diagram"
-msgstr ""
+msgstr "Stigdiagram"
 
 msgctxt "PcaEfaOutputOptions|"
 msgid ""
@@ -925,7 +925,7 @@ msgstr ""
 
 msgctxt "PcaEfaOutputOptions|"
 msgid "Scree plot"
-msgstr ""
+msgstr "Scree-diagram"
 
 msgctxt "PcaEfaOutputOptions|"
 msgid ""
@@ -1025,7 +1025,7 @@ msgstr ""
 
 msgctxt "PcaEfaOutputOptions|"
 msgid "Missing Values"
-msgstr ""
+msgstr "Saknade värden"
 
 msgctxt "PcaEfaOutputOptions|"
 msgid "Select how to handle missing values."
@@ -1080,7 +1080,7 @@ msgstr ""
 
 msgctxt "PcaEfaOutputOptions|"
 msgid "Prefix"
-msgstr ""
+msgstr "Prefix"
 
 msgctxt "PcaEfaOutputOptions|"
 msgid "PC"
@@ -1096,7 +1096,7 @@ msgstr ""
 
 msgctxt "PcaEfaVariables|"
 msgid "In this box, the variables to perform the analysis on are selected"
-msgstr ""
+msgstr "Här väljer du de variabler som ska ingå i analysen"
 
 msgctxt "PcaEfaVariables|"
 msgid "Data Type"
@@ -1108,6 +1108,9 @@ msgid ""
 "variables in columns, or whether the data is a variance-covariance matrix. "
 "For the latter, the sample size is required."
 msgstr ""
+"Anger om indata är rådata, med observationer i rader och variabler i "
+"kolumner, eller en varians–kovariansmatris. För en matris måste "
+"stickprovsstorleken anges."
 
 msgctxt "PcaEfaVariables|"
 msgid "Raw"
@@ -1173,7 +1176,7 @@ msgstr "Latent klassanalys"
 
 msgctxt "LatentClassAnalysis|"
 msgid "Indicators"
-msgstr ""
+msgstr "Indikatorer"
 
 msgctxt "LatentClassAnalysis|"
 msgid ""
@@ -1193,7 +1196,7 @@ msgstr "Modeller med 1, 2, …, K klasser anpassas och jämförs."
 
 msgctxt "LatentClassAnalysis|"
 msgid "Estimation Options"
-msgstr ""
+msgstr "Skattningsalternativ"
 
 msgctxt "LatentClassAnalysis|"
 msgid "Number of random starts"
@@ -1217,7 +1220,7 @@ msgstr "Högsta antal iterationer för EM-algoritmen."
 
 msgctxt "LatentClassAnalysis|"
 msgid "Missing values"
-msgstr ""
+msgstr "Saknade värden"
 
 msgctxt "LatentClassAnalysis|"
 msgid "How to handle rows with missing values on any indicator."

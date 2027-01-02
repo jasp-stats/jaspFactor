@@ -10,12 +10,12 @@ msgstr ""
 "Language-Team: Swedish <https://hosted.weblate.org/projects/jasp/jaspfactor-"
 "qml/sv/>\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"PO-Revision-Date: 2027-01-02 09:18+0000\n"
+"PO-Revision-Date: 2027-01-02 09:56+0000\n"
 "X-Generator: Weblate 2027.1.0.dev0\n"
 
 msgctxt "Description|"
 msgid "Factor"
-msgstr ""
+msgstr "Faktor"
 
 msgctxt "Description|"
 msgid "Principal Component Analysis"
@@ -71,7 +71,7 @@ msgstr "Residualkovarianser"
 
 msgctxt "ConfirmatoryFactorAnalysis|"
 msgid "Additional Output"
-msgstr ""
+msgstr "Ytterligare utdata"
 
 msgctxt "ConfirmatoryFactorAnalysis|"
 msgid "Additional fit measures"
@@ -79,7 +79,7 @@ msgstr "Ytterligare anpassningsmått"
 
 msgctxt "ConfirmatoryFactorAnalysis|"
 msgid "R-Squared"
-msgstr ""
+msgstr "R-kvadrat"
 
 msgctxt "ConfirmatoryFactorAnalysis|"
 msgid "Implied covariance matrix"
@@ -91,7 +91,7 @@ msgstr "Residualkovariansmatris"
 
 msgctxt "ConfirmatoryFactorAnalysis|"
 msgid "Modification indices"
-msgstr ""
+msgstr "Modifieringsindex"
 
 msgctxt "ConfirmatoryFactorAnalysis|"
 msgid "Cutoff"
@@ -107,7 +107,7 @@ msgstr "CFA för flera grupper"
 
 msgctxt "ConfirmatoryFactorAnalysis|"
 msgid "Grouping variable"
-msgstr ""
+msgstr "Grupperingsvariabel"
 
 msgctxt "ConfirmatoryFactorAnalysis|"
 msgid "Invariance testing"
@@ -119,7 +119,7 @@ msgstr "Konfigural"
 
 msgctxt "ConfirmatoryFactorAnalysis|"
 msgid "Metric"
-msgstr ""
+msgstr "Mått"
 
 msgctxt "ConfirmatoryFactorAnalysis|"
 msgid "Scalar"
@@ -131,7 +131,7 @@ msgstr "Strikt"
 
 msgctxt "ConfirmatoryFactorAnalysis|"
 msgid "Plots"
-msgstr ""
+msgstr "Diagram"
 
 msgctxt "ConfirmatoryFactorAnalysis|"
 msgid "Misfit plot"
@@ -143,7 +143,7 @@ msgstr "Modelldiagram"
 
 msgctxt "ConfirmatoryFactorAnalysis|"
 msgid "Standardized"
-msgstr ""
+msgstr "Standardiserad"
 
 msgctxt "ConfirmatoryFactorAnalysis|"
 msgid "Show means"
@@ -155,7 +155,7 @@ msgstr "Avancerat"
 
 msgctxt "ConfirmatoryFactorAnalysis|"
 msgid "None"
-msgstr ""
+msgstr "Ingen"
 
 msgctxt "ConfirmatoryFactorAnalysis|"
 msgid "Mplus"
@@ -167,7 +167,7 @@ msgstr "EQS"
 
 msgctxt "ConfirmatoryFactorAnalysis|"
 msgid "Standard"
-msgstr ""
+msgstr "Standard"
 
 msgctxt "ConfirmatoryFactorAnalysis|"
 msgid "Robust"
@@ -203,7 +203,7 @@ msgstr "Latenta variabler"
 
 msgctxt "ConfirmatoryFactorAnalysis|"
 msgid "All"
-msgstr ""
+msgstr "Alla"
 
 msgctxt "ConfirmatoryFactorAnalysis|"
 msgid "Options"
@@ -211,15 +211,15 @@ msgstr "Alternativ"
 
 msgctxt "ConfirmatoryFactorAnalysis|"
 msgid "Fix manifest intercepts to zero"
-msgstr ""
+msgstr "Fixera manifesta intercept till noll"
 
 msgctxt "ConfirmatoryFactorAnalysis|"
 msgid "Fix latent intercepts to zero"
-msgstr ""
+msgstr "Fixera latenta intercept till noll"
 
 msgctxt "ConfirmatoryFactorAnalysis|"
 msgid "Omit residual single indicator"
-msgstr ""
+msgstr "Utelämna residual för enskild indikator"
 
 msgctxt "ConfirmatoryFactorAnalysis|"
 msgid "Residual variances"
@@ -243,11 +243,11 @@ msgstr "Korrelera beroende variabler"
 
 msgctxt "ExploratoryFactorAnalysis|"
 msgid "Variables"
-msgstr ""
+msgstr "Variabler"
 
 msgctxt "PrincipalComponentAnalysis|"
 msgid "Variables"
-msgstr ""
+msgstr "Variabler"
 
 msgctxt "Description|"
 msgid "Explore hidden structure in the data"
@@ -299,7 +299,7 @@ msgstr "FIML"
 
 msgctxt "ConfirmatoryFactorAnalysis|"
 msgid "Listwise deletion"
-msgstr ""
+msgstr "Listvis borttagning"
 
 msgctxt "ConfirmatoryFactorAnalysis|"
 msgid "Pairwise"
@@ -307,11 +307,11 @@ msgstr "Parvis"
 
 msgctxt "ConfirmatoryFactorAnalysis|"
 msgid "Two-stage"
-msgstr ""
+msgstr "Tvåstegsmetod"
 
 msgctxt "ConfirmatoryFactorAnalysis|"
 msgid "Robust two-stage"
-msgstr ""
+msgstr "Robust tvåstegsmetod"
 
 msgctxt "ConfirmatoryFactorAnalysis|"
 msgid "No Exogenous Covariates"
@@ -323,7 +323,7 @@ msgstr "Genomsnittlig extraherad varians (AVE)"
 
 msgctxt "ConfirmatoryFactorAnalysis|"
 msgid "Heterotrait-monotrait ratio (HTMT)"
-msgstr ""
+msgstr "Heterotrait-monotrait-kvot (HTMT)"
 
 msgctxt "ConfirmatoryFactorAnalysis|"
 msgid "Reliability"
@@ -339,11 +339,11 @@ msgstr "Strukturell"
 
 msgctxt "ConfirmatoryFactorAnalysis|"
 msgid "Raw"
-msgstr ""
+msgstr "Rå"
 
 msgctxt "ConfirmatoryFactorAnalysis|"
 msgid "Variance-covariance matrix"
-msgstr ""
+msgstr "Varians-kovariansmatris"
 
 msgctxt "ConfirmatoryFactorAnalysis|"
 msgid "Sample size"
@@ -355,7 +355,7 @@ msgstr "Efterlikna"
 
 msgctxt "ConfirmatoryFactorAnalysis|"
 msgid "Default"
-msgstr ""
+msgstr "Standard"
 
 msgctxt "ConfirmatoryFactorAnalysis|"
 msgid "DLS"
@@ -407,11 +407,11 @@ msgstr "Klicka för mer information"
 
 msgctxt "ConfirmatoryFactorAnalysis|"
 msgid "Standard errors"
-msgstr ""
+msgstr "Standardfel"
 
 msgctxt "ConfirmatoryFactorAnalysis|"
 msgid "     Bootstrap samples"
-msgstr ""
+msgstr "     Bootstrap-stickprov"
 
 msgctxt "ConfirmatoryFactorAnalysis|"
 msgid "     CI level"
@@ -423,11 +423,11 @@ msgstr "Data"
 
 msgctxt "ExploratoryFactorAnalysis|"
 msgid "Raw"
-msgstr ""
+msgstr "Rå"
 
 msgctxt "ExploratoryFactorAnalysis|"
 msgid "Variance-covariance matrix"
-msgstr ""
+msgstr "Varians-kovariansmatris"
 
 msgctxt "ExploratoryFactorAnalysis|"
 msgid "Sample size"
@@ -439,11 +439,11 @@ msgstr "Data"
 
 msgctxt "PrincipalComponentAnalysis|"
 msgid "Raw"
-msgstr ""
+msgstr "Rå"
 
 msgctxt "PrincipalComponentAnalysis|"
 msgid "Variance-covariance matrix"
-msgstr ""
+msgstr "Varians-kovariansmatris"
 
 msgctxt "PrincipalComponentAnalysis|"
 msgid "Sample size"
@@ -451,7 +451,7 @@ msgstr "Stickprovsstorlek"
 
 msgctxt "PcaEfaAnalysisOptions|"
 msgid "Analysis Options"
-msgstr ""
+msgstr "Analysalternativ"
 
 msgctxt "PcaEfaAnalysisOptions|"
 msgid "Here, options for the analysis can be specified."
@@ -603,7 +603,7 @@ msgstr ""
 
 msgctxt "PcaEfaAnalysisOptions|"
 msgid "Covariance matrix"
-msgstr ""
+msgstr "Kovariansmatris"
 
 msgctxt "PcaEfaAnalysisOptions|"
 msgid ""
@@ -725,7 +725,7 @@ msgstr ""
 
 msgctxt "PcaEfaNumberFactors|"
 msgid "Based on"
-msgstr ""
+msgstr "Baserat på"
 
 msgctxt "PcaEfaNumberFactors|"
 msgid "Parallel analysis"
@@ -771,7 +771,7 @@ msgstr "Egenvärden över"
 
 msgctxt "PcaEfaNumberFactors|"
 msgid "Manual"
-msgstr ""
+msgstr "Manuell"
 
 msgctxt "PcaEfaNumberFactors|"
 msgid ""
@@ -785,11 +785,11 @@ msgstr "Antal komponenter"
 
 msgctxt "PcaEfaNumberFactors|"
 msgid "Number of factors"
-msgstr ""
+msgstr "Antal faktorer"
 
 msgctxt "PcaEfaOutputOptions|"
 msgid "Output Options"
-msgstr ""
+msgstr "Utdataalternativ"
 
 msgctxt "PcaEfaOutputOptions|"
 msgid "Additional output options for the PCA/EFA analysis."
@@ -817,15 +817,15 @@ msgstr ""
 
 msgctxt "PcaEfaOutputOptions|"
 msgid "Size"
-msgstr ""
+msgstr "Storlek"
 
 msgctxt "PcaEfaOutputOptions|"
 msgid "Variables"
-msgstr ""
+msgstr "Variabler"
 
 msgctxt "PcaEfaOutputOptions|"
 msgid "Tables"
-msgstr ""
+msgstr "Tabeller"
 
 msgctxt "PcaEfaOutputOptions|"
 msgid "Display addition tables in the output."
@@ -905,7 +905,7 @@ msgstr "Baserat på FA"
 
 msgctxt "PcaEfaOutputOptions|"
 msgid "Plots"
-msgstr ""
+msgstr "Diagram"
 
 msgctxt "PcaEfaOutputOptions|"
 msgid "Display plots."
@@ -953,7 +953,7 @@ msgstr ""
 
 msgctxt "PcaEfaOutputOptions|"
 msgid "Assumption checks"
-msgstr ""
+msgstr "Kontroller av antaganden"
 
 msgctxt "PcaEfaOutputOptions|"
 msgid ""
@@ -1033,7 +1033,7 @@ msgstr "Välj hur saknade värden ska hanteras."
 
 msgctxt "PcaEfaOutputOptions|"
 msgid "Exclude cases pairwise"
-msgstr ""
+msgstr "Uteslut fall med saknade värden parvis"
 
 msgctxt "PcaEfaOutputOptions|"
 msgid ""
@@ -1049,7 +1049,7 @@ msgstr ""
 
 msgctxt "PcaEfaOutputOptions|"
 msgid "Exclude cases listwise"
-msgstr ""
+msgstr "Uteslut fall med saknade värden listvis"
 
 msgctxt "PcaEfaOutputOptions|"
 msgid ""
@@ -1092,7 +1092,7 @@ msgstr "FA"
 
 msgctxt "PcaEfaVariables|"
 msgid "Variables"
-msgstr ""
+msgstr "Variabler"
 
 msgctxt "PcaEfaVariables|"
 msgid "In this box, the variables to perform the analysis on are selected"
@@ -1114,11 +1114,11 @@ msgstr ""
 
 msgctxt "PcaEfaVariables|"
 msgid "Raw"
-msgstr ""
+msgstr "Rå"
 
 msgctxt "PcaEfaVariables|"
 msgid "Variance-covariance matrix"
-msgstr ""
+msgstr "Varians-kovariansmatris"
 
 msgctxt "PcaEfaVariables|"
 msgid "Sample size"
@@ -1218,7 +1218,7 @@ msgstr ""
 
 msgctxt "LatentClassAnalysis|"
 msgid "Maximum iterations"
-msgstr ""
+msgstr "Maximalt antal iterationer"
 
 msgctxt "LatentClassAnalysis|"
 msgid "Maximum iterations for the EM algorithm."
@@ -1234,19 +1234,19 @@ msgstr "Hur rader med saknade värden för någon indikator ska hanteras."
 
 msgctxt "LatentClassAnalysis|"
 msgid "Include"
-msgstr ""
+msgstr "Inkludera"
 
 msgctxt "LatentClassAnalysis|"
 msgid "Listwise deletion"
-msgstr ""
+msgstr "Listvis borttagning"
 
 msgctxt "LatentClassAnalysis|"
 msgid "Output Options"
-msgstr ""
+msgstr "Utdataalternativ"
 
 msgctxt "LatentClassAnalysis|"
 msgid "Tables"
-msgstr ""
+msgstr "Tabeller"
 
 msgctxt "LatentClassAnalysis|"
 msgid "Item-response probabilities"
@@ -1261,7 +1261,7 @@ msgstr ""
 
 msgctxt "LatentClassAnalysis|"
 msgid "Plots"
-msgstr ""
+msgstr "Diagram"
 
 msgctxt "LatentClassAnalysis|"
 msgid ""
@@ -1338,7 +1338,7 @@ msgstr ""
 
 msgctxt "LatentClassAnalysis|"
 msgid "Column name"
-msgstr ""
+msgstr "Kolumnnamn"
 
 msgctxt "LatentClassAnalysis|"
 msgid ""

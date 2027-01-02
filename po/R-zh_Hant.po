@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: jaspFactor 0.15.0\n"
 "POT-Creation-Date: 2026-12-26 03:30\n"
-"PO-Revision-Date: 2026-12-20 09:08+0000\n"
+"PO-Revision-Date: 2026-12-27 06:52+0000\n"
 "Last-Translator: 陳正昌 <chencc99@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Chinese (Traditional Han script) <https://hosted.weblate.org/"
 "projects/jasp/jaspfactor-r/zh_Hant/>\n"
@@ -636,50 +636,50 @@ msgid ""
 msgstr "偏態統計量被假定為卡方分配，而峰度統計量則被假定為標準常態分配。"
 
 msgid "The Mahalanobis distances need raw data."
-msgstr ""
+msgstr "Mahalanobis 距離需要原始資料。"
 
 msgid ""
 "There are not enough cases without missing values to compute the Mahalanobis "
 "distances."
-msgstr ""
+msgstr "無遺漏值的個案數不足以計算 Mahalanobis 距離。"
 
 msgid ""
 "The Mahalanobis distances could not be computed, probably because the "
 "variables are linearly dependent. Internal error message: %s"
 msgstr ""
+"無法計算馬氏距離（Mahalanobis distance），可能是因為各變項之間存在線性相依關"
+"係。內部錯誤訊息：%s"
 
 msgid "Multivariate Outliers (Mahalanobis Distance)"
-msgstr ""
+msgstr "多變量離群值（馬氏距離）"
 
 msgid ""
 "Cases that are multivariate outliers: the Mahalanobis distance (D²) of the "
 "case to the centre of the variables, and its p-value from a chi-square "
 "distribution with as many degrees of freedom as there are variables."
 msgstr ""
+"屬於多變量離群值的個案：各個案與所有變項中心點之間的馬氏距離（D²），以及根據"
+"自由度等於變項數量的卡方分配所計算出的 p 值。"
 
 msgid "Case"
-msgstr ""
+msgstr "個案"
 
 msgid ""
 "The Mahalanobis distances are based on the %1$i cases without missing values "
 "(of %2$i cases)."
-msgstr ""
+msgstr "馬氏距離是根據 %2$i 個個案中，不含遺漏值的 %1$i 個個案計算而得。"
 
 msgid "There are no multivariate outliers."
-msgstr ""
+msgstr "沒有多變量離群值。"
 
 msgid "Mahalanobis Distance Q-Q Plot"
-msgstr ""
+msgstr "Mahalanobis 距離 Q-Q 圖"
 
-#, fuzzy
 msgid "The plot could not be made. Internal error message: %s"
-msgstr ""
-"無法繪製陡坡圖. \n"
-"內部錯誤訊息: %s"
+msgstr "無法繪製圖形。內部錯誤訊息：%s"
 
-#, fuzzy
 msgid "Chi-square quantiles"
-msgstr "卡方檢定"
+msgstr "卡方分位數"
 
 msgid "Anti-Image Correlation Matrix"
 msgstr "反映像相關矩陣"
@@ -703,13 +703,13 @@ msgid "Factor %i"
 msgstr "因素 %i"
 
 msgid "Communality"
-msgstr ""
+msgstr "共同性"
 
 msgid "Uniqueness"
 msgstr "獨特性"
 
 msgid "No rotation method applied."
-msgstr "不進行轉軸。"
+msgstr "未套用轉軸方法。"
 
 msgid "No rotation applied, because there is only one factor."
 msgstr "未套用旋轉，因為只有一個因素。"
@@ -717,28 +717,28 @@ msgstr "未套用旋轉，因為只有一個因素。"
 msgid "Applied rotation method is %1$s."
 msgstr "轉軸法為 %1$s。"
 
-#, fuzzy
 msgid ""
 "The analysis is based on the covariance matrix, so the loadings are in the "
 "units of the variables, and the communalities and uniquenesses in squared "
 "units."
-msgstr "基於共變數矩陣：這些數值是變數與成分之間的共變數，而非相關係數。"
+msgstr ""
+"此分析係基於共變數矩陣，因此負荷量以變項的單位表示，共同性與獨特性則以平方單"
+"位表示。"
 
 msgid "Factor Loadings (Structure Matrix)"
 msgstr "因素負荷量(結構矩陣)"
 
 msgid "The Schmid-Leiman transformation needs at least three factors."
-msgstr ""
+msgstr "Schmid-Leiman 轉換至少需要三個因素。"
 
 msgid "The Schmid-Leiman transformation needs an oblique rotation."
-msgstr ""
+msgstr "Schmid-Leiman 轉換需要斜交轉軸。"
 
-#, fuzzy
 msgid "The Schmid-Leiman transformation failed. Internal error message: %s"
-msgstr "無法估計. 內部錯誤訊息: %s"
+msgstr "Schmid-Leiman 轉換失敗。內部錯誤訊息：%s"
 
 msgid "Schmid-Leiman Solution"
-msgstr ""
+msgstr "Schmid-Leiman 解"
 
 msgid ""
 "Loadings of the variables on the general factor and on the group factors "
@@ -746,34 +746,35 @@ msgid ""
 "uniquenesses (u²) and the proportion of the common variance that is due to "
 "the general factor (p²)."
 msgstr ""
+"變項在一般因素以及與其正交（殘差化）的組因素上的負荷量，並列共同性（h²）、獨"
+"特性（u²）與由一般因素所致的共同變異比例（p²）。"
 
-#, fuzzy
 msgid "Schmid-Leiman General Factor Loadings"
-msgstr "二階因素負荷量"
+msgstr "Schmid-Leiman 一般因素負荷量"
 
-#, fuzzy
 msgid ""
 "Loadings of the first-order factors of the oblique solution on the general "
 "factor."
-msgstr "一階因子在二階因子上的負荷量。"
+msgstr "斜交解的一階因素在一般因素上的負荷量。"
 
-#, fuzzy
 msgid "General factor"
-msgstr "因素"
+msgstr "一般因素"
 
 msgid "Residualized Group Factors"
-msgstr ""
+msgstr "殘差化組因素"
 
 msgid ""
 "The Schmid-Leiman transformation is based on the oblique factor solution "
 "(rotation method %s)."
-msgstr ""
+msgstr "Schmid-Leiman 轉換係基於斜交因素解（轉軸方法 %s）。"
 
 msgid ""
 "The loading of at least one factor on the general factor is (almost) 1, so "
 "that factor has (almost) no variance of its own. This can indicate a Heywood "
 "case."
 msgstr ""
+"至少有一個因素在一般因素上的負荷量（幾乎）為 1，因此該因素（幾乎）沒有自身的"
+"變異。這可能表示出現 Heywood 個案。"
 
 msgid "Factor Characteristics"
 msgstr "因素特徵"
@@ -796,27 +797,21 @@ msgstr "可解釋變異量之百分比"
 msgid "Cumulative"
 msgstr "累積"
 
-#, fuzzy
 msgid ""
 "The unrotated solution could not be computed. Internal error message: %s"
-msgstr ""
-"模型無法估計。錯誤訊息: : \n"
-"\n"
-" %s"
+msgstr "無法計算未轉軸解。內部錯誤訊息：%s"
 
-#, fuzzy
 msgid "correlation matrix"
-msgstr "反映像相關矩陣"
+msgstr "相關矩陣"
 
-#, fuzzy
 msgid "covariance matrix"
-msgstr "隱含共變數矩陣"
+msgstr "共變數矩陣"
 
 msgid "polychoric/tetrachoric correlation matrix"
-msgstr ""
+msgstr "多分相關 / 四分相關矩陣"
 
 msgid "The eigenvalues are those of the %s."
-msgstr ""
+msgstr "特徵值係該%s的特徵值。"
 
 msgid ""
 "With an oblique rotation, the sums of squared loadings take the factor "
@@ -853,14 +848,14 @@ msgid "BIC"
 msgstr "BIC"
 
 msgid "Residual Matrix"
-msgstr "殘差變異數矩陣"
+msgstr "殘差矩陣"
 
 msgid "Path Diagram"
 msgstr "路徑圖"
 
 msgid ""
 "No observations remain. Check the indicators and missing value settings."
-msgstr ""
+msgstr "已無剩餘觀測值。請檢查指標與遺漏值設定。"
 
 msgid "Model Fit"
 msgstr "模型配適"
@@ -1002,8 +997,8 @@ msgid ""
 "variable is ordinal or nominal, so all results are based on Pearson "
 "correlations."
 msgstr ""
-"多分 / 四分相關需要次序或名義變項。目前沒有次序或名義變項，因此所有結果均基"
-"於 Pearson 相關。"
+"多分相關 / 四分相關需要次序或名義變項。目前沒有次序或名義變項，因此所有結果均"
+"基於 Pearson 相關。"
 
 msgid "Real data component eigenvalues"
 msgstr "實際資料的成分特徵值"
@@ -1072,6 +1067,8 @@ msgid ""
 "nominal variable(s) %s have more than two categories. Please change the type "
 "of these variables to ordinal."
 msgstr ""
+"由於名義變項 %s 的類別數超過 2 類，因此無法計算多分相關 / 四分相關矩陣。請將"
+"這些變項的測量尺度變更為次序尺度。"
 
 msgid ""
 "The polychoric/tetrachoric correlation matrix cannot be computed because the "
@@ -1079,6 +1076,8 @@ msgid ""
 "analysis on the correlation matrix instead, or change the type of these "
 "variables to scale."
 msgstr ""
+"由於次序變項 %1$s 的類別數超過 %2$i 類，因此無法計算多分相關 / 四分相關矩陣。"
+"請改以相關矩陣進行分析，或將這些變項的測量尺度變更為等距尺度。"
 
 msgid ""
 "The polychoric/tetrachoric correlation matrix cannot be computed because the "
@@ -1086,6 +1085,9 @@ msgid ""
 "values. Please recode the variables so that they use the same codes, or base "
 "the analysis on the correlation matrix instead."
 msgstr ""
+"由於次序變項 %1$s 的類別編碼合計涵蓋超過 %2$i 個數值，因此無法計算多分相關 / "
+"四分相關矩陣。請重新編碼這些變項，使其使用相同的編碼，或改以相關矩陣進行分析"
+"。"
 
 msgid ""
 "Input data does not seem to be a square matrix! Please check the format of "
@@ -1105,21 +1107,18 @@ msgid "Too many %1$s requested (%2$i) for the amount of included variables"
 msgstr "請求的 %1$s 數量過多（%2$i），相對於已納入的變數數量不足"
 
 msgid "Data not valid: variance is zero in each row"
-msgstr "無效資料: 每列的變異數皆為零"
+msgstr "無效資料：每列的變異數皆為零"
 
 msgid "Data not valid: too many missing values in variable(s) %s."
-msgstr "資料無效: %s 變數的遺漏值過多。"
+msgstr "資料無效：%s 變數的遺漏值過多。"
 
 msgid "Data not valid: all variables are collinear"
-msgstr "資料無效: 所有變數互為共線性"
+msgstr "資料無效：所有變項皆存在共線性"
 
-#, fuzzy
 msgid ""
 "Unfortunately, the estimation of the polychoric/tetrachoric correlation "
 "matrix failed. Internal error message: %s"
-msgstr ""
-"不幸地，多類別/二元類別相關矩陣（polychoric/tetrachoric）估計失敗。這很可能是"
-"由於樣本量過小所致。內部錯誤訊息：%s"
+msgstr "很遺憾，多分相關 / 四分相關矩陣估計失敗。內部錯誤訊息：%s"
 
 msgid "Component Loadings (Pattern Matrix)"
 msgstr "成分負荷量 (樣式矩陣)"
@@ -1162,12 +1161,8 @@ msgstr ""
 msgid "Component Correlations"
 msgstr "成分相關性"
 
-#, fuzzy
 msgid "The scores could not be computed. Internal error message: %s"
-msgstr ""
-"模型無法估計。錯誤訊息: : \n"
-"\n"
-" %s"
+msgstr "無法計算分數。內部錯誤訊息：%s"
 
 #~ msgid "Simulated data from parallel analysis"
 #~ msgstr "平行分析的模擬資料"

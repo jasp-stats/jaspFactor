@@ -1,7 +1,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: jaspFactor 0.15.0\n"
-"POT-Creation-Date: 2026-12-26 03:30\n"
+"POT-Creation-Date: 2027-01-02 03:30\n"
 "PO-Revision-Date: 2026-12-27 06:52+0000\n"
 "Last-Translator: 陳正昌 <chencc99@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Chinese (Traditional Han script) <https://hosted.weblate.org/"
@@ -124,6 +124,23 @@ msgid ""
 "%1$s The estimator is %2$s. The test statistic is %3$s. The standard error "
 "method is %4$s."
 msgstr "%1$s 的估計值為 %2$s。檢定統計量為 %3$s。標準誤的估計方法為 %4$s。"
+
+msgid ""
+"The model may not be identified. Some estimates and standard errors may be "
+"unreliable, and the degrees of freedom, p-value and fit measures may be "
+"incorrect. Check the indicators and constraints for each factor."
+msgstr ""
+
+msgid "<em>Warning:</em>"
+msgstr "<em>警告:</em>"
+
+msgid ""
+"Select 'Show warnings' under 'Additional Output' to see the warnings from "
+"model estimation."
+msgstr ""
+
+msgid "Warnings from lavaan"
+msgstr ""
 
 msgid "Kaiser-Meyer-Olkin (KMO) test"
 msgstr "KMO 檢定"
@@ -690,9 +707,6 @@ msgstr "卡方檢定"
 msgid "Degrees of freedom below 0, model is unidentified."
 msgstr "自由度小於零，模型無法識別。"
 
-msgid "<em>Warning:</em>"
-msgstr "<em>警告:</em>"
-
 msgid "Factor Loadings (Pattern Matrix)"
 msgstr "因素負荷量 (樣式矩陣)"
 
@@ -1086,8 +1100,8 @@ msgid ""
 "the analysis on the correlation matrix instead."
 msgstr ""
 "由於次序變項 %1$s 的類別編碼合計涵蓋超過 %2$i 個數值，因此無法計算多分相關 / "
-"四分相關矩陣。請重新編碼這些變項，使其使用相同的編碼，或改以相關矩陣進行分析"
-"。"
+"四分相關矩陣。請重新編碼這些變項，使其使用相同的編碼，或改以相關矩陣進行分"
+"析。"
 
 msgid ""
 "Input data does not seem to be a square matrix! Please check the format of "

@@ -1,7 +1,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: jaspFactor 0.97.1\n"
-"POT-Creation-Date: 2026-12-26 03:30\n"
+"POT-Creation-Date: 2027-01-02 03:30\n"
 "PO-Revision-Date: 2026-09-15 04:05+0000\n"
 "Last-Translator: Sohrab Delshad <sdel4030@gmail.com>\n"
 "Language-Team: Persian <https://hosted.weblate.org/projects/jasp/jaspfactor-"
@@ -111,6 +111,23 @@ msgstr ""
 msgid ""
 "%1$s The estimator is %2$s. The test statistic is %3$s. The standard error "
 "method is %4$s."
+msgstr ""
+
+msgid ""
+"The model may not be identified. Some estimates and standard errors may be "
+"unreliable, and the degrees of freedom, p-value and fit measures may be "
+"incorrect. Check the indicators and constraints for each factor."
+msgstr ""
+
+msgid "<em>Warning:</em>"
+msgstr ""
+
+msgid ""
+"Select 'Show warnings' under 'Additional Output' to see the warnings from "
+"model estimation."
+msgstr ""
+
+msgid "Warnings from lavaan"
 msgstr ""
 
 msgid "Kaiser-Meyer-Olkin (KMO) test"
@@ -628,9 +645,6 @@ msgid "Chi-Squared Test"
 msgstr ""
 
 msgid "Degrees of freedom below 0, model is unidentified."
-msgstr ""
-
-msgid "<em>Warning:</em>"
 msgstr ""
 
 msgid "Factor Loadings (Pattern Matrix)"

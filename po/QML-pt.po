@@ -2057,3 +2057,13 @@ msgstr ""
 msgctxt "PcaEfaOutputOptions|"
 msgid "Missing values are replaced by the median of the variable."
 msgstr ""
+
+msgctxt "ConfirmatoryFactorAnalysis|"
+msgid "Show warnings"
+msgstr ""
+
+msgctxt "ConfirmatoryFactorAnalysis|"
+msgid ""
+"Display the warnings that lavaan produced while fitting the model. When this "
+"option is off, a note in Model fit indicates whether there were warnings."
+msgstr ""

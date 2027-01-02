@@ -6,7 +6,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: \n"
-"POT-Creation-Date: 2026-12-26 03:30\n"
+"POT-Creation-Date: 2027-01-02 03:30\n"
 "PO-Revision-Date: 2026-12-28 18:41+0000\n"
 "Last-Translator: ecadrian <ecadrian@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Galician <https://hosted.weblate.org/projects/jasp/jaspfactor-"
@@ -142,6 +142,23 @@ msgid ""
 msgstr ""
 "%1$s O estimador é %2$s. O estatístico de proba é %3$s. O método do erro "
 "padrón é %4$s."
+
+msgid ""
+"The model may not be identified. Some estimates and standard errors may be "
+"unreliable, and the degrees of freedom, p-value and fit measures may be "
+"incorrect. Check the indicators and constraints for each factor."
+msgstr ""
+
+msgid "<em>Warning:</em>"
+msgstr "<em>Aviso:</em>"
+
+msgid ""
+"Select 'Show warnings' under 'Additional Output' to see the warnings from "
+"model estimation."
+msgstr ""
+
+msgid "Warnings from lavaan"
+msgstr ""
 
 msgid "Kaiser-Meyer-Olkin (KMO) test"
 msgstr "Proba de Kaiser-Meyer-Olkin (KMO)"
@@ -678,9 +695,6 @@ msgstr "Proba Khi-cadrado"
 
 msgid "Degrees of freedom below 0, model is unidentified."
 msgstr "Graos de liberdade por debaixo de 0; o modelo non está identificado."
-
-msgid "<em>Warning:</em>"
-msgstr "<em>Aviso:</em>"
 
 #, fuzzy
 msgid "Factor Loadings (Pattern Matrix)"

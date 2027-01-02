@@ -1,7 +1,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: JASP 0.9.2\n"
-"POT-Creation-Date: 2026-12-26 03:30\n"
+"POT-Creation-Date: 2027-01-02 03:30\n"
 "PO-Revision-Date: 2026-12-28 18:41+0000\n"
 "Last-Translator: ecadrian <ecadrian@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Spanish <https://hosted.weblate.org/projects/jasp/jaspfactor-"
@@ -142,6 +142,23 @@ msgid ""
 msgstr ""
 "%1$s El estimador es %2$s. El estadístico de prueba es %3$s. El método del "
 "error típico es %4$s."
+
+msgid ""
+"The model may not be identified. Some estimates and standard errors may be "
+"unreliable, and the degrees of freedom, p-value and fit measures may be "
+"incorrect. Check the indicators and constraints for each factor."
+msgstr ""
+
+msgid "<em>Warning:</em>"
+msgstr "<em>Advertencia:</em>"
+
+msgid ""
+"Select 'Show warnings' under 'Additional Output' to see the warnings from "
+"model estimation."
+msgstr ""
+
+msgid "Warnings from lavaan"
+msgstr ""
 
 msgid "Kaiser-Meyer-Olkin (KMO) test"
 msgstr "Contraste de Kaiser-Meyer-Olkin (KMO)"
@@ -777,9 +794,6 @@ msgstr "Contraste Chi-cuadrado"
 
 msgid "Degrees of freedom below 0, model is unidentified."
 msgstr "Grados de libertad por debajo de 0, el modelo no está identificado."
-
-msgid "<em>Warning:</em>"
-msgstr "<em>Advertencia:</em>"
 
 msgid "Factor Loadings (Pattern Matrix)"
 msgstr "Cargas Factoriales (Matriz de Patrones)"

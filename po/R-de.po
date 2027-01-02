@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: R 3.6.1\n"
 "Report-Msgid-Bugs-To: github.com/jasp-stats/jasp-issues/issues\n"
-"POT-Creation-Date: 2026-12-26 03:30\n"
+"POT-Creation-Date: 2027-01-02 03:30\n"
 "PO-Revision-Date: 2026-06-20 04:50+0000\n"
 "Last-Translator: Johannes Keyser <joke@fsfe.org>\n"
 "Language-Team: German <https://hosted.weblate.org/projects/jasp/jaspfactor-r/"
@@ -134,6 +134,23 @@ msgid ""
 "%1$s The estimator is %2$s. The test statistic is %3$s. The standard error "
 "method is %4$s."
 msgstr "%1$s Der Schätzer ist %2$s. Die Teststatistik ist %3$s."
+
+msgid ""
+"The model may not be identified. Some estimates and standard errors may be "
+"unreliable, and the degrees of freedom, p-value and fit measures may be "
+"incorrect. Check the indicators and constraints for each factor."
+msgstr ""
+
+msgid "<em>Warning:</em>"
+msgstr "<em>Warnung:</em>"
+
+msgid ""
+"Select 'Show warnings' under 'Additional Output' to see the warnings from "
+"model estimation."
+msgstr ""
+
+msgid "Warnings from lavaan"
+msgstr ""
 
 msgid "Kaiser-Meyer-Olkin (KMO) test"
 msgstr "Kaiser-Meyer-Olkin-Test (KMO)"
@@ -672,9 +689,6 @@ msgstr "Chi-Quadrat-Test"
 
 msgid "Degrees of freedom below 0, model is unidentified."
 msgstr "Freiheitsgrade unter 0, Modell ist nicht identifiziert."
-
-msgid "<em>Warning:</em>"
-msgstr "<em>Warnung:</em>"
 
 #, fuzzy
 msgid "Factor Loadings (Pattern Matrix)"

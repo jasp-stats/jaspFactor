@@ -1,7 +1,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: jaspFactor 0.95.0\n"
-"POT-Creation-Date: 2026-12-26 03:30\n"
+"POT-Creation-Date: 2027-01-02 03:30\n"
 "PO-Revision-Date: 2026-12-22 14:51+0000\n"
 "Last-Translator: Rauno Salupere <rauno.salupere@gmail.com>\n"
 "Language-Team: Estonian <https://hosted.weblate.org/projects/jasp/jaspfactor-"
@@ -140,6 +140,23 @@ msgid ""
 "method is %4$s."
 msgstr ""
 "%1$s Hindaja on %2$s. Teststatistik on %3$s. Standardvea meetod on %4$s."
+
+msgid ""
+"The model may not be identified. Some estimates and standard errors may be "
+"unreliable, and the degrees of freedom, p-value and fit measures may be "
+"incorrect. Check the indicators and constraints for each factor."
+msgstr ""
+
+msgid "<em>Warning:</em>"
+msgstr "<em>Hoiatus:</em>"
+
+msgid ""
+"Select 'Show warnings' under 'Additional Output' to see the warnings from "
+"model estimation."
+msgstr ""
+
+msgid "Warnings from lavaan"
+msgstr ""
 
 msgid "Kaiser-Meyer-Olkin (KMO) test"
 msgstr "Kaiser-Meyer-Olkini (KMO) test"
@@ -749,9 +766,6 @@ msgstr "Hii-ruut-test"
 
 msgid "Degrees of freedom below 0, model is unidentified."
 msgstr "Vabadusastmeid on alla 0, mudel on identifitseerimata."
-
-msgid "<em>Warning:</em>"
-msgstr "<em>Hoiatus:</em>"
 
 msgid "Factor Loadings (Pattern Matrix)"
 msgstr "Faktorlaadungid (mustrimaatriks)"

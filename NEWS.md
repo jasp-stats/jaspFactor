@@ -33,6 +33,8 @@
 * EFA, PCA, CFA, LCA: several option names were changed to follow the JASP option naming guide (e.g. `addScoresToData` is now `scoreSavedToData`, `ave` is now `averageVarianceExtracted`). Old JASP files are upgraded automatically; R and syntax-mode scripts need the new names ([PR #382](https://github.com/jasp-stats/jaspFactor/pull/382)).
 
 ## Fixed
+- Localize factor and component names in the too-many-dimensions error message.
+
 * Confirmatory Factor Analysis now warns when a model appears underidentified even though estimation converged. Earlier versions could display unreliable estimates and fit statistics without a warning. Select **Show warnings** under **Additional Output** to see messages from lavaan ([jasp-issues#4735](https://github.com/jasp-stats/jasp-issues/issues/4735)).
 * Multi-group CFA now saves each factor score on the participant's original row. Earlier versions could assign scores to other participants or repeat them across groups. Recompute saved scores before using them in further analyses.
 * Latent Class Analysis now excludes participants who skipped every selected indicator from estimation and leaves their saved probabilities and classifications missing. Previously these rows could distort class proportions and model fit.

@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: jaspFactor 0.98.1.9\n"
 "POT-Creation-Date: 2027-01-02 03:30\n"
-"PO-Revision-Date: 2027-01-02 11:29+0000\n"
+"PO-Revision-Date: 2027-01-02 11:32+0000\n"
 "Last-Translator: Daniel Nylander "
 "<yeagersthlm2@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Swedish <https://hosted.weblate.org/projects/jasp/jaspfactor-"
@@ -15,61 +15,84 @@ msgstr ""
 "X-Generator: Weblate 2027.1.0.dev0\n"
 
 msgid "Second-Order"
-msgstr ""
+msgstr "Andra ordningen"
 
 msgid "The model could not be estimated. Ensure that factors have at least 2 observed variables."
 msgstr ""
+"Modellen kunde inte skattas. Kontrollera att varje faktor har minst 2 "
+"observerade variabler."
 
 msgid "The model could not be estimated. A factor with less than 2 variables was added in Second-Order."
 msgstr ""
+"Modellen kunde inte skattas. En faktor med färre än 2 variabler lades till "
+"under Andra ordningen."
 
 msgid "Not more cases than number of variables. Is your data a variance-covariance matrix?"
 msgstr ""
+"Antalet observationer är inte större än antalet variabler. Är dina data en "
+"varians–kovariansmatris?"
 
 msgid "FIML missing data handling only available with ML-type estimators"
 msgstr ""
+"FIML-hantering av saknade data är bara tillgänglig med ML-baserade "
+"skattningsmetoder"
 
 msgid "Robust standard errors are not available with the GLS estimator. Try changing the standard error method in the 'Advanced' settings to fit the model."
 msgstr ""
+"Robusta standardfel är inte tillgängliga med GLS. Prova att ändra metoden "
+"för standardfel under Avancerat för att anpassa modellen."
 
 msgid "Missing data handling '%s' is not supported for categorical data. \n Please select another method under 'Missing data handling' within the 'Advanced' options tab"
 msgstr ""
+"Hanteringen av saknade data ”%s” stöds inte för kategoriska data. \n"
+" Välj en annan metod under Hantering av saknade data i avsnittet Avancerat"
 
 msgid "The model could not be estimated. Error message: \n\n %s"
 msgstr ""
+"Modellen kunde inte skattas. Felmeddelande: \n"
+"\n"
+" %s"
 
 msgid "The model is not admissible: %s"
-msgstr ""
+msgstr "Modellen ger ingen tillåtlig lösning: %s"
 
 msgid "The model could not be estimated due to nonconvergence."
-msgstr ""
+msgstr "Modellen kunde inte skattas eftersom den inte konvergerade."
 
 msgid "The model could not be estimated: No degrees of freedom left."
-msgstr ""
+msgstr "Modellen kunde inte skattas: Inga frihetsgrader återstår."
 
 msgid "Bootstrapping is not available for variance-covariance matrix input."
 msgstr ""
+"Bootstrap är inte tillgängligt när indata är en varians–kovariansmatris."
 
 msgid "Robust standard errors are not available for variance-covariance matrix input."
 msgstr ""
+"Robusta standardfel är inte tillgängliga när indata är en varians–"
+"kovariansmatris."
 
 msgid "# Factors"
-msgstr ""
+msgstr "Antal faktorer"
 
 msgid "Model fit"
-msgstr ""
+msgstr "Modellanpassning"
 
 msgid "Tests and measures of how well the factor model reproduces the observed data."
-msgstr ""
+msgstr "Test och mått på hur väl faktormodellen återger observerade data."
 
 msgid "Chi-square test"
-msgstr ""
+msgstr "Chi-två-test"
 
 msgid "Chi-square test of the baseline model (the independence model) and of the factor model. A non-significant p-value for the factor model indicates that the model fits the data exactly, though this test is sensitive to sample size. The footnote reports the estimator, the test statistic and the standard error method that were used."
 msgstr ""
+"Chi-två-test av baslinjemodellen (oberoendemodellen) och faktormodellen. Ett "
+"icke-signifikant p-värde för faktormodellen ger inte stöd för att förkasta "
+"exakt anpassning, men bevisar inte att modellen passar exakt. Testet är "
+"känsligt för stickprovsstorleken. Fotnoten anger skattningsmetod, "
+"teststorhet och metod för standardfel."
 
 msgid "Model"
-msgstr ""
+msgstr "Modell"
 
 msgid "df"
 msgstr "fg"
@@ -78,607 +101,746 @@ msgid "p"
 msgstr "p"
 
 msgid "Baseline model"
-msgstr ""
+msgstr "Baslinjemodell"
 
 msgid "Factor model"
-msgstr ""
+msgstr "Faktormodell"
 
 msgid "%s You may consider changing the standard error method to 'robust'."
-msgstr ""
+msgstr "%s Du kan överväga att ändra metoden för standardfel till robust."
 
 msgid "%1$s The estimator is %2$s. The test statistic is %3$s. The standard error method is %4$s."
 msgstr ""
+"%1$s Skattningsmetoden är %2$s. Teststorheten är %3$s. Metoden för "
+"standardfel är %4$s."
 
 msgid "The model may not be identified. Some estimates and standard errors may be unreliable, and the degrees of freedom, p-value and fit measures may be incorrect. Check the indicators and constraints for each factor."
 msgstr ""
+"Modellen kanske inte är identifierad. Vissa skattningar och standardfel kan "
+"vara otillförlitliga och frihetsgraderna, p-värdet och anpassningsmåtten kan "
+"vara felaktiga. Kontrollera indikatorerna och restriktionerna för varje "
+"faktor."
 
 msgid "<em>Warning:</em>"
-msgstr ""
+msgstr "<em>Varning:</em>"
 
 msgid "Select 'Show warnings' under 'Additional Output' to see the warnings from model estimation."
 msgstr ""
+"Välj ”Visa varningar” under ”Ytterligare utdata” för att se varningarna från "
+"modellskattningen."
 
 msgid "Warnings from lavaan"
-msgstr ""
+msgstr "Varningar från lavaan"
 
 msgid "Kaiser-Meyer-Olkin (KMO) test"
-msgstr ""
+msgstr "Kaiser–Meyer–Olkins test (KMO)"
 
 msgid "Kaiser-Meyer-Olkin test of sampling adequacy. The measure of sampling adequacy (MSA) is given for each indicator and overall, and for each group in a multigroup analysis. Values closer to 1 indicate that the indicators are well suited for factor analysis."
 msgstr ""
+"Kaiser–Meyer–Olkins test av lämplighet för faktoranalys. Måttet MSA visas "
+"för varje indikator och totalt samt för varje grupp vid analys av flera "
+"grupper. Värden närmare 1 tyder på att indikatorerna är väl lämpade för "
+"faktoranalys."
 
 msgid "Bartlett's test of sphericity"
-msgstr ""
+msgstr "Bartletts sfäricitetstest"
 
 msgid "Bartlett's test of sphericity tests whether the correlation matrix of the indicators is an identity matrix. A significant result means that the correlation matrix is unlike the identity matrix, so that the indicators are related."
 msgstr ""
+"Bartletts sfäricitetstest prövar om indikatorernas korrelationsmatris är en "
+"enhetsmatris. Ett signifikant resultat innebär att matrisen skiljer sig från "
+"enhetsmatrisen, så att åtminstone några indikatorer har samband."
 
 msgid "R-Squared"
-msgstr ""
+msgstr "R-kvadrat"
 
 msgid "Proportion of variance in each indicator, and in each first-order factor if a second-order factor is specified, that is explained by its predictors. Values range from 0 to 1, with higher values indicating more variance explained."
 msgstr ""
+"Andelen varians i varje indikator som förklaras av dess prediktorer, samt i "
+"varje faktor av första ordningen om en faktor av andra ordningen anges. "
+"Värdena ligger mellan 0 och 1; högre värden innebär mer förklarad varians."
 
 msgid "Additional fit measures"
-msgstr ""
+msgstr "Ytterligare anpassningsmått"
 
 msgid "Additional fit indices and information criteria for evaluating the overall quality of the model."
 msgstr ""
+"Ytterligare anpassningsindex och informationskriterier för att bedöma "
+"modellens övergripande kvalitet."
 
 msgid "Fit indices"
-msgstr ""
+msgstr "Anpassningsindex"
 
 msgid "Incremental fit indices, which compare the factor model to the baseline model. Common guidelines are CFI and TLI values above .95, but these should be interpreted cautiously."
 msgstr ""
+"Inkrementella anpassningsindex som jämför faktormodellen med "
+"baslinjemodellen. Vanliga riktvärden är CFI och TLI över 0,95, men de bör "
+"tolkas försiktigt."
 
 msgid "Index"
-msgstr ""
+msgstr "Index"
 
 msgid "Value"
 msgstr "Värde"
 
 msgid "Information criteria"
-msgstr ""
+msgstr "Informationskriterier"
 
 msgid "Log-likelihood, number of free parameters and information criteria (AIC, BIC and the sample-size adjusted BIC). Lower values of the information criteria indicate a better trade-off between fit and complexity when comparing models fitted to the same data. They are only available with ML-type estimators."
 msgstr ""
+"Log-likelihood, antal fria parametrar och informationskriterier (AIC, BIC "
+"och stickprovsstorleksjusterad BIC). Lägre värden på informationskriterierna "
+"innebär en bättre balans mellan anpassning och komplexitet när modeller "
+"anpassade till samma data jämförs. De är bara tillgängliga med ML-baserade "
+"skattningsmetoder."
 
 msgid "Other fit measures"
-msgstr ""
+msgstr "Övriga anpassningsmått"
 
 msgid "Other fit measures: RMSEA with its 90%% confidence interval and the p-value of the test of close fit, SRMR, Hoelter's critical N, GFI, MFI and ECVI. Common guidelines are RMSEA below .06 and SRMR below .08, but these should be interpreted cautiously."
 msgstr ""
+"Övriga anpassningsmått: RMSEA med ett konfidensintervall på 90 %% och p-"
+"värdet för testet av nära anpassning, SRMR, Hoelters kritiska N, GFI, MFI "
+"och ECVI. Vanliga riktvärden är RMSEA under 0,06 och SRMR under 0,08, men de "
+"bör tolkas försiktigt."
 
 msgid "Metric"
-msgstr ""
+msgstr "Mått"
 
 msgid "Log-likelihood"
-msgstr ""
+msgstr "Log-likelihood"
 
 msgid "Number of free parameters"
-msgstr ""
+msgstr "Antal fria parametrar"
 
 msgid "Akaike (AIC)"
-msgstr ""
+msgstr "Akaike (AIC)"
 
 msgid "Bayesian (BIC)"
-msgstr ""
+msgstr "Bayesianskt (BIC)"
 
 msgid "Sample-size adjusted Bayesian (SSABIC)"
-msgstr ""
+msgstr "Stickprovsstorleksjusterat bayesianskt (SSABIC)"
 
 msgid "Comparative Fit Index (CFI)"
-msgstr ""
+msgstr "Jämförande anpassningsindex (CFI)"
 
 msgid "Tucker-Lewis Index (TLI)"
-msgstr ""
+msgstr "Tucker–Lewis-index (TLI)"
 
 msgid "Bentler-Bonett Non-normed Fit Index (NNFI)"
-msgstr ""
+msgstr "Bentler–Bonetts icke-normerade anpassningsindex (NNFI)"
 
 msgid "Bentler-Bonett Normed Fit Index (NFI)"
-msgstr ""
+msgstr "Bentler–Bonetts normerade anpassningsindex (NFI)"
 
 msgid "Parsimony Normed Fit Index (PNFI)"
-msgstr ""
+msgstr "Parsimoni-justerat normerat anpassningsindex (PNFI)"
 
 msgid "Bollen's Relative Fit Index (RFI)"
-msgstr ""
+msgstr "Bollens relativa anpassningsindex (RFI)"
 
 msgid "Bollen's Incremental Fit Index (IFI)"
-msgstr ""
+msgstr "Bollens inkrementella anpassningsindex (IFI)"
 
 msgid "Relative Noncentrality Index (RNI)"
-msgstr ""
+msgstr "Relativt icke-centralitetsindex (RNI)"
 
 msgid "Root mean square error of approximation (RMSEA)"
-msgstr ""
+msgstr "Roten ur medelkvadratfelet för approximationen (RMSEA)"
 
 msgid "RMSEA 90%% CI lower bound"
-msgstr ""
+msgstr "Nedre gräns för RMSEA:s 90 %% konfidensintervall"
 
 msgid "RMSEA 90%% CI upper bound"
-msgstr ""
+msgstr "Övre gräns för RMSEA:s 90 %% konfidensintervall"
 
 msgid "RMSEA p-value"
-msgstr ""
+msgstr "RMSEA:s p-värde"
 
 msgid "Standardized root mean square residual (SRMR)"
-msgstr ""
+msgstr "Standardiserad rot ur residualernas kvadratmedelvärde (SRMR)"
 
 msgid "Hoelter's critical N (%s = .05)"
-msgstr ""
+msgstr "Hoelters kritiska N (%s = 0,05)"
 
 msgid "Hoelter's critical N (%s = .01)"
-msgstr ""
+msgstr "Hoelters kritiska N (%s = 0,01)"
 
 msgid "Goodness of fit index (GFI)"
-msgstr ""
+msgstr "Anpassningsindex (GFI)"
 
 msgid "McDonald fit index (MFI)"
-msgstr ""
+msgstr "McDonalds anpassningsindex (MFI)"
 
 msgid "Expected cross validation index (ECVI)"
-msgstr ""
+msgstr "Förväntat korsvalideringsindex (ECVI)"
 
 msgid "Except for the PNFI, the fit indices are scaled because of categorical variables in the data."
 msgstr ""
+"Anpassningsindexen, utom PNFI, är skalade eftersom data innehåller "
+"kategoriska variabler."
 
 msgid "Except for the PNFI, the fit indices are scaled because a robust estimator was used."
 msgstr ""
+"Anpassningsindexen, utom PNFI, är skalade eftersom en robust skattningsmetod "
+"användes."
 
 msgid "The RMSEA results are scaled because of categorical variables in the data."
 msgstr ""
+"RMSEA-resultaten är skalade eftersom data innehåller kategoriska variabler."
 
 msgid "The RMSEA results are scaled because a robust estimator was used."
 msgstr ""
+"RMSEA-resultaten är skalade eftersom en robust skattningsmetod användes."
 
 msgid "Parameter estimates"
 msgstr "Parameterskattningar"
 
 msgid "Parameter estimates of the CFA model, organized by type: factor loadings, factor variances and covariances, residual variances and covariances and, if applicable, intercepts and thresholds."
 msgstr ""
+"CFA-modellens parameterskattningar, ordnade efter typ: faktorladdningar, "
+"faktorvarianser och faktorkovarianser, residualvarianser och "
+"residualkovarianser samt i förekommande fall intercept och tröskelvärden."
 
 msgid "Not all bootstrap samples were successful: CI based on %.0f samples."
 msgstr ""
+"Alla bootstrap-stickprov kunde inte användas: Konfidensintervallet bygger på "
+"%.0f stickprov."
 
 msgid "Std. estimate"
-msgstr ""
+msgstr "Standardiserad skattning"
 
 msgid "Estimate"
 msgstr "Skattning"
 
 msgid "Factor loadings"
-msgstr ""
+msgstr "Faktorladdningar"
 
 msgid "Factor loadings of the indicators on their factors. Each loading reflects how strongly an indicator is related to its factor. With marker variable identification, the loading of the first indicator of each factor is fixed to 1."
 msgstr ""
+"Indikatorernas laddningar på sina faktorer. Varje laddning visar hur starkt "
+"indikatorn är kopplad till sin faktor. Vid identifiering med markörvariabel "
+"fixeras den första indikatorns laddning till 1 för varje faktor."
 
 msgid "Group"
 msgstr "Grupp"
 
 msgid "Factor"
-msgstr ""
+msgstr "Faktor"
 
 msgid "Indicator"
-msgstr ""
+msgstr "Indikator"
 
 msgid "Std. Error"
-msgstr ""
+msgstr "Standardfel"
 
 msgid "z-value"
-msgstr ""
+msgstr "z-värde"
 
 msgid "Lower"
 msgstr "Nedre"
 
 msgid "%s%% Confidence Interval"
-msgstr ""
+msgstr "%s %% konfidensintervall"
 
 msgid "Upper"
 msgstr "Övre"
 
 msgid "Second-order factor loadings"
-msgstr ""
+msgstr "Faktorladdningar av andra ordningen"
 
 msgid "Loadings of the first-order factors on the second-order factor."
-msgstr ""
+msgstr "Första ordningens faktorers laddningar på faktorn av andra ordningen."
 
 msgid "Factor variances"
-msgstr ""
+msgstr "Faktorvarianser"
 
 msgid "Estimated variances of the factors. They are fixed to 1 when the model is identified by factor variances."
 msgstr ""
+"Faktorernas skattade varianser. De fixeras till 1 när modellen identifieras "
+"med faktorvarianser."
 
 msgid "Factor Covariances"
-msgstr ""
+msgstr "Faktorkovarianser"
 
 msgid "Estimated covariances between the factors."
-msgstr ""
+msgstr "Skattade kovarianser mellan faktorerna."
 
 msgid "Residual variances"
-msgstr ""
+msgstr "Residualvarianser"
 
 msgid "Residual variances of the indicators: the variance that is not explained by the factors. Negative residual variances (Heywood cases) may indicate model misspecification."
 msgstr ""
+"Indikatorernas residualvarianser: den varians som faktorerna inte förklarar. "
+"Negativa residualvarianser (Heywood-fall) kan tyda på att modellen är "
+"felspecificerad."
 
 msgid "Residual covariances"
-msgstr ""
+msgstr "Residualkovarianser"
 
 msgid "Residual covariances between the pairs of indicators that were specified to covary, i.e., shared variance that is not accounted for by the factors."
 msgstr ""
+"Residualkovarianser mellan de indikatorpar som har tillåtits samvariera, det "
+"vill säga gemensam varians som faktorerna inte förklarar."
 
 msgid "Factor Intercepts"
-msgstr ""
+msgstr "Faktorintercept"
 
 msgid "Estimated intercepts (means) of the factors in each group."
-msgstr ""
+msgstr "Faktorernas skattade intercept (medelvärden) i varje grupp."
 
 msgid "Intercepts"
-msgstr ""
+msgstr "Intercept"
 
 msgid "Estimated intercepts (means) of the indicators."
-msgstr ""
+msgstr "Indikatorernas skattade intercept."
 
 msgid "Thresholds"
-msgstr ""
+msgstr "Tröskelvärden"
 
 msgid "Threshold parameters of the ordinal indicators. They define the cut-points on the underlying continuous distribution that separate the observed categories."
 msgstr ""
+"De ordinala indikatorernas tröskelparametrar. De anger gränserna i den "
+"underliggande kontinuerliga fördelningen mellan de observerade kategorierna."
 
 msgid "Threshold"
-msgstr ""
+msgstr "Tröskelvärde"
 
 msgid "Modification Indices"
-msgstr ""
+msgstr "Modifieringsindex"
 
 msgid "Modification indices (MI) estimate the expected decrease of the model chi-square if a currently fixed parameter were freed. The expected parameter change (EPC) indicates the approximate value of the freed parameter. Only modification indices above the cutoff are shown."
 msgstr ""
+"Modifieringsindex (MI) skattar den förväntade minskningen av modellens chi-"
+"två-värde om en för närvarande fixerad parameter frigörs. Förväntad "
+"parameterförändring (EPC) anger parameterns ungefärliga värde efter "
+"frigörandet. Bara modifieringsindex över gränsvärdet visas."
 
 msgid "Cross-loadings"
-msgstr ""
+msgstr "Korsladdningar"
 
 msgid "Modification indices for cross-loadings, i.e., loadings of indicators on factors they are not assigned to."
 msgstr ""
+"Modifieringsindex för korsladdningar, det vill säga indikatorers laddningar "
+"på faktorer som de inte har tilldelats."
 
 msgid "Mod. Ind."
-msgstr ""
+msgstr "Modifieringsindex"
 
 msgid "EPC"
-msgstr ""
+msgstr "EPC"
 
 msgid "Second-order cross-loadings"
-msgstr ""
+msgstr "Korsladdningar av andra ordningen"
 
 msgid "Modification indices for second-order cross-loadings, i.e., loadings of first-order factors on second-order factors they are not assigned to."
 msgstr ""
+"Modifieringsindex för korsladdningar av andra ordningen, det vill säga "
+"första ordningens faktorers laddningar på faktorer av andra ordningen som de "
+"inte har tilldelats."
 
 msgid "Modification indices for residual covariances between pairs of indicators."
-msgstr ""
+msgstr "Modifieringsindex för residualkovarianser mellan indikatorpar."
 
 msgid "Modification indices"
-msgstr ""
+msgstr "Modifieringsindex"
 
 msgid "No modification index was above the cutoff"
-msgstr ""
+msgstr "Inget modifieringsindex översteg gränsvärdet"
 
 msgid "Implied covariance matrices"
-msgstr ""
+msgstr "Modellimplicerade kovariansmatriser"
 
 msgid "Implied covariance matrix"
-msgstr ""
+msgstr "Modellimplicerad kovariansmatris"
 
 msgid "Covariance matrix implied by the model, shown for each group in a multigroup analysis. Close correspondence with the observed covariance matrix indicates good model fit."
 msgstr ""
+"Modellens implicerade kovariansmatris, visad för varje grupp vid analys av "
+"flera grupper. God överensstämmelse med den observerade kovariansmatrisen "
+"tyder på god modellanpassning."
 
 msgid "Residual covariance matrices"
-msgstr ""
+msgstr "Residualkovariansmatriser"
 
 msgid "Residual covariance matrix"
-msgstr ""
+msgstr "Residualkovariansmatris"
 
 msgid "Difference between the observed and the model-implied covariance matrix, shown for each group in a multigroup analysis. A perfect model shows all 0s; small residuals indicate that the model reproduces the observed covariances well."
 msgstr ""
+"Skillnaden mellan den observerade och den modellimplicerade "
+"kovariansmatrisen, visad för varje grupp vid analys av flera grupper. En "
+"perfekt modell ger 0 överallt; små residualer tyder på att modellen återger "
+"de observerade kovarianserna väl."
 
 msgid "Plots"
-msgstr ""
+msgstr "Diagram"
 
 msgid "Model plots"
-msgstr ""
+msgstr "Modelldiagram"
 
 msgid "Model plot"
-msgstr ""
+msgstr "Modelldiagram"
 
 msgid "Graphical representation of the estimated model, showing the factors (circles), the indicators (squares) and the paths between them. Shown for each group in a multigroup analysis."
 msgstr ""
+"Bild av den skattade modellen med faktorer (cirklar), indikatorer "
+"(kvadrater) och samband mellan dem. Visas för varje grupp vid analys av "
+"flera grupper."
 
 msgid "Misfit plots"
-msgstr ""
+msgstr "Diagram över bristande anpassning"
 
 msgid "Misfit plot"
-msgstr ""
+msgstr "Diagram över bristande anpassning"
 
 msgid "Residual correlations between the indicators, i.e., the correlations that remain unexplained by the model. Larger values indicate pairs of indicators that the model reproduces poorly. Shown for each group in a multigroup analysis."
 msgstr ""
+"Indikatorernas residualkorrelationer, det vill säga de korrelationer som "
+"modellen inte förklarar. Större absolutvärden visar indikatorpar som "
+"modellen återger dåligt. Visas för varje grupp vid analys av flera grupper."
 
 msgid "Model syntax"
-msgstr ""
+msgstr "Modellsyntax"
 
 msgid "The lavaan model syntax that corresponds to the specified model."
-msgstr ""
+msgstr "Den lavaan-syntax som motsvarar den angivna modellen."
 
 msgid "Average variance extracted"
-msgstr ""
+msgstr "Genomsnittlig extraherad varians"
 
 msgid "Average variance extracted (AVE): the amount of variance that is captured by a factor relative to the amount of variance due to measurement error. Values above .5 are commonly taken to indicate adequate convergent validity."
 msgstr ""
+"Genomsnittlig extraherad varians (AVE): den varians som fångas av en faktor "
+"i förhållande till variansen som beror på mätfel. Värden över 0,5 brukar ses "
+"som tecken på tillräcklig konvergent validitet."
 
 msgid "AVE"
-msgstr ""
+msgstr "AVE"
 
 msgid "Heterotrait-monotrait ratio"
-msgstr ""
+msgstr "Heterotrait–monotrait-kvot"
 
 msgid "Heterotrait-monotrait (HTMT) ratio of correlations for assessing discriminant validity between the factors. Values clearly below 1 (more conservatively, below .85 or .90) suggest that the factors are empirically distinct."
 msgstr ""
+"Heterotrait–monotrait-kvoten (HTMT) av korrelationer för att bedöma "
+"diskriminant validitet mellan faktorerna. Värden tydligt under 1 (mer "
+"konservativt under 0,85 eller 0,90) tyder på att faktorerna är empiriskt "
+"åtskilda."
 
 msgid "Reliability"
-msgstr ""
+msgstr "Reliabilitet"
 
 msgid "Reliability of each factor and in total. Coefficient ω (omega) allows for congeneric indicators (unequal loadings) and, with a second-order factor, is also given for the second-order factor. Coefficient α (alpha) assumes tau-equivalence (equal loadings). The total test score variance in the denominator is the observed test score variance, i.e., the summed observed covariance matrix. Values above .7 are commonly considered acceptable."
 msgstr ""
+"Reliabilitet för varje faktor och totalt. Koefficienten ω (omega) tillåter "
+"kongeneriska indikatorer (olika laddningar) och redovisas även för en faktor "
+"av andra ordningen när en sådan ingår. Koefficienten α (alfa) antar tau-"
+"ekvivalens (lika laddningar). Nämnaren är testpoängens observerade varians, "
+"det vill säga summan av den observerade kovariansmatrisens element. Värden "
+"över 0,7 brukar betraktas som godtagbara."
 
 msgid "Coefficient %s"
-msgstr ""
+msgstr "Koefficient %s"
 
 msgid "The reliability coefficients could not be computed: %s"
-msgstr ""
+msgstr "Reliabilitetskoefficienterna kunde inte beräknas: %s"
 
 msgid "Column name %s already exists in the dataset"
-msgstr ""
+msgstr "Kolumnnamnet %s finns redan i datamängden"
 
 msgid "Unfortunately, the estimation of the polychoric/tetrachoric correlation matrix failed. This is likely due to a small sample size. Internal error message: %s"
 msgstr ""
+"Den polykoriska/tetrakoriska korrelationsmatrisen kunde inte skattas. Det "
+"beror troligen på ett litet stickprov. Internt felmeddelande: %s"
 
 msgid "Unfortunately, the estimation of the polychoric/tetrachoric correlation matrix failed. This might be due to variable(s) %1$s not having the full range of response categories. Internal error message: %2$s"
 msgstr ""
+"Den polykoriska/tetrakoriska korrelationsmatrisen kunde inte skattas. Det "
+"kan bero på att variablerna %1$s saknar någon svarskategori. Internt "
+"felmeddelande: %2$s"
 
 msgid "Estimation failed. Internal error message: %1$s. %2$s"
-msgstr ""
+msgstr "Skattningen misslyckades. Internt felmeddelande: %1$s. %2$s"
 
 msgid "Estimation failed. Internal error message: %s"
-msgstr ""
+msgstr "Skattningen misslyckades. Internt felmeddelande: %s"
 
 msgid "Kaiser-Meyer-Olkin Test"
-msgstr ""
+msgstr "Kaiser–Meyer–Olkins test"
 
 msgid "Overall MSA"
-msgstr ""
+msgstr "Övergripande MSA"
 
 msgid "Bartlett's Test"
-msgstr ""
+msgstr "Bartletts test"
 
 msgid "Not enough valid cases (%i) to run this analysis"
-msgstr ""
+msgstr "För få giltiga observationer (%i) för att köra analysen"
 
 msgid "Data not valid: there are more variables than observations"
-msgstr ""
+msgstr "Ogiltiga data: Det finns fler variabler än observationer"
 
 msgid "Mardia's Test of Multivariate Normality"
-msgstr ""
+msgstr "Mardias test av multivariat normalfördelning"
 
 msgid "Statistic"
 msgstr "Teststatistika"
 
 msgid "Mardia test failed. Internal error message: %s"
-msgstr ""
+msgstr "Mardias test misslyckades. Internt felmeddelande: %s"
 
 msgid "The statistic for skewness is assumed to be Chi^2 distributed and the statistic for kurtosis standard normal."
 msgstr ""
+"Teststorheten för skevhet antas vara chi-två-fördelad och teststorheten för "
+"toppighet standardnormalfördelad."
 
 msgid "The Mahalanobis distances need raw data."
-msgstr ""
+msgstr "Mahalanobisavstånd kräver rådata."
 
 msgid "There are not enough cases without missing values to compute the Mahalanobis distances."
 msgstr ""
+"Det finns för få observationer utan saknade värden för att beräkna "
+"Mahalanobisavstånden."
 
 msgid "The Mahalanobis distances could not be computed, probably because the variables are linearly dependent. Internal error message: %s"
 msgstr ""
+"Mahalanobisavstånden kunde inte beräknas, troligen eftersom variablerna är "
+"linjärt beroende. Internt felmeddelande: %s"
 
 msgid "Multivariate Outliers (Mahalanobis Distance)"
-msgstr ""
+msgstr "Multivariata extremvärden (Mahalanobisavstånd)"
 
 msgid "Cases that are multivariate outliers: the Mahalanobis distance (D²) of the case to the centre of the variables, and its p-value from a chi-square distribution with as many degrees of freedom as there are variables."
 msgstr ""
+"Observationer som är multivariata extremvärden: observationens kvadrerade "
+"Mahalanobisavstånd (D²) till variablernas centrum samt p-värdet från en chi-"
+"två-fördelning med lika många frihetsgrader som antalet variabler."
 
 msgid "Case"
-msgstr ""
+msgstr "Observation"
 
 msgid "The Mahalanobis distances are based on the %1$i cases without missing values (of %2$i cases)."
 msgstr ""
+"Mahalanobisavstånden bygger på de %1$i observationerna utan saknade värden "
+"(av %2$i observationer)."
 
 msgid "There are no multivariate outliers."
-msgstr ""
+msgstr "Det finns inga multivariata extremvärden."
 
 msgid "Mahalanobis Distance Q-Q Plot"
-msgstr ""
+msgstr "Q–Q-diagram för kvadrerade Mahalanobisavstånd"
 
 msgid "The plot could not be made. Internal error message: %s"
-msgstr ""
+msgstr "Diagrammet kunde inte skapas. Internt felmeddelande: %s"
 
 msgid "Chi-square quantiles"
-msgstr ""
+msgstr "Chi-två-kvantiler"
 
 msgid "Anti-Image Correlation Matrix"
-msgstr ""
+msgstr "Anti-image-korrelationsmatris"
 
 msgid "Chi-Squared Test"
-msgstr ""
+msgstr "Chi-två-test"
 
 msgid "Degrees of freedom below 0, model is unidentified."
-msgstr ""
+msgstr "Frihetsgraderna är färre än 0; modellen är inte identifierad."
 
 msgid "Factor Loadings (Pattern Matrix)"
-msgstr ""
+msgstr "Faktorladdningar (mönstermatris)"
 
 msgid "Factor Loadings"
-msgstr ""
+msgstr "Faktorladdningar"
 
 msgid "Factor %i"
-msgstr ""
+msgstr "Faktor %i"
 
 msgid "Communality"
-msgstr ""
+msgstr "Kommunalitet"
 
 msgid "Uniqueness"
-msgstr ""
+msgstr "Unik varians"
 
 msgid "No rotation method applied."
-msgstr ""
+msgstr "Ingen rotationsmetod användes."
 
 msgid "No rotation applied, because there is only one factor."
-msgstr ""
+msgstr "Ingen rotation användes eftersom det bara finns en faktor."
 
 msgid "Applied rotation method is %1$s."
-msgstr ""
+msgstr "Den använda rotationsmetoden är %1$s."
 
 msgid "The analysis is based on the covariance matrix, so the loadings are in the units of the variables, and the communalities and uniquenesses in squared units."
 msgstr ""
+"Analysen bygger på kovariansmatrisen. Laddningarna har därför samma enheter "
+"som variablerna, och kommunaliteterna och de unika varianserna uttrycks i "
+"kvadrerade enheter."
 
 msgid "Factor Loadings (Structure Matrix)"
-msgstr ""
+msgstr "Faktorladdningar (strukturmatris)"
 
 msgid "The Schmid-Leiman transformation needs at least three factors."
-msgstr ""
+msgstr "Schmid–Leiman-transformationen kräver minst tre faktorer."
 
 msgid "The Schmid-Leiman transformation needs an oblique rotation."
-msgstr ""
+msgstr "Schmid–Leiman-transformationen kräver snedrotation."
 
 msgid "The Schmid-Leiman transformation failed. Internal error message: %s"
-msgstr ""
+msgstr "Schmid–Leiman-transformationen misslyckades. Internt felmeddelande: %s"
 
 msgid "Schmid-Leiman Solution"
-msgstr ""
+msgstr "Schmid–Leiman-lösning"
 
 msgid "Loadings of the variables on the general factor and on the group factors that are orthogonal to it (residualized), with the communalities (h²), the uniquenesses (u²) and the proportion of the common variance that is due to the general factor (p²)."
 msgstr ""
+"Variablernas laddningar på den generella faktorn och de residualiserade "
+"gruppfaktorer som är ortogonala mot den, med kommunaliteter (h²), unika "
+"varianser (u²) och den andel av den gemensamma variansen som beror på den "
+"generella faktorn (p²)."
 
 msgid "Schmid-Leiman General Factor Loadings"
-msgstr ""
+msgstr "Schmid–Leiman-laddningar på den generella faktorn"
 
 msgid "Loadings of the first-order factors of the oblique solution on the general factor."
 msgstr ""
+"Första ordningens faktorers laddningar på den generella faktorn i den "
+"snedroterade lösningen."
 
 msgid "General factor"
-msgstr ""
+msgstr "Generell faktor"
 
 msgid "Residualized Group Factors"
-msgstr ""
+msgstr "Residualiserade gruppfaktorer"
 
 msgid "The Schmid-Leiman transformation is based on the oblique factor solution (rotation method %s)."
 msgstr ""
+"Schmid–Leiman-transformationen bygger på den snedroterade faktorlösningen "
+"(rotationsmetod %s)."
 
 msgid "The loading of at least one factor on the general factor is (almost) 1, so that factor has (almost) no variance of its own. This can indicate a Heywood case."
 msgstr ""
+"Minst en faktors laddning på den generella faktorn är (nästan) 1, vilket "
+"innebär att faktorn (nästan) saknar egen varians. Detta kan tyda på ett "
+"Heywood-fall."
 
 msgid "Factor Characteristics"
-msgstr ""
+msgstr "Faktoregenskaper"
 
 msgid "Eigenvalue"
-msgstr ""
+msgstr "Egenvärde"
 
 msgid "Unrotated solution"
-msgstr ""
+msgstr "Oroterad lösning"
 
 msgid "Rotated solution"
-msgstr ""
+msgstr "Roterad lösning"
 
 msgid "SumSq. Loadings"
-msgstr ""
+msgstr "Summa kvadrerade laddningar"
 
 msgid "Proportion var."
-msgstr ""
+msgstr "Variansandel"
 
 msgid "Cumulative"
-msgstr ""
+msgstr "Kumulativt"
 
 msgid "The unrotated solution could not be computed. Internal error message: %s"
-msgstr ""
+msgstr "Den oroterade lösningen kunde inte beräknas. Internt felmeddelande: %s"
 
 msgid "correlation matrix"
-msgstr ""
+msgstr "korrelationsmatris"
 
 msgid "covariance matrix"
-msgstr ""
+msgstr "kovariansmatris"
 
 msgid "polychoric/tetrachoric correlation matrix"
-msgstr ""
+msgstr "polykorisk/tetrakorisk korrelationsmatris"
 
 msgid "The eigenvalues are those of the %s."
-msgstr ""
+msgstr "Egenvärdena gäller följande matris: %s."
 
 msgid "With an oblique rotation, the sums of squared loadings take the factor correlations into account (sum of pattern × structure loadings), so they add up to the total explained variance. Proportion var. is this sum divided by the total variance (the number of variables for a correlation matrix)."
 msgstr ""
+"Vid snedrotation tar summorna av kvadrerade laddningar hänsyn till "
+"faktorkorrelationerna (summan av mönsterladdning × strukturladdning), så att "
+"de summeras till den totalt förklarade variansen. Variansandel är denna "
+"summa dividerad med den totala variansen (antalet variabler för en "
+"korrelationsmatris)."
 
 msgid "Factor Correlations"
-msgstr ""
+msgstr "Faktorkorrelationer"
 
 msgid "Additional fit indices"
-msgstr ""
+msgstr "Ytterligare anpassningsindex"
 
 msgid "RMSEA"
-msgstr ""
+msgstr "RMSEA"
 
 msgid "RMSEA 90%% confidence"
-msgstr ""
+msgstr "RMSEA:s 90 %% konfidensintervall"
 
 msgid "SRMR"
-msgstr ""
+msgstr "SRMR"
 
 msgid "TLI"
-msgstr ""
+msgstr "TLI"
 
 msgid "CFI"
-msgstr ""
+msgstr "CFI"
 
 msgid "BIC"
 msgstr "BIC"
 
 msgid "Residual Matrix"
-msgstr ""
+msgstr "Residualmatris"
 
 msgid "Path Diagram"
-msgstr ""
+msgstr "Stigdiagram"
 
 msgid "No observations remain. Check the indicators and missing value settings."
 msgstr ""
+"Inga observationer återstår. Kontrollera indikatorerna och inställningarna "
+"för saknade värden."
 
 msgid "Model Fit"
-msgstr ""
+msgstr "Modellanpassning"
 
 msgid "Fit statistics for each model. AIC and BIC penalize the log-likelihood for model complexity and can be used to compare models with different numbers of classes (lower is better). G² is the likelihood-ratio goodness-of-fit statistic; a non-significant p-value indicates adequate fit, though this test is sensitive to sparse cells and small samples."
 msgstr ""
+"Anpassningsmått för varje modell. AIC och BIC tar hänsyn till modellens "
+"komplexitet genom ett straff i förhållande till log-likelihood och kan "
+"användas för att jämföra modeller med olika antal klasser (lägre är bättre). "
+"G² är likelihoodkvotens anpassningstest. Ett icke-signifikant p-värde ger "
+"inte stöd för att förkasta god anpassning, men testet är känsligt för glest "
+"besatta celler och små stickprov."
 
 msgid "Classes"
-msgstr ""
+msgstr "Klasser"
 
 msgid "G²"
-msgstr ""
+msgstr "G²"
 
 msgid "N"
-msgstr ""
+msgstr "N"
 
 msgid "%d Classes"
-msgstr ""
+msgstr "%d klasser"
 
 msgid "Class Prevalences"
-msgstr ""
+msgstr "Klassandelar"
 
 msgid "Estimated sizes of the latent classes. Proportion is the model-estimated mixing weight (the probability that a randomly drawn observation belongs to each class), with its standard error. Modal proportion is the fraction of observations assigned to each class by their highest posterior probability; it may differ from the model proportion because modal assignment discretizes the continuous posterior."
 msgstr ""
+"De latenta klassernas skattade storlek. Andel är modellens skattade "
+"blandningsvikt (sannolikheten att en slumpmässigt vald observation tillhör "
+"respektive klass), med standardfel. Andel vid klasstilldelning är den andel "
+"observationer som tilldelas varje klass utifrån högsta posteriora "
+"sannolikhet. Den kan skilja sig från modellandelen eftersom denna "
+"tilldelning gör den kontinuerliga posteriorfördelningen diskret."
 
 msgid "Class"
-msgstr ""
+msgstr "Klass"
 
 msgid "Proportion"
 msgstr "Andel"
@@ -687,187 +849,233 @@ msgid "SE"
 msgstr "Medelfel"
 
 msgid "Modal proportion"
-msgstr ""
+msgstr "Andel vid klasstilldelning"
 
 msgid "Class %d"
-msgstr ""
+msgstr "Klass %d"
 
 msgid "Item-Response Probabilities"
-msgstr ""
+msgstr "Svarssannolikheter"
 
 msgid "Estimated probability of each response category for each indicator, conditional on class membership. Each row is a latent class; each column is a response category of the indicator. Probabilities within a row sum to 1."
 msgstr ""
+"Skattad sannolikhet för varje svarskategori för varje indikator, givet "
+"klasstillhörighet. Varje rad är en latent klass och varje kolumn en "
+"svarskategori för indikatorn. Sannolikheterna i en rad summeras till 1."
 
 msgid "Grouped bar chart of item-response probabilities. Each panel shows one latent class; bars within each panel show the probability of each response category for every indicator. Taller bars indicate response categories more characteristic of that class."
 msgstr ""
+"Grupperat stapeldiagram med svarssannolikheter. Varje panel visar en latent "
+"klass och staplarna visar sannolikheten för varje svarskategori för "
+"respektive indikator. Högre staplar anger svarskategorier som är mer typiska "
+"för klassen."
 
 msgid "Probability"
 msgstr "Sannolikhet"
 
 msgid "Level"
-msgstr ""
+msgstr "Nivå"
 
 msgid "Column '%s' already exists in the dataset."
-msgstr ""
+msgstr "Kolumnen ”%s” finns redan i datamängden."
 
 msgid "Parallel analysis failed. Internal error message: %s"
-msgstr ""
+msgstr "Parallellanalysen misslyckades. Internt felmeddelande: %s"
 
 msgid "Unexpected layout of the simulated eigenvalues returned by psych::fa.parallel."
 msgstr ""
+"Oväntat format på de simulerade egenvärden som psych::fa.parallel "
+"returnerade."
 
 msgid "mean"
-msgstr ""
+msgstr "medelvärdet"
 
 msgid "95th percentile"
-msgstr ""
+msgstr "95:e percentilen"
 
 msgid "Suggested Number of Factors/Components"
-msgstr ""
+msgstr "Föreslaget antal faktorer/komponenter"
 
 msgid "Method"
-msgstr ""
+msgstr "Metod"
 
 msgid "Suggested number"
-msgstr ""
+msgstr "Föreslaget antal"
 
 msgid "principal component"
-msgstr ""
+msgstr "principalkomponent"
 
 msgid "factor"
-msgstr ""
+msgstr "faktor"
 
 msgid "Parallel analysis (PC-based)"
-msgstr ""
+msgstr "Parallellanalys (PC-baserad)"
 
 msgid "Parallel analysis (FA-based)"
-msgstr ""
+msgstr "Parallellanalys (FA-baserad)"
 
 msgid "Eigenvalue criterion (above %s)"
-msgstr ""
+msgstr "Egenvärdeskriterium (över %s)"
 
 msgid "Velicer's MAP"
-msgstr ""
+msgstr "Velicers MAP-test"
 
 msgid "Parallel analysis compares against the %s of the simulated eigenvalues."
-msgstr ""
+msgstr "Parallellanalysen jämför mot %s för de simulerade egenvärdena."
 
 msgid "Eigenvalue criterion based on %s eigenvalues."
-msgstr ""
+msgstr "Typ av egenvärden för egenvärdeskriteriet: %s."
 
 msgid "Polychoric/tetrachoric correlations require ordinal or nominal variables. No variable is ordinal or nominal, so all results are based on Pearson correlations."
 msgstr ""
+"Polykoriska/tetrakoriska korrelationer kräver ordinala eller nominala "
+"variabler. Ingen variabel är ordinal eller nominal, så alla resultat bygger "
+"på Pearson-korrelationer."
 
 msgid "Real data component eigenvalues"
-msgstr ""
+msgstr "Datamängdens komponentegenvärden"
 
 msgid "Real data factor eigenvalues"
-msgstr ""
+msgstr "Datamängdens faktoregenvärden"
 
 msgid "Simulated data mean eigenvalues"
-msgstr ""
+msgstr "De simulerade datamängdernas genomsnittliga egenvärden"
 
 msgid "Simulated data 95th percentile eigenvalues"
-msgstr ""
+msgstr "De simulerade datamängdernas 95:e percentil för egenvärden"
 
 msgid "Parallel Analysis"
-msgstr ""
+msgstr "Parallellanalys"
 
 msgid "Component"
-msgstr ""
+msgstr "Komponent"
 
 msgid "'*' = %1$s should be retained, as its eigenvalue exceeds the %2$s of the simulated eigenvalues; counting stops at the first eigenvalue that does not. Results from PC-based parallel analysis."
 msgstr ""
+"%1$s: '*' betyder att dimensionen bör behållas eftersom dess egenvärde "
+"överstiger %2$s för de simulerade egenvärdena. Räkningen avbryts vid det "
+"första egenvärde som inte gör det. Resultat från PC-baserad parallellanalys."
 
 msgid "'*' = %1$s should be retained, as its eigenvalue exceeds the %2$s of the simulated eigenvalues; counting stops at the first eigenvalue that does not. Results from FA-based parallel analysis."
 msgstr ""
+"%1$s: '*' betyder att dimensionen bör behållas eftersom dess egenvärde "
+"överstiger %2$s för de simulerade egenvärdena. Räkningen avbryts vid det "
+"första egenvärde som inte gör det. Resultat från FA-baserad parallellanalys."
 
 msgid "Velicer's Minimum Average Partial (MAP)"
-msgstr ""
+msgstr "Velicers MAP-test (Minimum Average Partial)"
 
 msgid "Components partialled out"
-msgstr ""
+msgstr "Bortkontrollerade komponenter"
 
 msgid "Average squared partial correlation"
-msgstr ""
+msgstr "Genomsnittlig kvadrerad partiell korrelation"
 
 msgid "'*' = number of components suggested for retention, i.e., with the lowest average squared partial correlation. MAP is always based on principal components."
 msgstr ""
+"'*' = föreslaget antal komponenter att behålla, det vill säga antalet med "
+"lägst genomsnittlig kvadrerad partiell korrelation. MAP bygger alltid på "
+"principalkomponenter."
 
 msgid "Scree plot"
-msgstr ""
+msgstr "Scree-diagram"
 
 msgid "Simulated data (mean)"
-msgstr ""
+msgstr "Simulerade data (medelvärde)"
 
 msgid "Simulated data (95th percentile)"
-msgstr ""
+msgstr "Simulerade data (95:e percentilen)"
 
 msgid "Data"
-msgstr ""
+msgstr "Data"
 
 msgid "The polychoric/tetrachoric correlation matrix cannot be computed because the nominal variable(s) %s have more than two categories. Please change the type of these variables to ordinal."
 msgstr ""
+"Den polykoriska/tetrakoriska korrelationsmatrisen kan inte beräknas eftersom "
+"de nominala variablerna %s har fler än två kategorier. Ändra variablernas "
+"typ till ordinal."
 
 msgid "The polychoric/tetrachoric correlation matrix cannot be computed because the ordinal variable(s) %1$s have more than %2$i categories. Please base the analysis on the correlation matrix instead, or change the type of these variables to scale."
 msgstr ""
+"Den polykoriska/tetrakoriska korrelationsmatrisen kan inte beräknas eftersom "
+"de ordinala variablerna %1$s har fler än %2$i kategorier. Basera i stället "
+"analysen på korrelationsmatrisen eller ändra variablernas typ till skala."
 
 msgid "The polychoric/tetrachoric correlation matrix cannot be computed because the category codes of the ordinal variable(s) %1$s together span more than %2$i values. Please recode the variables so that they use the same codes, or base the analysis on the correlation matrix instead."
 msgstr ""
+"Den polykoriska/tetrakoriska korrelationsmatrisen kan inte beräknas eftersom "
+"kategorikoderna för de ordinala variablerna %1$s tillsammans omfattar fler "
+"än %2$i värden. Koda om variablerna så att de använder samma koder eller "
+"basera analysen på korrelationsmatrisen."
 
 msgid "Input data does not seem to be a square matrix! Please check the format of the input data."
 msgstr ""
+"Indata verkar inte vara en kvadratisk matris! Kontrollera indatas format."
 
 msgid "Input data does not seem to be a symmetric matrix! Please check the format of the input data and possibly the order of the variables."
 msgstr ""
+"Indata verkar inte vara en symmetrisk matris! Kontrollera indatas format och "
+"vid behov variablernas ordning."
 
 msgid "All cells must be numeric."
-msgstr ""
+msgstr "Alla celler måste vara numeriska."
 
 msgid "Too many %1$s requested (%2$i) for the amount of included variables"
 msgstr ""
+"För många begärda %1$s (%2$i) i förhållande till antalet valda variabler"
 
 msgid "Data not valid: variance is zero in each row"
-msgstr ""
+msgstr "Ogiltiga data: Variansen är noll i varje rad"
 
 msgid "Data not valid: too many missing values in variable(s) %s."
-msgstr ""
+msgstr "Ogiltiga data: För många saknade värden i variablerna %s."
 
 msgid "Data not valid: all variables are collinear"
-msgstr ""
+msgstr "Ogiltiga data: Alla variabler är kollineära"
 
 msgid "Unfortunately, the estimation of the polychoric/tetrachoric correlation matrix failed. Internal error message: %s"
 msgstr ""
+"Den polykoriska/tetrakoriska korrelationsmatrisen kunde inte skattas. "
+"Internt felmeddelande: %s"
 
 msgid "Component Loadings (Pattern Matrix)"
-msgstr ""
+msgstr "Komponentladdningar (mönstermatris)"
 
 msgid "Component Loadings"
-msgstr ""
+msgstr "Komponentladdningar"
 
 msgid "No rotation applied, because there is only one component."
-msgstr ""
+msgstr "Ingen rotation användes eftersom det bara finns en komponent."
 
 msgid "Applied rotation method is %s."
-msgstr ""
+msgstr "Den använda rotationsmetoden är %s."
 
 msgid "Component Loadings (Structure Matrix)"
-msgstr ""
+msgstr "Komponentladdningar (strukturmatris)"
 
 msgid "No rotation applied, because there is only one component; the structure matrix equals the component loadings."
 msgstr ""
+"Ingen rotation användes eftersom det bara finns en komponent; "
+"strukturmatrisen är lika med komponentladdningarna."
 
 msgid "Based on the covariance matrix: the values are covariances between the variables and the components, not correlations."
 msgstr ""
+"Baserat på kovariansmatrisen: Värdena är kovarianser mellan variablerna och "
+"komponenterna, inte korrelationer."
 
 msgid "Component Characteristics"
-msgstr ""
+msgstr "Komponentegenskaper"
 
 msgid "With an oblique rotation, the sums of squared loadings take the component correlations into account (sum of pattern × structure loadings), so they add up to the total explained variance. Proportion var. is this sum divided by the total variance (the number of variables for a correlation matrix)."
 msgstr ""
+"Vid snedrotation tar summorna av kvadrerade laddningar hänsyn till "
+"komponentkorrelationerna (summan av mönsterladdning × strukturladdning), så "
+"att de summeras till den totalt förklarade variansen. Variansandel är denna "
+"summa dividerad med den totala variansen (antalet variabler för en "
+"korrelationsmatris)."
 
 msgid "Component Correlations"
-msgstr ""
+msgstr "Komponentkorrelationer"
 
 msgid "The scores could not be computed. Internal error message: %s"
-msgstr ""
+msgstr "Poängen kunde inte beräknas. Internt felmeddelande: %s"
